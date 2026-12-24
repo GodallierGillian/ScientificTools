@@ -1,0 +1,918 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="ShortDisplayTitle" xml:space="preserve">
+    <value>Calculatrice scientifique</value>
+  </data>
+  <data name="LongDisplayTitle" xml:space="preserve">
+    <value>Calculatrice scientifique</value>
+  </data>
+  <data name="Description" xml:space="preserve">
+    <value>Calculez avec variables, historique et opérateurs bit à bit</value>
+  </data>
+  <data name="AccessibleName" xml:space="preserve">
+    <value>Calculatrice scientifique</value>
+  </data>
+  <data name="SearchKeywords" xml:space="preserve">
+    <value>calculatrice, maths, scientifique, programmeur, sin, log, bit à bit, hexadécimal, binaire</value>
+  </data>
+  <data name="GroupTitle" xml:space="preserve">
+    <value>Mathématiques</value>
+  </data>
+  <data name="EvaluateHint" xml:space="preserve">
+    <value>Appuyez sur Entrée ou = pour calculer.</value>
+  </data>
+  <data name="AngleUnitTitle" xml:space="preserve">
+    <value>Unité d'angle</value>
+  </data>
+  <data name="AngleUnitDescription" xml:space="preserve">
+    <value>Commune aux deux calculatrices</value>
+  </data>
+  <data name="AngleUnitRadians" xml:space="preserve">
+    <value>Radians</value>
+  </data>
+  <data name="AngleUnitDegrees" xml:space="preserve">
+    <value>Degrés</value>
+  </data>
+  <data name="ExpressionTitle" xml:space="preserve">
+    <value>Expression</value>
+  </data>
+  <data name="OtherBasesFormat" xml:space="preserve">
+    <value>Hex {0}    Bin {1}    Oct {2}</value>
+  </data>
+  <data name="EvaluateButton" xml:space="preserve">
+    <value>Calculer (=)</value>
+  </data>
+  <data name="ClearButton" xml:space="preserve">
+    <value>Effacer</value>
+  </data>
+  <data name="BackspaceButton" xml:space="preserve">
+    <value>Supprimer le dernier caractère</value>
+  </data>
+  <data name="CopyResultButton" xml:space="preserve">
+    <value>Copier le résultat</value>
+  </data>
+  <data name="KeypadTitle" xml:space="preserve">
+    <value>Clavier</value>
+  </data>
+  <data name="KeypadDescription" xml:space="preserve">
+    <value>Disposition des touches</value>
+  </data>
+  <data name="KeypadFunctions" xml:space="preserve">
+    <value>Fonctions</value>
+  </data>
+  <data name="HistoryTitle" xml:space="preserve">
+    <value>Historique</value>
+  </data>
+  <data name="HistoryColumnExpression" xml:space="preserve">
+    <value>Expression</value>
+  </data>
+  <data name="HistoryColumnResult" xml:space="preserve">
+    <value>Résultat</value>
+  </data>
+  <data name="CopyButton" xml:space="preserve">
+    <value>Copier</value>
+  </data>
+  <data name="ClearHistoryButton" xml:space="preserve">
+    <value>Vider l'historique</value>
+  </data>
+  <data name="VariablesTitle" xml:space="preserve">
+    <value>Variables</value>
+  </data>
+  <data name="VariablesColumnName" xml:space="preserve">
+    <value>Nom</value>
+  </data>
+  <data name="VariablesColumnValue" xml:space="preserve">
+    <value>Valeur</value>
+  </data>
+  <data name="RemoveButton" xml:space="preserve">
+    <value>Supprimer</value>
+  </data>
+  <data name="ClearVariablesButton" xml:space="preserve">
+    <value>Supprimer les variables</value>
+  </data>
+  <data name="FunctionsTitle" xml:space="preserve">
+    <value>Courbes</value>
+  </data>
+  <data name="FunctionsDescription" xml:space="preserve">
+    <value>x^2, g(x) = f(x) + 1 ou x^2 + y^2 = 1</value>
+  </data>
+  <data name="FunctionSlotTitle" xml:space="preserve">
+    <value>Courbe {0}</value>
+  </data>
+  <data name="AddFunctionButton" xml:space="preserve">
+    <value>Ajouter une courbe</value>
+  </data>
+  <data name="ShownText" xml:space="preserve">
+    <value>Affichée</value>
+  </data>
+  <data name="HiddenText" xml:space="preserve">
+    <value>Masquée</value>
+  </data>
+  <data name="ViewTitle" xml:space="preserve">
+    <value>Vue</value>
+  </data>
+  <data name="ViewDescription" xml:space="preserve">
+    <value>Bornes, échelle, angles et points</value>
+  </data>
+  <data name="ZoomInButton" xml:space="preserve">
+    <value>Zoom avant</value>
+  </data>
+  <data name="ZoomOutButton" xml:space="preserve">
+    <value>Zoom arrière</value>
+  </data>
+  <data name="ResetViewButton" xml:space="preserve">
+    <value>Réinitialiser la vue</value>
+  </data>
+  <data name="XMinTitle" xml:space="preserve">
+    <value>X min</value>
+  </data>
+  <data name="XMaxTitle" xml:space="preserve">
+    <value>X max</value>
+  </data>
+  <data name="YMinTitle" xml:space="preserve">
+    <value>Y min</value>
+  </data>
+  <data name="YMaxTitle" xml:space="preserve">
+    <value>Y max</value>
+  </data>
+  <data name="InvalidBounds" xml:space="preserve">
+    <value>Chaque minimum doit être inférieur à son maximum.</value>
+  </data>
+  <data name="ShowPointsTitle" xml:space="preserve">
+    <value>Points remarquables</value>
+  </data>
+  <data name="ShowPointsDescription" xml:space="preserve">
+    <value>Racines, extrema et intersections</value>
+  </data>
+  <data name="ExportPngButton" xml:space="preserve">
+    <value>Exporter en PNG</value>
+  </data>
+  <data name="ExportSvgButton" xml:space="preserve">
+    <value>Exporter en SVG</value>
+  </data>
+  <data name="ExportSucceeded" xml:space="preserve">
+    <value>Le graphique a été exporté.</value>
+  </data>
+  <data name="ExportFailed" xml:space="preserve">
+    <value>Le graphique n'a pas pu être exporté : {0}</value>
+  </data>
+  <data name="PointsColumnKind" xml:space="preserve">
+    <value>Type</value>
+  </data>
+  <data name="PointsColumnFunction" xml:space="preserve">
+    <value>Courbe</value>
+  </data>
+  <data name="PointsColumnX" xml:space="preserve">
+    <value>x</value>
+  </data>
+  <data name="PointsColumnY" xml:space="preserve">
+    <value>y</value>
+  </data>
+  <data name="PointRoot" xml:space="preserve">
+    <value>Racine</value>
+  </data>
+  <data name="PointYIntercept" xml:space="preserve">
+    <value>Ordonnée à l'origine</value>
+  </data>
+  <data name="PointMinimum" xml:space="preserve">
+    <value>Minimum local</value>
+  </data>
+  <data name="PointMaximum" xml:space="preserve">
+    <value>Maximum local</value>
+  </data>
+  <data name="PointIntersection" xml:space="preserve">
+    <value>Intersection</value>
+  </data>
+  <data name="PlotterHint" xml:space="preserve">
+    <value>Molette pour zoomer (Maj : x seul, Alt : y seul) · Glisser pour déplacer · Double-clic pour réinitialiser</value>
+  </data>
+  <data name="PlotterNoFunction" xml:space="preserve">
+    <value>Saisissez une courbe, ex. x^2 ou x^2 + y^2 = 1</value>
+  </data>
+  <data name="PointsAnalyzedRange" xml:space="preserve">
+    <value>Points remarquables pour x ∈ [{0}, {1}]</value>
+  </data>
+  <data name="Error_EmptyExpression" xml:space="preserve">
+    <value>L'expression est vide.</value>
+  </data>
+  <data name="Error_UnexpectedCharacter" xml:space="preserve">
+    <value>Caractère inattendu '{0}' à la position {1}.</value>
+  </data>
+  <data name="Error_UnexpectedToken" xml:space="preserve">
+    <value>'{0}' inattendu à la position {1}.</value>
+  </data>
+  <data name="Error_UnexpectedEnd" xml:space="preserve">
+    <value>L'expression est incomplète.</value>
+  </data>
+  <data name="Error_MissingClosingParenthesis" xml:space="preserve">
+    <value>Il manque ')' pour la '(' à la position {1}.</value>
+  </data>
+  <data name="Error_InvalidNumber" xml:space="preserve">
+    <value>Nombre invalide '{0}'.</value>
+  </data>
+  <data name="Error_UnknownVariable" xml:space="preserve">
+    <value>Variable inconnue '{0}'.</value>
+  </data>
+  <data name="Error_UnknownFunction" xml:space="preserve">
+    <value>Fonction inconnue '{0}'.</value>
+  </data>
+  <data name="Error_WrongArgumentCount" xml:space="preserve">
+    <value>Nombre d'arguments incorrect pour '{0}'.</value>
+  </data>
+  <data name="Error_ReservedName" xml:space="preserve">
+    <value>'{0}' est réservé et ne peut pas être redéfini.</value>
+  </data>
+  <data name="Error_BitwiseRequiresIntegers" xml:space="preserve">
+    <value>Les opérateurs bit à bit (&amp;, |, xor, ~, &lt;&lt;, &gt;&gt;) n'acceptent que des entiers.</value>
+  </data>
+  <data name="Error_InvalidShiftCount" xml:space="preserve">
+    <value>Le décalage doit être compris entre 0 et 63 ({0} reçu).</value>
+  </data>
+  <data name="Error_FunctionDefinitionNotAllowed" xml:space="preserve">
+    <value>Les fonctions comme {0}(x) = … se saisissent dans la calculatrice graphique.</value>
+  </data>
+  <data name="Error_Unexpected" xml:space="preserve">
+    <value>Erreur inattendue : {0}</value>
+  </data>
+  <data name="CliDescription" xml:space="preserve">
+    <value>Évalue une expression, ou analyse une fonction ou une équation.</value>
+  </data>
+  <data name="CliExpressionOption" xml:space="preserve">
+    <value>Expression, ou courbe à analyser avec --analyze.</value>
+  </data>
+  <data name="CliDegreesOption" xml:space="preserve">
+    <value>Utiliser les degrés au lieu des radians.</value>
+  </data>
+  <data name="CliAnalyzeOption" xml:space="preserve">
+    <value>Lister les points remarquables d'une fonction de x ou d'une équation.</value>
+  </data>
+  <data name="CliXMinOption" xml:space="preserve">
+    <value>Borne inférieure de x pour --analyze (par défaut : -10).</value>
+  </data>
+  <data name="CliXMaxOption" xml:space="preserve">
+    <value>Borne supérieure de x pour --analyze (par défaut : 10).</value>
+  </data>
+  <data name="CliNoPoints" xml:space="preserve">
+    <value>Aucun point remarquable dans l'intervalle.</value>
+  </data>
+  <data name="GraphShortDisplayTitle" xml:space="preserve">
+    <value>Calculatrice graphique</value>
+  </data>
+  <data name="GraphLongDisplayTitle" xml:space="preserve">
+    <value>Calculatrice graphique</value>
+  </data>
+  <data name="GraphDescription" xml:space="preserve">
+    <value>Tracez fonctions et équations, et trouvez leurs points remarquables</value>
+  </data>
+  <data name="GraphAccessibleName" xml:space="preserve">
+    <value>Calculatrice graphique</value>
+  </data>
+  <data name="GraphSearchKeywords" xml:space="preserve">
+    <value>graphique, tracé, fonction, courbe, racine, extremum, intersection, maths, calculatrice</value>
+  </data>
+  <data name="ColorBlue" xml:space="preserve">
+    <value>Bleu</value>
+  </data>
+  <data name="ColorOrange" xml:space="preserve">
+    <value>Orange</value>
+  </data>
+  <data name="ColorGreen" xml:space="preserve">
+    <value>Vert</value>
+  </data>
+  <data name="ColorMagenta" xml:space="preserve">
+    <value>Magenta</value>
+  </data>
+  <data name="ColorViolet" xml:space="preserve">
+    <value>Violet</value>
+  </data>
+  <data name="ColorTeal" xml:space="preserve">
+    <value>Turquoise</value>
+  </data>
+  <data name="ColorRed" xml:space="preserve">
+    <value>Rouge</value>
+  </data>
+  <data name="ColorYellow" xml:space="preserve">
+    <value>Jaune</value>
+  </data>
+  <data name="ColorPink" xml:space="preserve">
+    <value>Rose</value>
+  </data>
+  <data name="ColorLightGreen" xml:space="preserve">
+    <value>Vert clair</value>
+  </data>
+  <data name="ColorBrown" xml:space="preserve">
+    <value>Marron</value>
+  </data>
+  <data name="ColorGray" xml:space="preserve">
+    <value>Gris</value>
+  </data>
+  <data name="CurveStyleTitle" xml:space="preserve">
+    <value>Style de la courbe {0}</value>
+  </data>
+  <data name="PresetColorsTitle" xml:space="preserve">
+    <value>Couleurs prédéfinies</value>
+  </data>
+  <data name="CustomColor" xml:space="preserve">
+    <value>Personnalisée</value>
+  </data>
+  <data name="HexColorTitle" xml:space="preserve">
+    <value>Couleur (hexadécimal)</value>
+  </data>
+  <data name="RedTitle" xml:space="preserve">
+    <value>Rouge</value>
+  </data>
+  <data name="GreenTitle" xml:space="preserve">
+    <value>Vert</value>
+  </data>
+  <data name="BlueTitle" xml:space="preserve">
+    <value>Bleu</value>
+  </data>
+  <data name="ThicknessTitle" xml:space="preserve">
+    <value>Épaisseur (px)</value>
+  </data>
+  <data name="InvalidHexColor" xml:space="preserve">
+    <value>Format attendu : #rrggbb, ex. #2f7ed8.</value>
+  </data>
+  <data name="CloseButton" xml:space="preserve">
+    <value>Fermer</value>
+  </data>
+  <data name="Error_EquationNotAllowed" xml:space="preserve">
+    <value>Les équations comme x^2 + y^2 = 1 se saisissent dans la calculatrice graphique.</value>
+  </data>
+  <data name="Error_CircularDefinition" xml:space="preserve">
+    <value>'{0}' est définie à partir d'elle-même.</value>
+  </data>
+  <data name="Error_DefinitionTooLarge" xml:space="preserve">
+    <value>Trop de fonctions imbriquées.</value>
+  </data>
+  <data name="EqualScaleTitle" xml:space="preserve">
+    <value>Même échelle sur les deux axes</value>
+  </data>
+  <data name="EqualScaleDescription" xml:space="preserve">
+    <value>Garde ronds les cercles des équations</value>
+  </data>
+  <data name="KeypadStandard" xml:space="preserve">
+    <value>Standard</value>
+  </data>
+  <data name="KeypadShiftLayout" xml:space="preserve">
+    <value>SHIFT et ALPHA</value>
+  </data>
+  <data name="KeypadSecondLayout" xml:space="preserve">
+    <value>2nde et ALPHA</value>
+  </data>
+  <data name="MoreKeysTitle" xml:space="preserve">
+    <value>Autres touches</value>
+  </data>
+  <data name="MoreKeysDescription" xml:space="preserve">
+    <value>Autres fonctions, bases et opérateurs bit à bit</value>
+  </data>
+  <data name="KeypadProgrammer" xml:space="preserve">
+    <value>Programmeur</value>
+  </data>
+  <data name="FractionButton" xml:space="preserve">
+    <value>F↔D</value>
+  </data>
+  <data name="PreviousExpressionButton" xml:space="preserve">
+    <value>Expression précédente</value>
+  </data>
+  <data name="NextExpressionButton" xml:space="preserve">
+    <value>Expression suivante</value>
+  </data>
+  <data name="KeypadShiftName" xml:space="preserve">
+    <value>Fonctions inverses</value>
+  </data>
+  <data name="KeypadExponentName" xml:space="preserve">
+    <value>Puissance de dix</value>
+  </data>
+  <data name="KeypadStoreName" xml:space="preserve">
+    <value>Stocker dans une variable</value>
+  </data>
+  <data name="KeypadLeftName" xml:space="preserve">
+    <value>Aller à gauche</value>
+  </data>
+  <data name="KeypadRightName" xml:space="preserve">
+    <value>Aller à droite</value>
+  </data>
+  <data name="KeypadSecondKey" xml:space="preserve">
+    <value>2nde</value>
+  </data>
+  <data name="KeypadDeleteKey" xml:space="preserve">
+    <value>suppr</value>
+  </data>
+  <data name="KeypadClearKey" xml:space="preserve">
+    <value>annul</value>
+  </data>
+  <data name="KeypadEnterKey" xml:space="preserve">
+    <value>entrer</value>
+  </data>
+  <data name="KeypadAnswerKey" xml:space="preserve">
+    <value>rép</value>
+  </data>
+  <data name="KeypadEntryKey" xml:space="preserve">
+    <value>précéd</value>
+  </data>
+
+  <!-- Unit converter -->
+  <data name="UnitsShortDisplayTitle" xml:space="preserve">
+    <value>Convertisseur d'unités</value>
+  </data>
+  <data name="UnitsLongDisplayTitle" xml:space="preserve">
+    <value>Convertisseur d'unités</value>
+  </data>
+  <data name="UnitsDescription" xml:space="preserve">
+    <value>Convertit données, débits et unités physiques, tout d'un coup</value>
+  </data>
+  <data name="UnitsAccessibleName" xml:space="preserve">
+    <value>Outil de conversion d'unités</value>
+  </data>
+  <data name="UnitsSearchKeywords" xml:space="preserve">
+    <value>unité, unités, convertir, convertisseur, bit, octet, Ko, Mo, Go, To, Kio, Mio, Gio, Tio, débit, bande passante, masse, poids, kg, livre, once, volume, litre, gallon, pinte, vitesse, km/h, nœud, longueur, mètre, pouce, pied, mille, température, celsius, fahrenheit, kelvin, durée, temps</value>
+  </data>
+  <data name="InputTitle" xml:space="preserve">
+    <value>Valeur</value>
+  </data>
+  <data name="SourceUnitMarker" xml:space="preserve">
+    <value>unité source</value>
+  </data>
+  <data name="PrecisionTitle" xml:space="preserve">
+    <value>Décimales</value>
+  </data>
+  <data name="PrecisionDescription" xml:space="preserve">
+    <value>Affichage et copie</value>
+  </data>
+  <data name="PrecisionExact" xml:space="preserve">
+    <value>Exacte (non arrondie)</value>
+  </data>
+  <data name="CopyModeTitle" xml:space="preserve">
+    <value>Copier avec le symbole</value>
+  </data>
+  <data name="CopyModeDescription" xml:space="preserve">
+    <value>Activé : 1 MiB · Désactivé : 1048576</value>
+  </data>
+  <data name="CopyModeOn" xml:space="preserve">
+    <value>Valeur + symbole</value>
+  </data>
+  <data name="CopyModeOff" xml:space="preserve">
+    <value>Valeur seule</value>
+  </data>
+  <data name="CopiedTitle" xml:space="preserve">
+    <value>Copié</value>
+  </data>
+  <data name="InvalidInputTitle" xml:space="preserve">
+    <value>Valeur invalide</value>
+  </data>
+  <data name="InvalidInputDescription" xml:space="preserve">
+    <value>Saisissez un nombre, éventuellement suivi d'une unité : 1.5 Gio, 100 km/h.</value>
+  </data>
+  <data name="ErrorInvalidNumber" xml:space="preserve">
+    <value>La valeur n'est pas un nombre valide.</value>
+  </data>
+  <data name="ErrorUnknownUnit" xml:space="preserve">
+    <value>Unité inconnue ou ambiguë : « {0} ».</value>
+  </data>
+  <data name="ErrorIncompatibleUnits" xml:space="preserve">
+    <value>Impossible de convertir {0} en {1} : ces unités ne mesurent pas la même grandeur.</value>
+  </data>
+  <data name="ErrorMissingUnit" xml:space="preserve">
+    <value>L'unité est manquante : écrivez-la après la valeur ("1.5 GiB") ou utilisez --from.</value>
+  </data>
+  <data name="ErrorInvalidPrecision" xml:space="preserve">
+    <value>Précision « {0} » invalide : utilisez un nombre de 0 à {1} ou « exact ».</value>
+  </data>
+  <data name="UnitsCliDescription" xml:space="preserve">
+    <value>Convertit une valeur dans toutes les unités de sa catégorie, ou dans une unité donnée.</value>
+  </data>
+  <data name="CliInputOptionDescription" xml:space="preserve">
+    <value>Valeur à convertir, éventuellement suivie de son unité : "1.5 GiB", "100 km/h", "1.5e6".</value>
+  </data>
+  <data name="CliFromOptionDescription" xml:space="preserve">
+    <value>Unité source quand --input est un nombre seul (symbole ou nom : MiB, kg, Celsius…).</value>
+  </data>
+  <data name="CliToOptionDescription" xml:space="preserve">
+    <value>Unité cible : affiche uniquement la valeur convertie.</value>
+  </data>
+  <data name="CliPrecisionOptionDescription" xml:space="preserve">
+    <value>Nombre de décimales (0 à 20) ou "exact" (par défaut).</value>
+  </data>
+  <data name="CliSymbolOptionDescription" xml:space="preserve">
+    <value>Ajoute le symbole de l'unité à la valeur affichée avec --to.</value>
+  </data>
+  <data name="Category_DataStorage" xml:space="preserve">
+    <value>Stockage informatique</value>
+  </data>
+  <data name="Category_DataTransferRate" xml:space="preserve">
+    <value>Débit réseau</value>
+  </data>
+  <data name="Category_Mass" xml:space="preserve">
+    <value>Masse</value>
+  </data>
+  <data name="Category_Volume" xml:space="preserve">
+    <value>Volume</value>
+  </data>
+  <data name="Category_Speed" xml:space="preserve">
+    <value>Vitesse</value>
+  </data>
+  <data name="Category_Length" xml:space="preserve">
+    <value>Longueur</value>
+  </data>
+  <data name="Category_Temperature" xml:space="preserve">
+    <value>Température</value>
+  </data>
+  <data name="Category_Time" xml:space="preserve">
+    <value>Durée</value>
+  </data>
+  <data name="Column_DataStorage_Primary" xml:space="preserve">
+    <value>Système international — base 10 (1000ⁿ)</value>
+  </data>
+  <data name="Column_DataStorage_Secondary" xml:space="preserve">
+    <value>Norme IEC — base 2 (1024ⁿ)</value>
+  </data>
+  <data name="Column_DataTransferRate_Primary" xml:space="preserve">
+    <value>Système international — base 10 (1000ⁿ)</value>
+  </data>
+  <data name="Column_DataTransferRate_Secondary" xml:space="preserve">
+    <value>Norme IEC — base 2 (1024ⁿ)</value>
+  </data>
+  <data name="Column_Mass_Primary" xml:space="preserve">
+    <value>Métrique</value>
+  </data>
+  <data name="Column_Mass_Secondary" xml:space="preserve">
+    <value>Impérial et américain</value>
+  </data>
+  <data name="Column_Volume_Primary" xml:space="preserve">
+    <value>Métrique</value>
+  </data>
+  <data name="Column_Volume_Secondary" xml:space="preserve">
+    <value>Américain et impérial</value>
+  </data>
+  <data name="Column_Speed_Primary" xml:space="preserve">
+    <value>Métrique</value>
+  </data>
+  <data name="Column_Speed_Secondary" xml:space="preserve">
+    <value>Impérial et nautique</value>
+  </data>
+  <data name="Column_Length_Primary" xml:space="preserve">
+    <value>Métrique</value>
+  </data>
+  <data name="Column_Length_Secondary" xml:space="preserve">
+    <value>Impérial et nautique</value>
+  </data>
+  <data name="Column_Temperature_Primary" xml:space="preserve">
+    <value>Celsius et Kelvin (SI)</value>
+  </data>
+  <data name="Column_Temperature_Secondary" xml:space="preserve">
+    <value>Fahrenheit</value>
+  </data>
+  <data name="Column_Time_Primary" xml:space="preserve">
+    <value>Seconde et fractions</value>
+  </data>
+  <data name="Column_Time_Secondary" xml:space="preserve">
+    <value>Minutes et plus</value>
+  </data>
+  <data name="Unit_Bit" xml:space="preserve">
+    <value>Bit</value>
+  </data>
+  <data name="Unit_Byte" xml:space="preserve">
+    <value>Octet</value>
+  </data>
+  <data name="Unit_Kilobyte" xml:space="preserve">
+    <value>Kilooctet</value>
+  </data>
+  <data name="Unit_Megabyte" xml:space="preserve">
+    <value>Mégaoctet</value>
+  </data>
+  <data name="Unit_Gigabyte" xml:space="preserve">
+    <value>Gigaoctet</value>
+  </data>
+  <data name="Unit_Terabyte" xml:space="preserve">
+    <value>Téraoctet</value>
+  </data>
+  <data name="Unit_Petabyte" xml:space="preserve">
+    <value>Pétaoctet</value>
+  </data>
+  <data name="Unit_Kibibyte" xml:space="preserve">
+    <value>Kibioctet</value>
+  </data>
+  <data name="Unit_Mebibyte" xml:space="preserve">
+    <value>Mébioctet</value>
+  </data>
+  <data name="Unit_Gibibyte" xml:space="preserve">
+    <value>Gibioctet</value>
+  </data>
+  <data name="Unit_Tebibyte" xml:space="preserve">
+    <value>Tébioctet</value>
+  </data>
+  <data name="Unit_Pebibyte" xml:space="preserve">
+    <value>Pébioctet</value>
+  </data>
+  <data name="Unit_BitPerSecond" xml:space="preserve">
+    <value>Bit par seconde</value>
+  </data>
+  <data name="Unit_KilobitPerSecond" xml:space="preserve">
+    <value>Kilobit par seconde</value>
+  </data>
+  <data name="Unit_MegabitPerSecond" xml:space="preserve">
+    <value>Mégabit par seconde</value>
+  </data>
+  <data name="Unit_GigabitPerSecond" xml:space="preserve">
+    <value>Gigabit par seconde</value>
+  </data>
+  <data name="Unit_TerabitPerSecond" xml:space="preserve">
+    <value>Térabit par seconde</value>
+  </data>
+  <data name="Unit_BytePerSecond" xml:space="preserve">
+    <value>Octet par seconde</value>
+  </data>
+  <data name="Unit_KilobytePerSecond" xml:space="preserve">
+    <value>Kilooctet par seconde</value>
+  </data>
+  <data name="Unit_MegabytePerSecond" xml:space="preserve">
+    <value>Mégaoctet par seconde</value>
+  </data>
+  <data name="Unit_GigabytePerSecond" xml:space="preserve">
+    <value>Gigaoctet par seconde</value>
+  </data>
+  <data name="Unit_TerabytePerSecond" xml:space="preserve">
+    <value>Téraoctet par seconde</value>
+  </data>
+  <data name="Unit_KibibitPerSecond" xml:space="preserve">
+    <value>Kibibit par seconde</value>
+  </data>
+  <data name="Unit_MebibitPerSecond" xml:space="preserve">
+    <value>Mébibit par seconde</value>
+  </data>
+  <data name="Unit_GibibitPerSecond" xml:space="preserve">
+    <value>Gibibit par seconde</value>
+  </data>
+  <data name="Unit_KibibytePerSecond" xml:space="preserve">
+    <value>Kibioctet par seconde</value>
+  </data>
+  <data name="Unit_MebibytePerSecond" xml:space="preserve">
+    <value>Mébioctet par seconde</value>
+  </data>
+  <data name="Unit_GibibytePerSecond" xml:space="preserve">
+    <value>Gibioctet par seconde</value>
+  </data>
+  <data name="Unit_TebibytePerSecond" xml:space="preserve">
+    <value>Tébioctet par seconde</value>
+  </data>
+  <data name="Unit_Milligram" xml:space="preserve">
+    <value>Milligramme</value>
+  </data>
+  <data name="Unit_Gram" xml:space="preserve">
+    <value>Gramme</value>
+  </data>
+  <data name="Unit_Kilogram" xml:space="preserve">
+    <value>Kilogramme</value>
+  </data>
+  <data name="Unit_Tonne" xml:space="preserve">
+    <value>Tonne</value>
+  </data>
+  <data name="Unit_Ounce" xml:space="preserve">
+    <value>Once</value>
+  </data>
+  <data name="Unit_Pound" xml:space="preserve">
+    <value>Livre</value>
+  </data>
+  <data name="Unit_Stone" xml:space="preserve">
+    <value>Stone</value>
+  </data>
+  <data name="Unit_Millilitre" xml:space="preserve">
+    <value>Millilitre</value>
+  </data>
+  <data name="Unit_Centilitre" xml:space="preserve">
+    <value>Centilitre</value>
+  </data>
+  <data name="Unit_Decilitre" xml:space="preserve">
+    <value>Décilitre</value>
+  </data>
+  <data name="Unit_Litre" xml:space="preserve">
+    <value>Litre</value>
+  </data>
+  <data name="Unit_CubicMetre" xml:space="preserve">
+    <value>Mètre cube</value>
+  </data>
+  <data name="Unit_FluidOunceUs" xml:space="preserve">
+    <value>Once liquide (US)</value>
+  </data>
+  <data name="Unit_PintUs" xml:space="preserve">
+    <value>Pinte (US)</value>
+  </data>
+  <data name="Unit_GallonUs" xml:space="preserve">
+    <value>Gallon (US)</value>
+  </data>
+  <data name="Unit_PintUk" xml:space="preserve">
+    <value>Pinte (UK)</value>
+  </data>
+  <data name="Unit_GallonUk" xml:space="preserve">
+    <value>Gallon (UK)</value>
+  </data>
+  <data name="Unit_MetrePerSecond" xml:space="preserve">
+    <value>Mètre par seconde</value>
+  </data>
+  <data name="Unit_KilometrePerHour" xml:space="preserve">
+    <value>Kilomètre par heure</value>
+  </data>
+  <data name="Unit_MilePerHour" xml:space="preserve">
+    <value>Mile par heure</value>
+  </data>
+  <data name="Unit_Knot" xml:space="preserve">
+    <value>Nœud</value>
+  </data>
+  <data name="Unit_FootPerSecond" xml:space="preserve">
+    <value>Pied par seconde</value>
+  </data>
+  <data name="Unit_Nanometre" xml:space="preserve">
+    <value>Nanomètre</value>
+  </data>
+  <data name="Unit_Micrometre" xml:space="preserve">
+    <value>Micromètre</value>
+  </data>
+  <data name="Unit_Millimetre" xml:space="preserve">
+    <value>Millimètre</value>
+  </data>
+  <data name="Unit_Centimetre" xml:space="preserve">
+    <value>Centimètre</value>
+  </data>
+  <data name="Unit_Metre" xml:space="preserve">
+    <value>Mètre</value>
+  </data>
+  <data name="Unit_Kilometre" xml:space="preserve">
+    <value>Kilomètre</value>
+  </data>
+  <data name="Unit_Inch" xml:space="preserve">
+    <value>Pouce</value>
+  </data>
+  <data name="Unit_Foot" xml:space="preserve">
+    <value>Pied</value>
+  </data>
+  <data name="Unit_Yard" xml:space="preserve">
+    <value>Yard</value>
+  </data>
+  <data name="Unit_Mile" xml:space="preserve">
+    <value>Mile</value>
+  </data>
+  <data name="Unit_NauticalMile" xml:space="preserve">
+    <value>Mille marin</value>
+  </data>
+  <data name="Unit_Celsius" xml:space="preserve">
+    <value>Degré Celsius</value>
+  </data>
+  <data name="Unit_Kelvin" xml:space="preserve">
+    <value>Kelvin</value>
+  </data>
+  <data name="Unit_Fahrenheit" xml:space="preserve">
+    <value>Degré Fahrenheit</value>
+  </data>
+  <data name="Unit_Nanosecond" xml:space="preserve">
+    <value>Nanoseconde</value>
+  </data>
+  <data name="Unit_Microsecond" xml:space="preserve">
+    <value>Microseconde</value>
+  </data>
+  <data name="Unit_Millisecond" xml:space="preserve">
+    <value>Milliseconde</value>
+  </data>
+  <data name="Unit_Second" xml:space="preserve">
+    <value>Seconde</value>
+  </data>
+  <data name="Unit_Minute" xml:space="preserve">
+    <value>Minute</value>
+  </data>
+  <data name="Unit_Hour" xml:space="preserve">
+    <value>Heure</value>
+  </data>
+  <data name="Unit_Day" xml:space="preserve">
+    <value>Jour</value>
+  </data>
+  <data name="Unit_Week" xml:space="preserve">
+    <value>Semaine</value>
+  </data>
+  <data name="Symbol_Byte" xml:space="preserve">
+    <value>o</value>
+  </data>
+  <data name="Symbol_Kilobyte" xml:space="preserve">
+    <value>Ko</value>
+  </data>
+  <data name="Symbol_Megabyte" xml:space="preserve">
+    <value>Mo</value>
+  </data>
+  <data name="Symbol_Gigabyte" xml:space="preserve">
+    <value>Go</value>
+  </data>
+  <data name="Symbol_Terabyte" xml:space="preserve">
+    <value>To</value>
+  </data>
+  <data name="Symbol_Petabyte" xml:space="preserve">
+    <value>Po</value>
+  </data>
+  <data name="Symbol_Kibibyte" xml:space="preserve">
+    <value>Kio</value>
+  </data>
+  <data name="Symbol_Mebibyte" xml:space="preserve">
+    <value>Mio</value>
+  </data>
+  <data name="Symbol_Gibibyte" xml:space="preserve">
+    <value>Gio</value>
+  </data>
+  <data name="Symbol_Tebibyte" xml:space="preserve">
+    <value>Tio</value>
+  </data>
+  <data name="Symbol_Pebibyte" xml:space="preserve">
+    <value>Pio</value>
+  </data>
+  <data name="Symbol_BytePerSecond" xml:space="preserve">
+    <value>o/s</value>
+  </data>
+  <data name="Symbol_KilobytePerSecond" xml:space="preserve">
+    <value>ko/s</value>
+  </data>
+  <data name="Symbol_MegabytePerSecond" xml:space="preserve">
+    <value>Mo/s</value>
+  </data>
+  <data name="Symbol_GigabytePerSecond" xml:space="preserve">
+    <value>Go/s</value>
+  </data>
+  <data name="Symbol_TerabytePerSecond" xml:space="preserve">
+    <value>To/s</value>
+  </data>
+  <data name="Symbol_KibibytePerSecond" xml:space="preserve">
+    <value>Kio/s</value>
+  </data>
+  <data name="Symbol_MebibytePerSecond" xml:space="preserve">
+    <value>Mio/s</value>
+  </data>
+  <data name="Symbol_GibibytePerSecond" xml:space="preserve">
+    <value>Gio/s</value>
+  </data>
+  <data name="Symbol_TebibytePerSecond" xml:space="preserve">
+    <value>Tio/s</value>
+  </data>
+  <data name="Symbol_Knot" xml:space="preserve">
+    <value>nd</value>
+  </data>
+  <data name="Symbol_Day" xml:space="preserve">
+    <value>j</value>
+  </data>
+  <data name="Symbol_Week" xml:space="preserve">
+    <value>sem</value>
+  </data>
+</root>

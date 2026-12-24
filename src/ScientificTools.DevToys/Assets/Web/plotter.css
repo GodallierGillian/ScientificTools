@@ -1,0 +1,116 @@
+html, body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  overflow: hidden;
+  font-family: "Segoe UI Variable Text", "Segoe UI", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+  font-size: 12px;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+#container {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 240px;
+}
+
+#plot {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  cursor: crosshair;
+  touch-action: none;
+}
+
+#plot.dragging {
+  cursor: grabbing;
+}
+
+#legend {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  padding: 6px 8px;
+  border-radius: 6px;
+  border: 1px solid var(--grid);
+  background: var(--panel);
+  pointer-events: none;
+}
+
+#legend:empty {
+  display: none;
+}
+
+.legend-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  line-height: 20px;
+  white-space: nowrap;
+}
+
+.legend-swatch {
+  width: 20px;
+  height: 3px;
+  border-radius: 2px;
+}
+
+#tooltip {
+  position: absolute;
+  padding: 4px 8px;
+  border-radius: 6px;
+  border: 1px solid var(--grid);
+  background: var(--panel);
+  pointer-events: none;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+#tooltip .kind {
+  font-weight: 600;
+}
+
+#bounds, #hint {
+  position: absolute;
+  bottom: 6px;
+  padding: 2px 6px;
+  border-radius: 4px;
+  background: var(--panel);
+  opacity: 0.85;
+  pointer-events: none;
+  font-variant-numeric: tabular-nums;
+}
+
+#bounds {
+  right: 6px;
+}
+
+#hint {
+  left: 6px;
+  transition: opacity 1s;
+}
+
+#empty {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  opacity: 0.7;
+  pointer-events: none;
+}
+
+/* Static image rendered by the extension, shown until the interactive plot starts. */
+#fallback {
+  position: absolute;
+  inset: 0;
+}
+
+#fallback svg {
+  width: 100%;
+  height: 100%;
+}

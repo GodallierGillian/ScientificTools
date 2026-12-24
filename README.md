@@ -1,32 +1,45 @@
-# DevToys extension template
+# ScientificTools
 
-Minimal starting point for a DevToys 2.x extension: a single tool that shows "Hello".
+A [DevToys](https://devtoys.app) 2 extension, 100 % offline, available in English and French. It adds a **Mathematics** group with three tools:
 
-## Files
+- **Scientific Calculator**: expressions, variables, history, and a choice of three keypads.
+- **Graphing Calculator**: up to 6 functions of x or equations such as `x^2 + y^2 = 1`, which can call each other, with a keypad, remarkable points, PNG and SVG export.
+- **Unit converter**: data, transfer rates and physical units, all at once and exact.
 
-| File | Role |
+It replaces the former `Scientific-Calculator` and `Unit-Converter` extensions: uninstall them first, since they declare the same tools and commands.
+
+The user guide, with screenshots, is in the [wiki](https://github.com/GodallierGillian/ScientificTools/wiki).
+
+## Command line
+
+```sh
+devtoys.cli calc -e "2 * sin(pi / 4)"
+devtoys.cli units -i "1.5 GiB" --to MB
+```
+
+## Project layout
+
+| Folder | Content |
 |---|---|
-| `DemoToolGui.cs` | The tool: metadata (icon, group, titles) and UI (`View`). |
-| `DemoToolAssemblyIdentifier.cs` | Lets DevToys find the resources (texts, fonts) of this assembly. |
-| `DemoTool.resx` / `DemoTool.Designer.cs` | Localized texts (titles, description, labels). |
-| `.vscode/`, `Properties/launchSettings.json` | Run DevToys in debug mode with the extension loaded. |
+| `src/ScientificTools.DevToys/Core` | Parser, evaluation, graphs (`Graphing`) and conversions (`Units`), without user interface. |
+| `src/ScientificTools.DevToys/UI` | The three tools and the two commands. |
+| `src/ScientificTools.DevToys/SmartDetection` | Clipboard detection of expressions and quantities. |
+| `src/ScientificTools.DevToys/Assets/Web` | Web assets shown in the web views. |
+| `src/ScientificTools.DevToys/Resources` | Texts in English and French. |
+| `tests/ScientificTools.DevToys.Tests` | xUnit tests. |
+| `tools/ScientificTools.DocsGenerator` | Screenshots of the wiki, taken by `generate-docs.ps1`. |
 
-## Prerequisites
+## Development
 
-- .NET 10 SDK
-- DevToys 2.x installed, and the environment variable `DevToysGuiDebugEntryPoint` set to the path of `DevToys.exe`
-  (optionally `DevToysCliDebugEntryPoint` for the CLI).
+Prerequisites: .NET 8 SDK or later, and DevToys 2.
 
-## Run
+```sh
+dotnet test ScientificTools.DevToys.sln
+dotnet pack src/ScientificTools.DevToys -c Release -o artifacts
+```
 
-- VS Code: F5 ("Lancer DevToys Debug").
-- Visual Studio: pick the "DevToys GUI" profile and start.
+To debug inside DevToys, set the `DevToysGuiDebugEntryPoint` variable to the path of `DevToys.exe`, then press F5 in VS Code or start the "DevToys GUI" profile in Visual Studio.
 
-DevToys loads the extension from the folder given by `EXTRAPLUGIN` (`bin/Debug/net10.0`).
+## License
 
-## Create a new extension from this template
-
-1. Copy the folder and rename `DemoTool` everywhere (file names, namespace, `[Name]`, `ResourceManagerBaseName`, class names).
-2. Edit the texts in the `.resx`. When you add or rename an entry, also update `DemoTool.Designer.cs`
-   (Visual Studio regenerates it automatically; `dotnet build` does not).
-3. Build the UI in `View` (`using static DevToys.Api.GUI;`).
+Apache 2.0: see [LICENSE](LICENSE) and [NOTICE](NOTICE).

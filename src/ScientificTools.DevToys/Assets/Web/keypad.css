@@ -1,0 +1,165 @@
+html, body {
+  margin: 0;
+  padding: 0;
+  height: auto;
+  background: transparent;
+  overflow: hidden;
+  font-family: "Segoe UI Variable Text", "Segoe UI", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+/* Room between the keypad and the border of the web view. */
+body { box-sizing: border-box; padding: 10px; }
+
+#keypad {
+  position: relative;
+  box-sizing: border-box;
+  margin: 0 auto;
+}
+
+.row {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+}
+
+.key, .arrow {
+  box-sizing: border-box;
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  font: inherit;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.key:hover, .arrow:hover { filter: brightness(1.18); }
+.key:active, .arrow:active { transform: translateY(1px); filter: brightness(0.9); }
+.key:focus-visible, .arrow:focus-visible { outline: 2px solid #8f7bf0; outline-offset: 2px; }
+
+.menu {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  box-sizing: border-box;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  align-content: start;
+  gap: 8px;
+}
+
+.menu[hidden], template.menu, template.shift-menu { display: none; }
+
+/* ------------------------------------------------------------------ Standard */
+
+.standard .keys { display: grid; gap: 6px; }
+.standard .row { gap: 6px; }
+.standard .above { display: none; }
+
+.standard .key {
+  height: 38px;
+  border-radius: 8px;
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.standard.dark .function, .standard.dark .control { background: #3a3a44; color: #ececf1; }
+.standard.dark .digit { background: #50505d; color: #ffffff; }
+.standard.light .function, .standard.light .control { background: #dfdbea; color: #25232e; }
+.standard.light .digit { background: #ffffff; color: #25232e; box-shadow: inset 0 0 0 1px #cfcbdd; }
+.standard .equal { background: #6a4fd8; color: #ffffff; font-size: 18px; }
+.standard.dark[data-angle="degrees"] .angle-degrees, .standard.dark[data-angle="radians"] .angle-radians { color: #b3a4ff; box-shadow: inset 0 0 0 1px #b3a4ff; }
+.standard.light[data-angle="degrees"] .angle-degrees, .standard.light[data-angle="radians"] .angle-radians { color: #5438c4; box-shadow: inset 0 0 0 1px #5438c4; }
+.standard[data-modifier="shift"] .shift-key { background: #6a4fd8; color: #ffffff; }
+
+/* Menu of the graph keypad. */
+.standard .menu { inset: 0; grid-template-columns: repeat(4, minmax(0, 1fr)); align-content: center; }
+.standard.dark .menu { background: #2d2d2d; }
+.standard.light .menu { background: #fbfbfb; }
+
+/* ------------------------------------------------------------------ Handheld calculators */
+
+.handheld {
+  max-width: 400px;
+  padding: 14px 18px 18px;
+}
+
+.handheld .row { gap: 7px; }
+
+.above {
+  display: flex;
+  justify-content: space-between;
+  height: 14px;
+  padding: 0 3px;
+  font-size: 10px;
+  font-weight: 700;
+  line-height: 15px;
+  white-space: nowrap;
+}
+
+.handheld .key {
+  height: 28px;
+  border-radius: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  box-shadow: 0 2px 0 rgba(0, 0, 0, 0.35);
+}
+
+.handheld .digit, .handheld .delete, .handheld .operator, .handheld .equal { height: 32px; font-size: 17px; }
+.handheld .delete, .handheld .equal { font-size: 13px; }
+
+.top { display: grid; }
+.shift-layout .top { grid-template-columns: 4fr 2fr; gap: 10px; }
+.second-layout .top { grid-template-columns: 3fr 2fr; gap: 10px; }
+
+.pad {
+  display: grid;
+  grid-template: 1fr 1fr 1fr / 1fr 1fr 1fr;
+  align-self: center;
+  justify-self: center;
+  width: 86px;
+  height: 78px;
+  margin-top: 8px;
+  overflow: hidden;
+  border-radius: 12px;
+}
+
+.arrow { background: transparent; font-size: 11px; }
+.arrow.previous { grid-area: 1 / 1 / 2 / 4; }
+.arrow.left { grid-area: 2 / 1 / 3 / 2; }
+.arrow.right { grid-area: 2 / 3 / 3 / 4; }
+.arrow.next { grid-area: 3 / 1 / 4 / 4; }
+
+.handheld .menu { inset: 0; padding: 26px 18px; border-radius: inherit; align-content: center; }
+.handheld .menu .key { height: 36px; }
+
+/* Same neutral body for both layouts, with the colors of the extension. */
+.handheld { border-radius: 14px; }
+.handheld.dark { background: #26262c; color: #ececf1; box-shadow: inset 0 0 0 1px #44444e; }
+.handheld.light { background: #eceaf4; color: #25232e; box-shadow: inset 0 0 0 1px #cfcbdd; }
+
+.handheld.dark .control { background: #3a3a44; color: #ececf1; }
+.handheld.dark .digit { background: #50505d; color: #ffffff; }
+.handheld.dark .operator, .handheld.dark .delete { background: #45455a; color: #ffffff; }
+.handheld.light .control { background: #d6d2e4; color: #25232e; }
+.handheld.light .digit { background: #ffffff; color: #25232e; }
+.handheld.light .operator, .handheld.light .delete { background: #c3bdd8; color: #25232e; }
+.handheld .equal { background: #6a4fd8; color: #ffffff; }
+.handheld .shift-key { background: #d9569f; color: #ffffff; }
+.handheld .alpha-key { background: #12857a; color: #ffffff; }
+.handheld.dark .shift { color: #f29ac8; }
+.handheld.dark .letter { color: #5fd0c2; }
+.handheld.light .shift { color: #a92671; }
+.handheld.light .letter { color: #0b6a60; }
+.handheld.dark .pad { background: #3a3a44; }
+.handheld.light .pad { background: #d6d2e4; }
+.handheld .arrow { color: inherit; }
+.handheld.dark .menu { background: #26262c; box-shadow: inset 0 0 0 1px #44444e; }
+.handheld.light .menu { background: #eceaf4; box-shadow: inset 0 0 0 1px #cfcbdd; }
+
+/* The labels of the pending SHIFT or ALPHA stand out. */
+[data-modifier="shift"] .letter, [data-modifier="alpha"] .shift { opacity: 0.25; }
+.handheld[data-modifier="shift"] .shift-key, .handheld[data-modifier="alpha"] .alpha-key { outline: 3px solid currentColor; outline-offset: 1px; }

@@ -1,0 +1,881 @@
+<?xml version="1.0" encoding="utf-8"?>
+<root>
+  <xsd:schema id="root" xmlns="" xmlns:xsd="http://www.w3.org/2001/XMLSchema" xmlns:msdata="urn:schemas-microsoft-com:xml-msdata">
+    <xsd:import namespace="http://www.w3.org/XML/1998/namespace" />
+    <xsd:element name="root" msdata:IsDataSet="true">
+      <xsd:complexType>
+        <xsd:choice maxOccurs="unbounded">
+          <xsd:element name="metadata">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" />
+              </xsd:sequence>
+              <xsd:attribute name="name" use="required" type="xsd:string" />
+              <xsd:attribute name="type" type="xsd:string" />
+              <xsd:attribute name="mimetype" type="xsd:string" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="assembly">
+            <xsd:complexType>
+              <xsd:attribute name="alias" type="xsd:string" />
+              <xsd:attribute name="name" type="xsd:string" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="data">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+                <xsd:element name="comment" type="xsd:string" minOccurs="0" msdata:Ordinal="2" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" msdata:Ordinal="1" />
+              <xsd:attribute name="type" type="xsd:string" msdata:Ordinal="3" />
+              <xsd:attribute name="mimetype" type="xsd:string" msdata:Ordinal="4" />
+              <xsd:attribute ref="xml:space" />
+            </xsd:complexType>
+          </xsd:element>
+          <xsd:element name="resheader">
+            <xsd:complexType>
+              <xsd:sequence>
+                <xsd:element name="value" type="xsd:string" minOccurs="0" msdata:Ordinal="1" />
+              </xsd:sequence>
+              <xsd:attribute name="name" type="xsd:string" use="required" />
+            </xsd:complexType>
+          </xsd:element>
+        </xsd:choice>
+      </xsd:complexType>
+    </xsd:element>
+  </xsd:schema>
+  <resheader name="resmimetype">
+    <value>text/microsoft-resx</value>
+  </resheader>
+  <resheader name="version">
+    <value>2.0</value>
+  </resheader>
+  <resheader name="reader">
+    <value>System.Resources.ResXResourceReader, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <resheader name="writer">
+    <value>System.Resources.ResXResourceWriter, System.Windows.Forms, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089</value>
+  </resheader>
+  <data name="ShortDisplayTitle" xml:space="preserve">
+    <value>Scientific Calculator</value>
+    <comment>Short title in the side bar</comment>
+  </data>
+  <data name="LongDisplayTitle" xml:space="preserve">
+    <value>Scientific Calculator</value>
+  </data>
+  <data name="Description" xml:space="preserve">
+    <value>Calculate with variables, history and bitwise operators</value>
+  </data>
+  <data name="AccessibleName" xml:space="preserve">
+    <value>Scientific calculator</value>
+  </data>
+  <data name="SearchKeywords" xml:space="preserve">
+    <value>calculator, math, scientific, programmer, sin, log, bitwise, hex, binary</value>
+  </data>
+  <data name="GroupTitle" xml:space="preserve">
+    <value>Mathematics</value>
+    <comment>Name of the tool group in the side bar</comment>
+  </data>
+  <data name="EvaluateHint" xml:space="preserve">
+    <value>Press Enter or = to evaluate.</value>
+  </data>
+  <data name="AngleUnitTitle" xml:space="preserve">
+    <value>Angle unit</value>
+  </data>
+  <data name="AngleUnitDescription" xml:space="preserve">
+    <value>Shared by both calculators</value>
+  </data>
+  <data name="AngleUnitRadians" xml:space="preserve">
+    <value>Radians</value>
+  </data>
+  <data name="AngleUnitDegrees" xml:space="preserve">
+    <value>Degrees</value>
+  </data>
+  <data name="ExpressionTitle" xml:space="preserve">
+    <value>Expression</value>
+  </data>
+  <data name="OtherBasesFormat" xml:space="preserve">
+    <value>Hex {0}    Bin {1}    Oct {2}</value>
+    <comment>{0} hexadecimal, {1} binary, {2} octal</comment>
+  </data>
+  <data name="EvaluateButton" xml:space="preserve">
+    <value>Evaluate (=)</value>
+  </data>
+  <data name="ClearButton" xml:space="preserve">
+    <value>Clear</value>
+  </data>
+  <data name="BackspaceButton" xml:space="preserve">
+    <value>Delete last character</value>
+  </data>
+  <data name="CopyResultButton" xml:space="preserve">
+    <value>Copy result</value>
+  </data>
+  <data name="KeypadTitle" xml:space="preserve">
+    <value>Keypad</value>
+  </data>
+  <data name="KeypadDescription" xml:space="preserve">
+    <value>Layout of the keys</value>
+  </data>
+  <data name="KeypadFunctions" xml:space="preserve">
+    <value>Functions</value>
+  </data>
+  <data name="HistoryTitle" xml:space="preserve">
+    <value>History</value>
+  </data>
+  <data name="HistoryColumnExpression" xml:space="preserve">
+    <value>Expression</value>
+  </data>
+  <data name="HistoryColumnResult" xml:space="preserve">
+    <value>Result</value>
+  </data>
+  <data name="CopyButton" xml:space="preserve">
+    <value>Copy</value>
+  </data>
+  <data name="ClearHistoryButton" xml:space="preserve">
+    <value>Clear history</value>
+  </data>
+  <data name="VariablesTitle" xml:space="preserve">
+    <value>Variables</value>
+  </data>
+  <data name="VariablesColumnName" xml:space="preserve">
+    <value>Name</value>
+  </data>
+  <data name="VariablesColumnValue" xml:space="preserve">
+    <value>Value</value>
+  </data>
+  <data name="RemoveButton" xml:space="preserve">
+    <value>Remove</value>
+  </data>
+  <data name="ClearVariablesButton" xml:space="preserve">
+    <value>Clear variables</value>
+  </data>
+  <data name="FunctionsTitle" xml:space="preserve">
+    <value>Curves</value>
+  </data>
+  <data name="FunctionsDescription" xml:space="preserve">
+    <value>x^2, g(x) = f(x) + 1 or x^2 + y^2 = 1</value>
+  </data>
+  <data name="FunctionSlotTitle" xml:space="preserve">
+    <value>Curve {0}</value>
+    <comment>{0} is the default function name (f, g, h...)</comment>
+  </data>
+  <data name="AddFunctionButton" xml:space="preserve">
+    <value>Add a curve</value>
+  </data>
+  <data name="ShownText" xml:space="preserve">
+    <value>Shown</value>
+  </data>
+  <data name="HiddenText" xml:space="preserve">
+    <value>Hidden</value>
+  </data>
+  <data name="ViewTitle" xml:space="preserve">
+    <value>View</value>
+  </data>
+  <data name="ViewDescription" xml:space="preserve">
+    <value>Bounds, scale, angles and points</value>
+  </data>
+  <data name="ZoomInButton" xml:space="preserve">
+    <value>Zoom in</value>
+  </data>
+  <data name="ZoomOutButton" xml:space="preserve">
+    <value>Zoom out</value>
+  </data>
+  <data name="ResetViewButton" xml:space="preserve">
+    <value>Reset view</value>
+  </data>
+  <data name="XMinTitle" xml:space="preserve">
+    <value>X min</value>
+  </data>
+  <data name="XMaxTitle" xml:space="preserve">
+    <value>X max</value>
+  </data>
+  <data name="YMinTitle" xml:space="preserve">
+    <value>Y min</value>
+  </data>
+  <data name="YMaxTitle" xml:space="preserve">
+    <value>Y max</value>
+  </data>
+  <data name="InvalidBounds" xml:space="preserve">
+    <value>Each minimum must be lower than its maximum.</value>
+  </data>
+  <data name="ShowPointsTitle" xml:space="preserve">
+    <value>Remarkable points</value>
+  </data>
+  <data name="ShowPointsDescription" xml:space="preserve">
+    <value>Roots, extrema and intersections</value>
+  </data>
+  <data name="ExportPngButton" xml:space="preserve">
+    <value>Export PNG</value>
+  </data>
+  <data name="ExportSvgButton" xml:space="preserve">
+    <value>Export SVG</value>
+  </data>
+  <data name="ExportSucceeded" xml:space="preserve">
+    <value>The graph has been exported.</value>
+  </data>
+  <data name="ExportFailed" xml:space="preserve">
+    <value>The graph could not be exported: {0}</value>
+  </data>
+  <data name="PointsColumnKind" xml:space="preserve">
+    <value>Type</value>
+  </data>
+  <data name="PointsColumnFunction" xml:space="preserve">
+    <value>Curve</value>
+  </data>
+  <data name="PointsColumnX" xml:space="preserve">
+    <value>x</value>
+  </data>
+  <data name="PointsColumnY" xml:space="preserve">
+    <value>y</value>
+  </data>
+  <data name="PointRoot" xml:space="preserve">
+    <value>Root</value>
+  </data>
+  <data name="PointYIntercept" xml:space="preserve">
+    <value>Y-intercept</value>
+  </data>
+  <data name="PointMinimum" xml:space="preserve">
+    <value>Local minimum</value>
+  </data>
+  <data name="PointMaximum" xml:space="preserve">
+    <value>Local maximum</value>
+  </data>
+  <data name="PointIntersection" xml:space="preserve">
+    <value>Intersection</value>
+  </data>
+  <data name="PlotterHint" xml:space="preserve">
+    <value>Scroll to zoom (Shift: x only, Alt: y only) · Drag to pan · Double-click to reset</value>
+  </data>
+  <data name="PlotterNoFunction" xml:space="preserve">
+    <value>Type a curve, e.g. x^2 or x^2 + y^2 = 1</value>
+  </data>
+  <data name="PointsAnalyzedRange" xml:space="preserve">
+    <value>Remarkable points for x ∈ [{0}, {1}]</value>
+  </data>
+  <data name="Error_EmptyExpression" xml:space="preserve">
+    <value>The expression is empty.</value>
+  </data>
+  <data name="Error_UnexpectedCharacter" xml:space="preserve">
+    <value>Unexpected character '{0}' at position {1}.</value>
+  </data>
+  <data name="Error_UnexpectedToken" xml:space="preserve">
+    <value>Unexpected '{0}' at position {1}.</value>
+  </data>
+  <data name="Error_UnexpectedEnd" xml:space="preserve">
+    <value>The expression is incomplete.</value>
+  </data>
+  <data name="Error_MissingClosingParenthesis" xml:space="preserve">
+    <value>Missing ')' for the '(' at position {1}.</value>
+  </data>
+  <data name="Error_InvalidNumber" xml:space="preserve">
+    <value>Invalid number '{0}'.</value>
+  </data>
+  <data name="Error_UnknownVariable" xml:space="preserve">
+    <value>Unknown variable '{0}'.</value>
+  </data>
+  <data name="Error_UnknownFunction" xml:space="preserve">
+    <value>Unknown function '{0}'.</value>
+  </data>
+  <data name="Error_WrongArgumentCount" xml:space="preserve">
+    <value>Wrong number of arguments for '{0}'.</value>
+  </data>
+  <data name="Error_ReservedName" xml:space="preserve">
+    <value>'{0}' is reserved and cannot be redefined.</value>
+  </data>
+  <data name="Error_BitwiseRequiresIntegers" xml:space="preserve">
+    <value>Bitwise operators (&amp;, |, xor, ~, &lt;&lt;, &gt;&gt;) only accept integers.</value>
+  </data>
+  <data name="Error_InvalidShiftCount" xml:space="preserve">
+    <value>The shift count must be between 0 and 63 (got {0}).</value>
+  </data>
+  <data name="Error_FunctionDefinitionNotAllowed" xml:space="preserve">
+    <value>Functions such as {0}(x) = … belong in the Graphing Calculator.</value>
+  </data>
+  <data name="Error_Unexpected" xml:space="preserve">
+    <value>Unexpected error: {0}</value>
+  </data>
+  <data name="CliDescription" xml:space="preserve">
+    <value>Evaluate an expression, or analyze a function or an equation.</value>
+  </data>
+  <data name="CliExpressionOption" xml:space="preserve">
+    <value>Expression, or curve to analyze with --analyze.</value>
+  </data>
+  <data name="CliDegreesOption" xml:space="preserve">
+    <value>Use degrees instead of radians.</value>
+  </data>
+  <data name="CliAnalyzeOption" xml:space="preserve">
+    <value>List the remarkable points of a function of x or of an equation.</value>
+  </data>
+  <data name="CliXMinOption" xml:space="preserve">
+    <value>Lower bound of x for --analyze (default: -10).</value>
+  </data>
+  <data name="CliXMaxOption" xml:space="preserve">
+    <value>Upper bound of x for --analyze (default: 10).</value>
+  </data>
+  <data name="CliNoPoints" xml:space="preserve">
+    <value>No remarkable point in the range.</value>
+  </data>
+  <data name="GraphShortDisplayTitle" xml:space="preserve">
+    <value>Graphing Calculator</value>
+  </data>
+  <data name="GraphLongDisplayTitle" xml:space="preserve">
+    <value>Graphing Calculator</value>
+  </data>
+  <data name="GraphDescription" xml:space="preserve">
+    <value>Plot functions and equations, and find their remarkable points</value>
+  </data>
+  <data name="GraphAccessibleName" xml:space="preserve">
+    <value>Graphing calculator</value>
+  </data>
+  <data name="GraphSearchKeywords" xml:space="preserve">
+    <value>graph, plot, function, curve, root, extremum, intersection, math, calculator</value>
+  </data>
+  <data name="ColorBlue" xml:space="preserve">
+    <value>Blue</value>
+  </data>
+  <data name="ColorOrange" xml:space="preserve">
+    <value>Orange</value>
+  </data>
+  <data name="ColorGreen" xml:space="preserve">
+    <value>Green</value>
+  </data>
+  <data name="ColorMagenta" xml:space="preserve">
+    <value>Magenta</value>
+  </data>
+  <data name="ColorViolet" xml:space="preserve">
+    <value>Violet</value>
+  </data>
+  <data name="ColorTeal" xml:space="preserve">
+    <value>Teal</value>
+  </data>
+  <data name="ColorRed" xml:space="preserve">
+    <value>Red</value>
+  </data>
+  <data name="ColorYellow" xml:space="preserve">
+    <value>Yellow</value>
+  </data>
+  <data name="ColorPink" xml:space="preserve">
+    <value>Pink</value>
+  </data>
+  <data name="ColorLightGreen" xml:space="preserve">
+    <value>Light green</value>
+  </data>
+  <data name="ColorBrown" xml:space="preserve">
+    <value>Brown</value>
+  </data>
+  <data name="ColorGray" xml:space="preserve">
+    <value>Gray</value>
+  </data>
+  <data name="CurveStyleTitle" xml:space="preserve">
+    <value>Style of curve {0}</value>
+  </data>
+  <data name="PresetColorsTitle" xml:space="preserve">
+    <value>Preset colors</value>
+  </data>
+  <data name="CustomColor" xml:space="preserve">
+    <value>Custom</value>
+  </data>
+  <data name="HexColorTitle" xml:space="preserve">
+    <value>Color (hexadecimal)</value>
+  </data>
+  <data name="RedTitle" xml:space="preserve">
+    <value>Red</value>
+  </data>
+  <data name="GreenTitle" xml:space="preserve">
+    <value>Green</value>
+  </data>
+  <data name="BlueTitle" xml:space="preserve">
+    <value>Blue</value>
+  </data>
+  <data name="ThicknessTitle" xml:space="preserve">
+    <value>Thickness (px)</value>
+  </data>
+  <data name="InvalidHexColor" xml:space="preserve">
+    <value>Expected #rrggbb, e.g. #2f7ed8.</value>
+  </data>
+  <data name="CloseButton" xml:space="preserve">
+    <value>Close</value>
+  </data>
+  <data name="Error_EquationNotAllowed" xml:space="preserve">
+    <value>Equations such as x^2 + y^2 = 1 belong in the Graphing Calculator.</value>
+  </data>
+  <data name="Error_CircularDefinition" xml:space="preserve">
+    <value>'{0}' is defined in terms of itself.</value>
+  </data>
+  <data name="Error_DefinitionTooLarge" xml:space="preserve">
+    <value>Too many nested functions.</value>
+  </data>
+  <data name="EqualScaleTitle" xml:space="preserve">
+    <value>Same scale on both axes</value>
+  </data>
+  <data name="EqualScaleDescription" xml:space="preserve">
+    <value>Keeps the circles of equations round</value>
+  </data>
+  <data name="KeypadStandard" xml:space="preserve">
+    <value>Standard</value>
+  </data>
+  <data name="KeypadShiftLayout" xml:space="preserve">
+    <value>SHIFT and ALPHA</value>
+  </data>
+  <data name="KeypadSecondLayout" xml:space="preserve">
+    <value>2nd and ALPHA</value>
+  </data>
+  <data name="MoreKeysTitle" xml:space="preserve">
+    <value>More keys</value>
+  </data>
+  <data name="MoreKeysDescription" xml:space="preserve">
+    <value>Other functions, bases and bitwise operators</value>
+  </data>
+  <data name="KeypadProgrammer" xml:space="preserve">
+    <value>Programmer</value>
+  </data>
+  <data name="FractionButton" xml:space="preserve">
+    <value>F↔D</value>
+  </data>
+  <data name="PreviousExpressionButton" xml:space="preserve">
+    <value>Previous expression</value>
+  </data>
+  <data name="NextExpressionButton" xml:space="preserve">
+    <value>Next expression</value>
+  </data>
+  <data name="KeypadShiftName" xml:space="preserve">
+    <value>Inverse functions</value>
+  </data>
+  <data name="KeypadExponentName" xml:space="preserve">
+    <value>Power of ten</value>
+  </data>
+  <data name="KeypadStoreName" xml:space="preserve">
+    <value>Store in a variable</value>
+  </data>
+  <data name="KeypadLeftName" xml:space="preserve">
+    <value>Move left</value>
+  </data>
+  <data name="KeypadRightName" xml:space="preserve">
+    <value>Move right</value>
+  </data>
+  <data name="KeypadSecondKey" xml:space="preserve">
+    <value>2nd</value>
+  </data>
+  <data name="KeypadDeleteKey" xml:space="preserve">
+    <value>del</value>
+  </data>
+  <data name="KeypadClearKey" xml:space="preserve">
+    <value>clear</value>
+  </data>
+  <data name="KeypadEnterKey" xml:space="preserve">
+    <value>enter</value>
+  </data>
+  <data name="KeypadAnswerKey" xml:space="preserve">
+    <value>ans</value>
+  </data>
+  <data name="KeypadEntryKey" xml:space="preserve">
+    <value>entry</value>
+  </data>
+
+  <!-- Unit converter -->
+  <data name="UnitsShortDisplayTitle" xml:space="preserve">
+    <value>Unit converter</value>
+    <comment>Short title of the tool (side bar).</comment>
+  </data>
+  <data name="UnitsLongDisplayTitle" xml:space="preserve">
+    <value>Unit converter</value>
+    <comment>Long title of the tool.</comment>
+  </data>
+  <data name="UnitsDescription" xml:space="preserve">
+    <value>Convert data, transfer rates and physical units, all at once</value>
+    <comment>Description of the tool.</comment>
+  </data>
+  <data name="UnitsAccessibleName" xml:space="preserve">
+    <value>Unit converter tool</value>
+    <comment>Name read by screen readers.</comment>
+  </data>
+  <data name="UnitsSearchKeywords" xml:space="preserve">
+    <value>unit, units, convert, converter, bit, byte, KB, MB, GB, TB, KiB, MiB, GiB, TiB, bandwidth, bitrate, Mbps, mass, weight, kg, lb, ounce, volume, litre, liter, gallon, pint, speed, km/h, mph, knot, length, metre, meter, inch, foot, mile, temperature, celsius, fahrenheit, kelvin, time, duration</value>
+    <comment>Search keywords, comma separated.</comment>
+  </data>
+  <data name="InputTitle" xml:space="preserve">
+    <value>Value</value>
+    <comment>Title of the input field.</comment>
+  </data>
+  <data name="SourceUnitMarker" xml:space="preserve">
+    <value>source unit</value>
+    <comment>Appended to the description of the row of the source unit.</comment>
+  </data>
+  <data name="PrecisionTitle" xml:space="preserve">
+    <value>Decimal places</value>
+    <comment>Title of the precision option.</comment>
+  </data>
+  <data name="PrecisionDescription" xml:space="preserve">
+    <value>For display and copy</value>
+    <comment>Description of the precision option.</comment>
+  </data>
+  <data name="PrecisionExact" xml:space="preserve">
+    <value>Exact (not rounded)</value>
+    <comment>Precision choice: no rounding.</comment>
+  </data>
+  <data name="CopyModeTitle" xml:space="preserve">
+    <value>Copy with unit symbol</value>
+    <comment>Title of the copy mode option.</comment>
+  </data>
+  <data name="CopyModeDescription" xml:space="preserve">
+    <value>On: 1 MiB · Off: 1048576</value>
+    <comment>Description of the copy mode option.</comment>
+  </data>
+  <data name="CopyModeOn" xml:space="preserve">
+    <value>Value + symbol</value>
+    <comment>Copy mode switch, on.</comment>
+  </data>
+  <data name="CopyModeOff" xml:space="preserve">
+    <value>Value only</value>
+    <comment>Copy mode switch, off.</comment>
+  </data>
+  <data name="CopiedTitle" xml:space="preserve">
+    <value>Copied</value>
+    <comment>Title of the notification shown after a copy.</comment>
+  </data>
+  <data name="InvalidInputTitle" xml:space="preserve">
+    <value>Invalid value</value>
+    <comment>Title of the error bar.</comment>
+  </data>
+  <data name="InvalidInputDescription" xml:space="preserve">
+    <value>Type a number, optionally followed by a unit: 1.5 GiB, 100 km/h.</value>
+    <comment>Help shown in the error bar.</comment>
+  </data>
+  <data name="ErrorInvalidNumber" xml:space="preserve">
+    <value>The value is not a valid number.</value>
+    <comment>Error: invalid number.</comment>
+  </data>
+  <data name="ErrorUnknownUnit" xml:space="preserve">
+    <value>Unknown or ambiguous unit: “{0}”.</value>
+    <comment>Error: unknown unit. {0} = unit typed by the user.</comment>
+  </data>
+  <data name="ErrorIncompatibleUnits" xml:space="preserve">
+    <value>Cannot convert {0} to {1}: these units do not measure the same quantity.</value>
+    <comment>Error: incompatible units. {0}, {1} = unit symbols.</comment>
+  </data>
+  <data name="ErrorMissingUnit" xml:space="preserve">
+    <value>The unit is missing: write it after the value ("1.5 GiB") or use --from.</value>
+    <comment>CLI error: no unit given.</comment>
+  </data>
+  <data name="ErrorInvalidPrecision" xml:space="preserve">
+    <value>Invalid precision “{0}”: use a number from 0 to {1} or “exact”.</value>
+    <comment>CLI error. {0} = value typed, {1} = maximum.</comment>
+  </data>
+  <data name="UnitsCliDescription" xml:space="preserve">
+    <value>Convert a value into every unit of its category, or into a given unit.</value>
+    <comment>Description of the CLI command.</comment>
+  </data>
+  <data name="CliInputOptionDescription" xml:space="preserve">
+    <value>Value to convert, optionally followed by its unit: "1.5 GiB", "100 km/h", "1.5e6".</value>
+    <comment>CLI option --input.</comment>
+  </data>
+  <data name="CliFromOptionDescription" xml:space="preserve">
+    <value>Source unit when --input is a bare number (symbol or name: MiB, kg, Celsius…).</value>
+    <comment>CLI option --from.</comment>
+  </data>
+  <data name="CliToOptionDescription" xml:space="preserve">
+    <value>Target unit: prints only the converted value.</value>
+    <comment>CLI option --to.</comment>
+  </data>
+  <data name="CliPrecisionOptionDescription" xml:space="preserve">
+    <value>Number of decimal places (0 to 20) or "exact" (default).</value>
+    <comment>CLI option --precision.</comment>
+  </data>
+  <data name="CliSymbolOptionDescription" xml:space="preserve">
+    <value>Append the unit symbol to the value printed with --to.</value>
+    <comment>CLI option --symbol.</comment>
+  </data>
+  <data name="Category_DataStorage" xml:space="preserve">
+    <value>Data storage</value>
+  </data>
+  <data name="Category_DataTransferRate" xml:space="preserve">
+    <value>Data transfer rate</value>
+  </data>
+  <data name="Category_Mass" xml:space="preserve">
+    <value>Mass</value>
+  </data>
+  <data name="Category_Volume" xml:space="preserve">
+    <value>Volume</value>
+  </data>
+  <data name="Category_Speed" xml:space="preserve">
+    <value>Speed</value>
+  </data>
+  <data name="Category_Length" xml:space="preserve">
+    <value>Length</value>
+  </data>
+  <data name="Category_Temperature" xml:space="preserve">
+    <value>Temperature</value>
+  </data>
+  <data name="Category_Time" xml:space="preserve">
+    <value>Time</value>
+  </data>
+  <data name="Column_DataStorage_Primary" xml:space="preserve">
+    <value>International System — base 10 (1000ⁿ)</value>
+  </data>
+  <data name="Column_DataStorage_Secondary" xml:space="preserve">
+    <value>IEC standard — base 2 (1024ⁿ)</value>
+  </data>
+  <data name="Column_DataTransferRate_Primary" xml:space="preserve">
+    <value>International System — base 10 (1000ⁿ)</value>
+  </data>
+  <data name="Column_DataTransferRate_Secondary" xml:space="preserve">
+    <value>IEC standard — base 2 (1024ⁿ)</value>
+  </data>
+  <data name="Column_Mass_Primary" xml:space="preserve">
+    <value>Metric</value>
+  </data>
+  <data name="Column_Mass_Secondary" xml:space="preserve">
+    <value>Imperial &amp; US customary</value>
+  </data>
+  <data name="Column_Volume_Primary" xml:space="preserve">
+    <value>Metric</value>
+  </data>
+  <data name="Column_Volume_Secondary" xml:space="preserve">
+    <value>US &amp; imperial</value>
+  </data>
+  <data name="Column_Speed_Primary" xml:space="preserve">
+    <value>Metric</value>
+  </data>
+  <data name="Column_Speed_Secondary" xml:space="preserve">
+    <value>Imperial &amp; nautical</value>
+  </data>
+  <data name="Column_Length_Primary" xml:space="preserve">
+    <value>Metric</value>
+  </data>
+  <data name="Column_Length_Secondary" xml:space="preserve">
+    <value>Imperial &amp; nautical</value>
+  </data>
+  <data name="Column_Temperature_Primary" xml:space="preserve">
+    <value>Celsius &amp; Kelvin (SI)</value>
+  </data>
+  <data name="Column_Temperature_Secondary" xml:space="preserve">
+    <value>Fahrenheit</value>
+  </data>
+  <data name="Column_Time_Primary" xml:space="preserve">
+    <value>Second and fractions</value>
+  </data>
+  <data name="Column_Time_Secondary" xml:space="preserve">
+    <value>Minutes and more</value>
+  </data>
+  <data name="Unit_Bit" xml:space="preserve">
+    <value>Bit</value>
+  </data>
+  <data name="Unit_Byte" xml:space="preserve">
+    <value>Byte</value>
+  </data>
+  <data name="Unit_Kilobyte" xml:space="preserve">
+    <value>Kilobyte</value>
+  </data>
+  <data name="Unit_Megabyte" xml:space="preserve">
+    <value>Megabyte</value>
+  </data>
+  <data name="Unit_Gigabyte" xml:space="preserve">
+    <value>Gigabyte</value>
+  </data>
+  <data name="Unit_Terabyte" xml:space="preserve">
+    <value>Terabyte</value>
+  </data>
+  <data name="Unit_Petabyte" xml:space="preserve">
+    <value>Petabyte</value>
+  </data>
+  <data name="Unit_Kibibyte" xml:space="preserve">
+    <value>Kibibyte</value>
+  </data>
+  <data name="Unit_Mebibyte" xml:space="preserve">
+    <value>Mebibyte</value>
+  </data>
+  <data name="Unit_Gibibyte" xml:space="preserve">
+    <value>Gibibyte</value>
+  </data>
+  <data name="Unit_Tebibyte" xml:space="preserve">
+    <value>Tebibyte</value>
+  </data>
+  <data name="Unit_Pebibyte" xml:space="preserve">
+    <value>Pebibyte</value>
+  </data>
+  <data name="Unit_BitPerSecond" xml:space="preserve">
+    <value>Bit per second</value>
+  </data>
+  <data name="Unit_KilobitPerSecond" xml:space="preserve">
+    <value>Kilobit per second</value>
+  </data>
+  <data name="Unit_MegabitPerSecond" xml:space="preserve">
+    <value>Megabit per second</value>
+  </data>
+  <data name="Unit_GigabitPerSecond" xml:space="preserve">
+    <value>Gigabit per second</value>
+  </data>
+  <data name="Unit_TerabitPerSecond" xml:space="preserve">
+    <value>Terabit per second</value>
+  </data>
+  <data name="Unit_BytePerSecond" xml:space="preserve">
+    <value>Byte per second</value>
+  </data>
+  <data name="Unit_KilobytePerSecond" xml:space="preserve">
+    <value>Kilobyte per second</value>
+  </data>
+  <data name="Unit_MegabytePerSecond" xml:space="preserve">
+    <value>Megabyte per second</value>
+  </data>
+  <data name="Unit_GigabytePerSecond" xml:space="preserve">
+    <value>Gigabyte per second</value>
+  </data>
+  <data name="Unit_TerabytePerSecond" xml:space="preserve">
+    <value>Terabyte per second</value>
+  </data>
+  <data name="Unit_KibibitPerSecond" xml:space="preserve">
+    <value>Kibibit per second</value>
+  </data>
+  <data name="Unit_MebibitPerSecond" xml:space="preserve">
+    <value>Mebibit per second</value>
+  </data>
+  <data name="Unit_GibibitPerSecond" xml:space="preserve">
+    <value>Gibibit per second</value>
+  </data>
+  <data name="Unit_KibibytePerSecond" xml:space="preserve">
+    <value>Kibibyte per second</value>
+  </data>
+  <data name="Unit_MebibytePerSecond" xml:space="preserve">
+    <value>Mebibyte per second</value>
+  </data>
+  <data name="Unit_GibibytePerSecond" xml:space="preserve">
+    <value>Gibibyte per second</value>
+  </data>
+  <data name="Unit_TebibytePerSecond" xml:space="preserve">
+    <value>Tebibyte per second</value>
+  </data>
+  <data name="Unit_Milligram" xml:space="preserve">
+    <value>Milligram</value>
+  </data>
+  <data name="Unit_Gram" xml:space="preserve">
+    <value>Gram</value>
+  </data>
+  <data name="Unit_Kilogram" xml:space="preserve">
+    <value>Kilogram</value>
+  </data>
+  <data name="Unit_Tonne" xml:space="preserve">
+    <value>Tonne (metric ton)</value>
+  </data>
+  <data name="Unit_Ounce" xml:space="preserve">
+    <value>Ounce</value>
+  </data>
+  <data name="Unit_Pound" xml:space="preserve">
+    <value>Pound</value>
+  </data>
+  <data name="Unit_Stone" xml:space="preserve">
+    <value>Stone</value>
+  </data>
+  <data name="Unit_Millilitre" xml:space="preserve">
+    <value>Millilitre</value>
+  </data>
+  <data name="Unit_Centilitre" xml:space="preserve">
+    <value>Centilitre</value>
+  </data>
+  <data name="Unit_Decilitre" xml:space="preserve">
+    <value>Decilitre</value>
+  </data>
+  <data name="Unit_Litre" xml:space="preserve">
+    <value>Litre</value>
+  </data>
+  <data name="Unit_CubicMetre" xml:space="preserve">
+    <value>Cubic metre</value>
+  </data>
+  <data name="Unit_FluidOunceUs" xml:space="preserve">
+    <value>Fluid ounce (US)</value>
+  </data>
+  <data name="Unit_PintUs" xml:space="preserve">
+    <value>Pint (US)</value>
+  </data>
+  <data name="Unit_GallonUs" xml:space="preserve">
+    <value>Gallon (US)</value>
+  </data>
+  <data name="Unit_PintUk" xml:space="preserve">
+    <value>Pint (UK)</value>
+  </data>
+  <data name="Unit_GallonUk" xml:space="preserve">
+    <value>Gallon (UK)</value>
+  </data>
+  <data name="Unit_MetrePerSecond" xml:space="preserve">
+    <value>Metre per second</value>
+  </data>
+  <data name="Unit_KilometrePerHour" xml:space="preserve">
+    <value>Kilometre per hour</value>
+  </data>
+  <data name="Unit_MilePerHour" xml:space="preserve">
+    <value>Mile per hour</value>
+  </data>
+  <data name="Unit_Knot" xml:space="preserve">
+    <value>Knot</value>
+  </data>
+  <data name="Unit_FootPerSecond" xml:space="preserve">
+    <value>Foot per second</value>
+  </data>
+  <data name="Unit_Nanometre" xml:space="preserve">
+    <value>Nanometre</value>
+  </data>
+  <data name="Unit_Micrometre" xml:space="preserve">
+    <value>Micrometre</value>
+  </data>
+  <data name="Unit_Millimetre" xml:space="preserve">
+    <value>Millimetre</value>
+  </data>
+  <data name="Unit_Centimetre" xml:space="preserve">
+    <value>Centimetre</value>
+  </data>
+  <data name="Unit_Metre" xml:space="preserve">
+    <value>Metre</value>
+  </data>
+  <data name="Unit_Kilometre" xml:space="preserve">
+    <value>Kilometre</value>
+  </data>
+  <data name="Unit_Inch" xml:space="preserve">
+    <value>Inch</value>
+  </data>
+  <data name="Unit_Foot" xml:space="preserve">
+    <value>Foot</value>
+  </data>
+  <data name="Unit_Yard" xml:space="preserve">
+    <value>Yard</value>
+  </data>
+  <data name="Unit_Mile" xml:space="preserve">
+    <value>Mile</value>
+  </data>
+  <data name="Unit_NauticalMile" xml:space="preserve">
+    <value>Nautical mile</value>
+  </data>
+  <data name="Unit_Celsius" xml:space="preserve">
+    <value>Degree Celsius</value>
+  </data>
+  <data name="Unit_Kelvin" xml:space="preserve">
+    <value>Kelvin</value>
+  </data>
+  <data name="Unit_Fahrenheit" xml:space="preserve">
+    <value>Degree Fahrenheit</value>
+  </data>
+  <data name="Unit_Nanosecond" xml:space="preserve">
+    <value>Nanosecond</value>
+  </data>
+  <data name="Unit_Microsecond" xml:space="preserve">
+    <value>Microsecond</value>
+  </data>
+  <data name="Unit_Millisecond" xml:space="preserve">
+    <value>Millisecond</value>
+  </data>
+  <data name="Unit_Second" xml:space="preserve">
+    <value>Second</value>
+  </data>
+  <data name="Unit_Minute" xml:space="preserve">
+    <value>Minute</value>
+  </data>
+  <data name="Unit_Hour" xml:space="preserve">
+    <value>Hour</value>
+  </data>
+  <data name="Unit_Day" xml:space="preserve">
+    <value>Day</value>
+  </data>
+  <data name="Unit_Week" xml:space="preserve">
+    <value>Week</value>
+  </data>
+</root>

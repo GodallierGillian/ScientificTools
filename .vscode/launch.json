@@ -7,7 +7,7 @@
             "request": "launch",
             "program": "${env:DevToysGuiDebugEntryPoint}",
             "env": {
-                "EXTRAPLUGIN": "${workspaceFolder}/bin/Debug/net10.0"
+                "EXTRAPLUGIN": "${workspaceFolder}/src/ScientificTools.DevToys/bin/Debug/net8.0"
             },
             "preLaunchTask": "build"
         }

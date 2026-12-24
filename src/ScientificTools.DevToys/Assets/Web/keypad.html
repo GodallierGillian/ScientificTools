@@ -1,0 +1,19 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<style>
+/*__STYLE__*/
+</style>
+</head>
+<body>
+<!--__KEYPAD__-->
+<script data-keypad>
+/*__INPUT__*/
+/*__SCRIPT__*/
+</script>
+<!-- DevToys writes this page with innerHTML, which never runs scripts: see plotter.html. -->
+<img hidden alt="" src="data:," onerror="(function (d) { var s = d.querySelector('script[data-keypad]'); var n = d.createElement('script'); n.text = s.text; s.parentNode.replaceChild(n, s); })(this.ownerDocument)">
+</body>
+</html>
