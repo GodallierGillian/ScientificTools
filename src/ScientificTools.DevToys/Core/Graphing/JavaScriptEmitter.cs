@@ -7,10 +7,10 @@ using ScientificTools.Utils.Exceptions;
 namespace ScientificTools.Core.Graphing;
 
 /// <summary>
-/// Translates an expression tree into a JavaScript expression of <c>x</c>, evaluated by the interactive plotter.
+/// Translates an expression tree into a JavaScript expression of <c>x</c> (and <c>y</c> for equations), evaluated by the interactive plotter.
 /// </summary>
 /// <remarks>
-/// The output only contains numeric literals, the identifier <c>x</c>, arithmetic operators and calls to the
+/// The output only contains numeric literals, the identifiers <c>x</c> and <c>y</c>, arithmetic operators and calls to the
 /// runtime object <c>R</c> defined in <c>Assets/Web/plotter.js</c>: user text is never copied into the script.
 /// Variables and constants are replaced by their numeric value.
 /// </remarks>
@@ -22,12 +22,17 @@ internal static class JavaScriptEmitter
     /// <param name="node">The expression tree.</param>
     /// <param name="parameterName">The free variable of the expression, mapped to <c>x</c>.</param>
     /// <param name="variables">The user variables, inlined as constants.</param>
+    /// <param name="secondParameterName">The second free variable, mapped to <c>y</c>, for equations.</param>
     /// <exception cref="ExpressionException">A name is unknown.</exception>
-    public static string Emit(ExpressionNode node, string parameterName, IReadOnlyDictionary<string, double> variables)
+    public static string Emit(
+        ExpressionNode node,
+        string parameterName,
+        IReadOnlyDictionary<string, double> variables,
+        string? secondParameterName = null)
     {
         ArgumentNullException.ThrowIfNull(node);
         var builder = new StringBuilder();
-        EmitNode(builder, node, parameterName, variables);
+        EmitNode(builder, node, parameterName, variables, secondParameterName);
         return builder.ToString();
     }
 
@@ -54,7 +59,7 @@ internal static class JavaScriptEmitter
     /// <summary>
     /// Recursively emits a node, fully parenthesized so that JavaScript precedence never matters.
     /// </summary>
-    private static void EmitNode(StringBuilder builder, ExpressionNode node, string parameterName, IReadOnlyDictionary<string, double> variables)
+    private static void EmitNode(StringBuilder builder, ExpressionNode node, string parameterName, IReadOnlyDictionary<string, double> variables, string? secondParameterName)
     {
         switch (node)
         {
@@ -66,6 +71,10 @@ internal static class JavaScriptEmitter
                 if (string.Equals(variable.Name, parameterName, StringComparison.Ordinal))
                 {
                     builder.Append('x');
+                }
+                else if (secondParameterName is not null && string.Equals(variable.Name, secondParameterName, StringComparison.Ordinal))
+                {
+                    builder.Append('y');
                 }
                 else if (MathFunctions.Constants.TryGetValue(variable.Name, out double constant)
                          || variables.TryGetValue(variable.Name, out constant))
@@ -87,12 +96,12 @@ internal static class JavaScriptEmitter
                     UnaryOperator.BitwiseNot => "R.bnot(",
                     _ => throw new ArgumentOutOfRangeException(nameof(node)),
                 });
-                EmitNode(builder, unary.Operand, parameterName, variables);
+                EmitNode(builder, unary.Operand, parameterName, variables, secondParameterName);
                 builder.Append(')');
                 break;
 
             case BinaryNode binary:
-                EmitBinary(builder, binary, parameterName, variables);
+                EmitBinary(builder, binary, parameterName, variables, secondParameterName);
                 break;
 
             case FunctionCallNode call:
@@ -109,7 +118,7 @@ internal static class JavaScriptEmitter
                         builder.Append(", ");
                     }
 
-                    EmitNode(builder, call.Arguments[i], parameterName, variables);
+                    EmitNode(builder, call.Arguments[i], parameterName, variables, secondParameterName);
                 }
 
                 builder.Append(')');
@@ -123,7 +132,7 @@ internal static class JavaScriptEmitter
     /// <summary>
     /// Emits a binary operation, either as an infix JavaScript operator or as a runtime call.
     /// </summary>
-    private static void EmitBinary(StringBuilder builder, BinaryNode binary, string parameterName, IReadOnlyDictionary<string, double> variables)
+    private static void EmitBinary(StringBuilder builder, BinaryNode binary, string parameterName, IReadOnlyDictionary<string, double> variables, string? secondParameterName)
     {
         string? infix = binary.Operator switch
         {
@@ -138,9 +147,9 @@ internal static class JavaScriptEmitter
         if (infix is not null)
         {
             builder.Append('(');
-            EmitNode(builder, binary.Left, parameterName, variables);
+            EmitNode(builder, binary.Left, parameterName, variables, secondParameterName);
             builder.Append(infix);
-            EmitNode(builder, binary.Right, parameterName, variables);
+            EmitNode(builder, binary.Right, parameterName, variables, secondParameterName);
             builder.Append(')');
             return;
         }
@@ -157,9 +166,9 @@ internal static class JavaScriptEmitter
         };
 
         builder.Append(function).Append('(');
-        EmitNode(builder, binary.Left, parameterName, variables);
+        EmitNode(builder, binary.Left, parameterName, variables, secondParameterName);
         builder.Append(", ");
-        EmitNode(builder, binary.Right, parameterName, variables);
+        EmitNode(builder, binary.Right, parameterName, variables, secondParameterName);
         builder.Append(')');
     }
 }

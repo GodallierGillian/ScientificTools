@@ -149,7 +149,11 @@ internal sealed partial class GraphingCalculatorGuiTool
                         OnAngleUnitChanged,
                         Item(Strings.AngleUnitRadians, AngleUnit.Radians),
                         Item(Strings.AngleUnitDegrees, AngleUnit.Degrees)),
-                Setting()
+                Setting("gc-equal-scale")
+                    .Title(Strings.EqualScaleTitle)
+                    .Description(Strings.EqualScaleDescription)
+                    .Handle(_settingsProvider, SharedSettings.EqualScale, _ => RequestGraphUpdate(immediate: true)),
+                Setting("gc-show-points")
                     .Title(Strings.ShowPointsTitle)
                     .Description(Strings.ShowPointsDescription)
                     .Handle(_settingsProvider, SharedSettings.ShowPointsOfInterest, _ => RequestGraphUpdate(immediate: true)));
@@ -385,11 +389,13 @@ internal sealed partial class GraphingCalculatorGuiTool
         IReadOnlyList<PointOfInterest> points = showPoints ? FunctionAnalyzer.Analyze(functions, _viewport) : [];
 
         // Static image shown by the page until its interactive plot starts, and instead of it if scripts cannot run.
-        var scene = new PlotScene(functions, points, _viewport, theme, PointOfInterestFormatter.DescribePoint);
+        bool equalScale = UsesEqualScale(functions);
+        Viewport fallbackViewport = GetImageViewport(equalScale);
+        var scene = new PlotScene(functions, points, fallbackViewport, theme, PointOfInterestFormatter.DescribePoint);
         string fallbackSvg = GraphExportService.RenderSvg(scene, AppConstants.ExportWidth, AppConstants.ExportHeight);
 
         _graphView.RenderHTML(GraphHtmlBuilder.Build(
-            functions, _viewport, theme, _session.Calculator.AngleUnit, showPoints, CreatePlotterTexts(), fallbackSvg));
+            functions, _viewport, theme, _session.Calculator.AngleUnit, showPoints, CreatePlotterTexts(), fallbackSvg, equalScale));
         RefreshPoints(points);
 
         _logger.LogDuration(nameof(UpdateGraph), stopwatch.ElapsedMilliseconds);
@@ -404,22 +410,39 @@ internal sealed partial class GraphingCalculatorGuiTool
         var messages = new List<string>();
         IReadOnlyDictionary<string, double> variables = _session.Calculator.GetVariablesSnapshot();
 
-        foreach (PlotSlot slot in _slots.Where(s => s.IsShown && !string.IsNullOrWhiteSpace(s.Input.Text)))
+        PlotFunctionDefinition[] definitions = _slots
+            .Where(s => s.IsShown && !string.IsNullOrWhiteSpace(s.Input.Text))
+            .Select(s => new PlotFunctionDefinition(s.DefaultName, s.Input.Text, s.Color, s.VisibilitySwitch.IsOn, s.Thickness))
+            .ToArray();
+        IReadOnlyDictionary<string, PlotFunctionBody> callable = PlotFunctionCompiler.CollectFunctions(definitions, variables);
+
+        foreach (PlotFunctionDefinition definition in definitions)
         {
-            var definition = new PlotFunctionDefinition(slot.DefaultName, slot.Input.Text, slot.Color, slot.VisibilitySwitch.IsOn, slot.Thickness);
             try
             {
-                functions.Add(PlotFunctionCompiler.Compile(definition, variables, _session.Calculator.AngleUnit));
+                functions.Add(PlotFunctionCompiler.Compile(definition, variables, _session.Calculator.AngleUnit, callable));
             }
             catch (ExpressionException ex)
             {
-                messages.Add($"{slot.DefaultName} : {ErrorMessageFormatter.Format(ex)}");
+                messages.Add($"{definition.DefaultName} : {ErrorMessageFormatter.Format(ex)}");
             }
         }
 
         errors = messages;
         return functions;
     }
+
+    /// <summary>
+    /// Gets whether both axes must have the same scale: only useful to equations, whose circles would look like ellipses.
+    /// </summary>
+    private bool UsesEqualScale(IReadOnlyList<CompiledPlotFunction> functions)
+        => _settingsProvider.GetSetting(SharedSettings.EqualScale) && functions.Any(f => f.IsVisible && f.IsEquation);
+
+    /// <summary>
+    /// Gets the region drawn in the exported images.
+    /// </summary>
+    private Viewport GetImageViewport(bool equalScale)
+        => equalScale ? _viewport.FitScale(AppConstants.ExportWidth, AppConstants.ExportHeight) : _viewport;
 
     /// <summary>
     /// Lists the remarkable points of the analyzed range.
@@ -456,8 +479,9 @@ internal sealed partial class GraphingCalculatorGuiTool
         {
             IReadOnlyList<CompiledPlotFunction> functions = CompileFunctions(out _);
             bool showPoints = _settingsProvider.GetSetting(SharedSettings.ShowPointsOfInterest);
-            IReadOnlyList<PointOfInterest> points = showPoints ? FunctionAnalyzer.Analyze(functions, _viewport) : [];
-            var scene = new PlotScene(functions, points, _viewport, PlotTheme.Light, PointOfInterestFormatter.DescribePoint);
+            Viewport viewport = GetImageViewport(UsesEqualScale(functions));
+            IReadOnlyList<PointOfInterest> points = showPoints ? FunctionAnalyzer.Analyze(functions, viewport) : [];
+            var scene = new PlotScene(functions, points, viewport, PlotTheme.Light, PointOfInterestFormatter.DescribePoint);
 
             byte[] content = GraphExportService.Render(scene, format, AppConstants.ExportWidth, AppConstants.ExportHeight);
             bool saved = await _fileStorageService.SaveAsync(content, GraphExportService.GetFileExtension(format));

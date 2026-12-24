@@ -415,6 +415,21 @@
   <data name="CloseButton" xml:space="preserve">
     <value>Fermer</value>
   </data>
+  <data name="Error_EquationNotAllowed" xml:space="preserve">
+    <value>Les équations comme x^2 + y^2 = 1 se saisissent dans la calculatrice graphique.</value>
+  </data>
+  <data name="Error_CircularDefinition" xml:space="preserve">
+    <value>'{0}' est définie à partir d'elle-même.</value>
+  </data>
+  <data name="Error_DefinitionTooLarge" xml:space="preserve">
+    <value>Trop de fonctions imbriquées.</value>
+  </data>
+  <data name="EqualScaleTitle" xml:space="preserve">
+    <value>Même échelle sur les deux axes</value>
+  </data>
+  <data name="EqualScaleDescription" xml:space="preserve">
+    <value>Garde les cercles ronds quand une équation est tracée</value>
+  </data>
 
   <!-- Unit converter -->
   <data name="UnitsShortDisplayTitle" xml:space="preserve">

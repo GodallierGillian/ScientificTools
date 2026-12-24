@@ -73,4 +73,18 @@ public class ScientificCalculatorCommandLineToolTests
     [Fact]
     public void Run_AnalyzeInvalidBounds_ReturnsErrorCode()
         => Assert.Equal(2, Run("x", analyze: true, xMin: 5, xMax: 1).ExitCode);
+
+    [Fact]
+    public void Run_AnalyzeEquation_ListsAxisCrossings()
+    {
+        var (exitCode, output, _) = Run("x^2 + y^2 = 4", analyze: true);
+
+        Assert.Equal(0, exitCode);
+        Assert.Contains("Root (f): (-2, 0)", output, StringComparison.Ordinal);
+        Assert.Contains("Y-intercept (f): (0, 2)", output, StringComparison.Ordinal);
+    }
+
+    [Fact]
+    public void Run_EquationWithoutAnalyze_Fails()
+        => Assert.Equal(ScientificCalculatorCommandLineTool.ExitInvalidExpression, Run("x^2 + y^2 = 4").ExitCode);
 }

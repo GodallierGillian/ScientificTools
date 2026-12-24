@@ -13,4 +13,7 @@ internal enum StatementKind
 
     /// <summary>A single-parameter function definition, e.g. <c>f(x) = x^2</c>.</summary>
     FunctionDefinition,
+
+    /// <summary>An equation between two expressions, e.g. <c>x^2 + y^2 = 1</c>.</summary>
+    Equation,
 }

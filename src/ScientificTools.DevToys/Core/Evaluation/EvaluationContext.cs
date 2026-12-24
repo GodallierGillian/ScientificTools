@@ -12,8 +12,10 @@ namespace ScientificTools.Core.Evaluation;
 /// When <see langword="true"/>, invalid bitwise operands throw an exception (calculator);
 /// otherwise they produce NaN (plotter, where an exception per sample would be too costly).
 /// </param>
+/// <param name="SecondParameterName">The name of the second free variable (<c>y</c> in equations), or <see langword="null"/>.</param>
 internal sealed record EvaluationContext(
     AngleUnit AngleUnit,
     IReadOnlyDictionary<string, double> Variables,
     string? ParameterName = null,
-    bool Strict = true);
+    bool Strict = true,
+    string? SecondParameterName = null);

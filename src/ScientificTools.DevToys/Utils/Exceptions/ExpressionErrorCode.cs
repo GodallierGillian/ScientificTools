@@ -44,4 +44,13 @@ internal enum ExpressionErrorCode
 
     /// <summary>Function definitions are only accepted by the plotter.</summary>
     FunctionDefinitionNotAllowed,
+
+    /// <summary>Equations are only accepted by the plotter.</summary>
+    EquationNotAllowed,
+
+    /// <summary>A curve is defined in terms of itself.</summary>
+    CircularDefinition,
+
+    /// <summary>A curve calls too many nested functions.</summary>
+    DefinitionTooLarge,
 }

@@ -44,6 +44,7 @@ internal static class GraphHtmlBuilder
     /// <param name="showPoints">Whether remarkable points are highlighted.</param>
     /// <param name="texts">The localized texts.</param>
     /// <param name="fallbackSvg">A static image of the graph, shown if the interactive plot cannot start.</param>
+    /// <param name="equalScale">Whether the view is widened so that both axes have the same scale.</param>
     /// <returns>The HTML document.</returns>
     public static string Build(
         IReadOnlyList<CompiledPlotFunction> functions,
@@ -52,7 +53,8 @@ internal static class GraphHtmlBuilder
         AngleUnit angleUnit,
         bool showPoints,
         PlotterTexts texts,
-        string fallbackSvg = "")
+        string fallbackSvg = "",
+        bool equalScale = false)
     {
         ArgumentNullException.ThrowIfNull(functions);
         ArgumentNullException.ThrowIfNull(theme);
@@ -64,6 +66,7 @@ internal static class GraphHtmlBuilder
             theme,
             degrees = angleUnit == AngleUnit.Degrees,
             showPoints,
+            equalScale,
             texts,
 
             // The stored zoom/pan is only restored while the bounds chosen in the tool stay the same.
@@ -77,12 +80,12 @@ internal static class GraphHtmlBuilder
         script.Append("window.PLOT_FUNCTIONS = [\n");
         foreach (CompiledPlotFunction function in functions.Where(f => f.IsVisible))
         {
-            // function.JavaScript only contains numbers, 'x', operators and runtime calls (see JavaScriptEmitter).
+            // function.JavaScript only contains numbers, 'x', 'y', operators and runtime calls (see JavaScriptEmitter).
             script.Append("  { name: ").Append(JsonSerializer.Serialize(function.Name))
                 .Append(", label: ").Append(JsonSerializer.Serialize(function.Label))
                 .Append(", color: ").Append(JsonSerializer.Serialize(function.Color))
                 .Append(", width: ").Append(function.Thickness.ToString("R", System.Globalization.CultureInfo.InvariantCulture))
-                .Append(", f: function (x) { return ").Append(function.JavaScript).Append("; } },\n");
+                .Append(function.IsEquation ? ", g: function (x, y) { return " : ", f: function (x) { return ").Append(function.JavaScript).Append("; } },\n");
         }
 
         script.Append("];\n");

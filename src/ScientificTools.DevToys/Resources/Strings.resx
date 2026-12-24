@@ -419,6 +419,21 @@
   <data name="CloseButton" xml:space="preserve">
     <value>Close</value>
   </data>
+  <data name="Error_EquationNotAllowed" xml:space="preserve">
+    <value>Equations such as x^2 + y^2 = 1 belong in the Graphing Calculator.</value>
+  </data>
+  <data name="Error_CircularDefinition" xml:space="preserve">
+    <value>'{0}' is defined in terms of itself.</value>
+  </data>
+  <data name="Error_DefinitionTooLarge" xml:space="preserve">
+    <value>Too many nested functions.</value>
+  </data>
+  <data name="EqualScaleTitle" xml:space="preserve">
+    <value>Same scale on both axes</value>
+  </data>
+  <data name="EqualScaleDescription" xml:space="preserve">
+    <value>Keeps circles round when an equation is plotted</value>
+  </data>
 
   <!-- Unit converter -->
   <data name="UnitsShortDisplayTitle" xml:space="preserve">

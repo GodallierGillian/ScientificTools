@@ -45,6 +45,21 @@ internal readonly record struct Viewport(double XMin, double XMax, double YMin, 
     }
 
     /// <summary>
+    /// Returns the smallest view around this one where both axes have the same scale, so that circles look round.
+    /// </summary>
+    /// <param name="width">The width of the drawing, in pixels.</param>
+    /// <param name="height">The height of the drawing, in pixels.</param>
+    public Viewport FitScale(double width, double height)
+    {
+        double unitsPerPixel = Math.Max(Width / width, Height / height);
+        double cx = (XMin + XMax) / 2;
+        double cy = (YMin + YMax) / 2;
+        double halfWidth = unitsPerPixel * width / 2;
+        double halfHeight = unitsPerPixel * height / 2;
+        return new Viewport(cx - halfWidth, cx + halfWidth, cy - halfHeight, cy + halfHeight);
+    }
+
+    /// <summary>
     /// Returns a view translated by a fraction of its size.
     /// </summary>
     /// <param name="horizontalFraction">Horizontal shift, as a fraction of the width (positive moves right).</param>

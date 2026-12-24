@@ -14,7 +14,7 @@ namespace ScientificTools.UI.ScientificCalculator;
 
 /// <summary>
 /// Command line version of the calculator:
-/// <c>devtoys.cli calc -e "2 * sin(pi / 4)"</c> or <c>devtoys.cli calc -e "x^2 - 4" --analyze</c>.
+/// <c>devtoys.cli calc -e "2 * sin(pi / 4)"</c> or <c>devtoys.cli calc -e "x^2 + y^2 = 1" --analyze</c>.
 /// </summary>
 [Export(typeof(ICommandLineTool))]
 [Name(AppConstants.ToolInternalName)]
@@ -119,7 +119,8 @@ internal sealed class ScientificCalculatorCommandLineTool : ICommandLineTool
         var definition = new PlotFunctionDefinition(PlotColors.DefaultNames[0], expression, PlotColors.GetColor(0), IsVisible: true);
         CompiledPlotFunction function = PlotFunctionCompiler.Compile(definition, new Dictionary<string, double>(), angleUnit);
 
-        Viewport viewport = ChooseViewport(function.Evaluate, XMin, XMax);
+        // Equations are analyzed over the same range on both axes.
+        Viewport viewport = function.IsEquation ? new Viewport(XMin, XMax, XMin, XMax) : ChooseViewport(function.Evaluate, XMin, XMax);
         IReadOnlyList<PointOfInterest> points = FunctionAnalyzer.Analyze([function], viewport);
 
         output.WriteLine(function.Label);

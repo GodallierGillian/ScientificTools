@@ -5,6 +5,7 @@ namespace ScientificTools.Core.Graphing;
 
 /// <summary>
 /// Detects remarkable points of curves over the visible range: roots, y-intercept, local extrema and intersections.
+/// For equations: crossings with both axes and intersections.
 /// </summary>
 /// <remarks>
 /// The curve is sampled, then each candidate is refined numerically (bisection for roots, golden-section search for
@@ -16,6 +17,10 @@ internal static class FunctionAnalyzer
 {
     private const int BisectionIterations = 100;
     private const int GoldenSectionIterations = 100;
+    private const int NewtonIterations = 30;
+
+    /// <summary>Number of cells, on each axis, of the grid used to intersect two equations.</summary>
+    private const int IntersectionGridSize = 200;
     private const double TouchingRootTolerance = 1e-9;
     private static readonly double InverseGoldenRatio = (Math.Sqrt(5) - 1) / 2;
 
@@ -54,6 +59,12 @@ internal static class FunctionAnalyzer
             CompiledPlotFunction function = visible[k];
             double[] ys = samples[k];
 
+            if (function.Implicit is not null)
+            {
+                points.AddRange(FindAxisCrossings(function, viewport, sampleCount));
+                continue;
+            }
+
             // Y-intercept.
             if (viewport.XMin <= 0 && viewport.XMax >= 0)
             {
@@ -89,6 +100,13 @@ internal static class FunctionAnalyzer
             {
                 CompiledPlotFunction fa = visible[a];
                 CompiledPlotFunction fb = visible[b];
+                if (fa.Implicit is not null || fb.Implicit is not null)
+                {
+                    points.AddRange(FindEquationIntersections(fa, fb, viewport, xs)
+                        .Select(p => new PointOfInterest(PointOfInterestKind.Intersection, p.X, p.Y, fa.Name, fb.Name)));
+                    continue;
+                }
+
                 double[] differences = samples[a].Zip(samples[b], (ya, yb) => ya - yb).ToArray();
                 double Difference(double x) => fa.Evaluate(x) - fb.Evaluate(x);
 
@@ -100,6 +118,129 @@ internal static class FunctionAnalyzer
         }
 
         return points;
+    }
+
+    /// <summary>
+    /// Finds where the curve of an equation crosses the x axis (roots) and the y axis.
+    /// </summary>
+    private static IEnumerable<PointOfInterest> FindAxisCrossings(CompiledPlotFunction function, Viewport viewport, int sampleCount)
+    {
+        Func<double, double, double> f = function.Implicit!;
+        if (viewport.YMin <= 0 && viewport.YMax >= 0)
+        {
+            foreach (double x in FindZeros(x => f(x, 0), viewport.XMin, viewport.XMax, sampleCount))
+            {
+                yield return new PointOfInterest(PointOfInterestKind.Root, x, 0, function.Name);
+            }
+        }
+
+        if (viewport.XMin <= 0 && viewport.XMax >= 0)
+        {
+            foreach (double y in FindZeros(y => f(0, y), viewport.YMin, viewport.YMax, sampleCount))
+            {
+                yield return new PointOfInterest(PointOfInterestKind.YIntercept, 0, y, function.Name);
+            }
+        }
+    }
+
+    /// <summary>
+    /// Samples a function over a range and finds its zeros.
+    /// </summary>
+    private static List<double> FindZeros(Func<double, double> f, double min, double max, int sampleCount)
+    {
+        double[] ts = Enumerable.Range(0, sampleCount + 1).Select(i => min + ((max - min) * i / sampleCount)).ToArray();
+
+        // The values of an equation have no relation with the height of the view: only the refined value rejects the poles.
+        return FindRoots(f, ts, ts.Select(f).ToArray(), double.PositiveInfinity);
+    }
+
+    /// <summary>
+    /// Finds the intersections of two curves when at least one of them is an equation.
+    /// </summary>
+    private static IEnumerable<(double X, double Y)> FindEquationIntersections(
+        CompiledPlotFunction a,
+        CompiledPlotFunction b,
+        Viewport viewport,
+        double[] xs)
+    {
+        if (a.Implicit is null || b.Implicit is null)
+        {
+            // y = f(x) turns the equation F(x, y) = 0 into F(x, f(x)) = 0.
+            Func<double, double, double> equation = (a.Implicit ?? b.Implicit)!;
+            Func<double, double> function = a.Implicit is null ? a.Evaluate : b.Evaluate;
+            double Substituted(double x) => equation(x, function(x));
+            return FindRoots(Substituted, xs, xs.Select(Substituted).ToArray(), double.PositiveInfinity)
+                .Select(x => (x, function(x)))
+                .ToList();
+        }
+
+        // Two equations: follow the first curve and look for the sign changes of the second one.
+        var points = new List<(double X, double Y)>();
+        double cellWidth = viewport.Width / IntersectionGridSize;
+        double cellHeight = viewport.Height / IntersectionGridSize;
+        foreach (IReadOnlyList<(double X, double Y)> line in ImplicitCurveTracer.Trace(a.Implicit, viewport, IntersectionGridSize, IntersectionGridSize))
+        {
+            for (int i = 1; i < line.Count && points.Count < AppConstants.MaxPointsPerCategory; i++)
+            {
+                double v0 = b.Implicit(line[i - 1].X, line[i - 1].Y);
+                double v1 = b.Implicit(line[i].X, line[i].Y);
+                if (!double.IsFinite(v0) || !double.IsFinite(v1) || v0 >= 0 == v1 >= 0)
+                {
+                    continue;
+                }
+
+                if (SolveNear(a.Implicit, b.Implicit, line[i], cellWidth, cellHeight) is { } point
+                    && !points.Any(p => Math.Abs(p.X - point.X) < cellWidth / 10 && Math.Abs(p.Y - point.Y) < cellHeight / 10))
+                {
+                    points.Add(point);
+                }
+            }
+        }
+
+        return points;
+    }
+
+    /// <summary>
+    /// Solves a(x, y) = b(x, y) = 0 with Newton's method, or returns <see langword="null"/> when it leaves the neighborhood
+    /// of the starting point (e.g. at a pole).
+    /// </summary>
+    private static (double X, double Y)? SolveNear(
+        Func<double, double, double> a,
+        Func<double, double, double> b,
+        (double X, double Y) start,
+        double cellWidth,
+        double cellHeight)
+    {
+        (double x, double y) = start;
+        double hx = cellWidth * 1e-4;
+        double hy = cellHeight * 1e-4;
+        for (int i = 0; i < NewtonIterations; i++)
+        {
+            double va = a(x, y);
+            double vb = b(x, y);
+            double ax = (a(x + hx, y) - a(x - hx, y)) / (2 * hx);
+            double ay = (a(x, y + hy) - a(x, y - hy)) / (2 * hy);
+            double bx = (b(x + hx, y) - b(x - hx, y)) / (2 * hx);
+            double by = (b(x, y + hy) - b(x, y - hy)) / (2 * hy);
+            double determinant = (ax * by) - (ay * bx);
+            double dx = ((ay * vb) - (by * va)) / determinant;
+            double dy = ((bx * va) - (ax * vb)) / determinant;
+            x += dx;
+            y += dy;
+
+            // Negated, so that NaN is rejected too.
+            if (!(Math.Abs(x - start.X) <= 3 * cellWidth && Math.Abs(y - start.Y) <= 3 * cellHeight))
+            {
+                return null;
+            }
+
+            if (Math.Abs(dx) < cellWidth * 1e-9 && Math.Abs(dy) < cellHeight * 1e-9)
+            {
+                return (x, y);
+            }
+        }
+
+        return null;
     }
 
     /// <summary>

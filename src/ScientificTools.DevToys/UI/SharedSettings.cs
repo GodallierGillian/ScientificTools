@@ -14,4 +14,7 @@ internal static class SharedSettings
 
     /// <summary>Whether remarkable points are displayed on the graph.</summary>
     public static readonly SettingDefinition<bool> ShowPointsOfInterest = new(AppConstants.SettingKeys.ShowPointsOfInterest, true);
+
+    /// <summary>Whether both axes use the same scale when an equation is plotted, so that circles look round.</summary>
+    public static readonly SettingDefinition<bool> EqualScale = new(AppConstants.SettingKeys.EqualScale, true);
 }

@@ -35,6 +35,15 @@ internal static class AppConstants
     /// <summary>Default name of the free variable of plotted functions.</summary>
     public const string PlotParameterName = "x";
 
+    /// <summary>Name of the vertical axis in equations such as <c>x^2 + y^2 = 1</c>.</summary>
+    public const string PlotOrdinateName = "y";
+
+    /// <summary>Maximum size of a curve once the functions it calls are inlined.</summary>
+    public const int MaxInlinedNodes = 2000;
+
+    /// <summary>Size, in pixels, of the cells used to trace equations.</summary>
+    public const int ImplicitCellSize = 4;
+
     /// <summary>Maximum number of entries kept in the session history.</summary>
     public const int MaxHistoryEntries = 200;
 
@@ -137,5 +146,8 @@ internal static class AppConstants
 
         /// <summary>Whether remarkable points are displayed on the graph.</summary>
         public const string ShowPointsOfInterest = "ScientificCalculator.ShowPointsOfInterest";
+
+        /// <summary>Whether both axes use the same scale when an equation is plotted.</summary>
+        public const string EqualScale = "GraphingCalculator.EqualScale";
     }
 }

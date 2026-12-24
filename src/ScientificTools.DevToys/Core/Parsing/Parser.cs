@@ -56,7 +56,8 @@ internal sealed class Parser
     }
 
     /// <summary>
-    /// Parses a statement: <c>expression</c>, <c>name = expression</c> or <c>name(param) = expression</c>.
+    /// Parses a statement: <c>expression</c>, <c>name = expression</c>, <c>name(param) = expression</c>
+    /// or <c>expression = expression</c>.
     /// </summary>
     /// <param name="input">The statement text.</param>
     /// <exception cref="ExpressionException">The statement is empty or invalid.</exception>
@@ -94,6 +95,16 @@ internal sealed class Parser
         }
 
         ExpressionNode expression = parser.ParseBitwiseOr();
+
+        // expression = expression
+        if (parser.Current.Type == TokenType.Equals)
+        {
+            parser.Advance();
+            return new ParsedStatement(
+                StatementKind.Equation,
+                new BinaryNode(BinaryOperator.Subtract, expression, parser.ParseRightHandSide()));
+        }
+
         parser.ExpectEnd();
         return new ParsedStatement(StatementKind.Expression, expression);
     }

@@ -1,5 +1,6 @@
 using ScientificTools.Core.Evaluation;
 using ScientificTools.Models;
+using ScientificTools.Utils.Constants;
 
 namespace ScientificTools.Core.Graphing;
 
@@ -140,7 +141,14 @@ internal static class PlotComposer
         int sampleCount = surface.Width * 2;
         foreach (CompiledPlotFunction function in scene.Functions.Where(f => f.IsVisible))
         {
-            foreach (IReadOnlyList<(double X, double Y)> segment in PlotSampler.Sample(function.Evaluate, scene.Viewport, sampleCount))
+            IReadOnlyList<IReadOnlyList<(double X, double Y)>> segments = function.Implicit is null
+                ? PlotSampler.Sample(function.Evaluate, scene.Viewport, sampleCount)
+                : ImplicitCurveTracer.Trace(
+                    function.Implicit,
+                    scene.Viewport,
+                    surface.Width / AppConstants.ImplicitCellSize,
+                    surface.Height / AppConstants.ImplicitCellSize);
+            foreach (IReadOnlyList<(double X, double Y)> segment in segments)
             {
                 var pixels = segment.Select(p => (toPixelX(p.X), toPixelY(p.Y))).ToList();
                 surface.DrawPolyline(pixels, function.Color, function.Thickness);

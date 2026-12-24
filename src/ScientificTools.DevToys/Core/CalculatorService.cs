@@ -55,6 +55,11 @@ internal sealed class CalculatorService
             throw new ExpressionException(ExpressionErrorCode.FunctionDefinitionNotAllowed, 0, statement.TargetName);
         }
 
+        if (statement.Kind == StatementKind.Equation)
+        {
+            throw new ExpressionException(ExpressionErrorCode.EquationNotAllowed);
+        }
+
         if (statement.Kind == StatementKind.VariableAssignment && MathFunctions.IsReservedName(statement.TargetName!))
         {
             throw new ExpressionException(ExpressionErrorCode.ReservedName, 0, statement.TargetName);
