@@ -51,7 +51,7 @@ body { box-sizing: border-box; padding: 10px; }
   gap: 8px;
 }
 
-.menu[hidden] { display: none; }
+.menu[hidden], template.menu, template.shift-menu { display: none; }
 
 /* ------------------------------------------------------------------ Standard */
 

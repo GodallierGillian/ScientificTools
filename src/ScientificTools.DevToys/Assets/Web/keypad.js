@@ -112,6 +112,9 @@
   /** Shows the choices of a key over the keypad. */
   function openMenu(key, name) {
     menu.replaceChildren(key.parentElement.querySelector(`template.${name}`).content.cloneNode(true));
+    // The keys of the keypad are covered: without this one, the menu could not be left.
+    const exit = keypad.querySelector('.row [data-command="exit"]');
+    if (exit) menu.append(exit.cloneNode(true));
     menu.hidden = false;
   }
 
@@ -138,7 +141,10 @@
   keypad.addEventListener('mousedown', (event) => event.preventDefault());
   keypad.addEventListener('click', (event) => {
     const key = event.target.closest('button');
-    if (!key) return;
+    if (!key) {
+      if (event.target === menu) menu.hidden = true;
+      return;
+    }
     const data = key.dataset;
     const modifier = keypad.dataset.modifier || '';
     menu.hidden = true;
