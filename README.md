@@ -2,8 +2,8 @@
 
 A [DevToys](https://devtoys.app) 2 extension, 100 % offline, available in English and French. It adds a **Mathematics** group with three tools:
 
-- **Scientific Calculator**: expressions, variables, history, bases and bitwise operators.
-- **Graphing Calculator**: up to 6 curves, remarkable points, PNG and SVG export.
+- **Scientific Calculator**: expressions, variables, history, and a standard, Casio or Texas Instruments keypad.
+- **Graphing Calculator**: up to 6 functions of x or equations such as `x^2 + y^2 = 1`, which can call each other, with remarkable points, PNG and SVG export.
 - **Unit converter**: data, transfer rates and physical units, all at once and exact.
 
 It replaces the former `Scientific-Calculator` and `Unit-Converter` extensions: uninstall them first, since they declare the same tools and commands.
@@ -27,6 +27,7 @@ devtoys.cli units -i "1.5 GiB" --to MB
 | `src/ScientificTools.DevToys/Assets/Web` | Web assets shown in the web views. |
 | `src/ScientificTools.DevToys/Resources` | Texts in English and French. |
 | `tests/ScientificTools.DevToys.Tests` | xUnit tests. |
+| `tools/ScientificTools.DocsGenerator` | Screenshots of the wiki, taken by `generate-docs.ps1`. |
 
 ## Development
 
