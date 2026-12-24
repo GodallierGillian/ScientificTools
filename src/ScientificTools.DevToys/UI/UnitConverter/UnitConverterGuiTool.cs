@@ -151,7 +151,8 @@ internal sealed class UnitConverterGuiTool : IGuiTool, IDisposable
                         (MainRow.Input, UIGridLength.Auto),
                         (MainRow.Options, UIGridLength.Auto),
                         (MainRow.Bars, UIGridLength.Auto),
-                        (MainRow.Results, UIGridLength.Auto))
+                        // Takes the remaining height: shared between automatic rows, it would stretch the category buttons.
+                        (MainRow.Results, new UIGridLength(1, UIGridUnitType.Fraction)))
                     .Columns(
                         (MainColumn.Content, new UIGridLength(1, UIGridUnitType.Fraction)))
                     .Cells(
