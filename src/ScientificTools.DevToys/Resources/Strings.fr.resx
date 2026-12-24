@@ -65,7 +65,7 @@
     <value>Calculatrice scientifique</value>
   </data>
   <data name="Description" xml:space="preserve">
-    <value>Évaluez des expressions mathématiques avec variables, historique, conversions de base et opérateurs bit à bit.</value>
+    <value>Calculez avec variables, historique et opérateurs bit à bit</value>
   </data>
   <data name="AccessibleName" xml:space="preserve">
     <value>Calculatrice scientifique</value>
@@ -79,14 +79,11 @@
   <data name="EvaluateHint" xml:space="preserve">
     <value>Appuyez sur Entrée ou = pour calculer.</value>
   </data>
-  <data name="CalculatorTitle" xml:space="preserve">
-    <value>Calculatrice</value>
-  </data>
   <data name="AngleUnitTitle" xml:space="preserve">
     <value>Unité d'angle</value>
   </data>
   <data name="AngleUnitDescription" xml:space="preserve">
-    <value>Unité utilisée par sin, cos, tan et leurs fonctions inverses, dans les deux calculatrices</value>
+    <value>Commune aux deux calculatrices</value>
   </data>
   <data name="AngleUnitRadians" xml:space="preserve">
     <value>Radians</value>
@@ -95,13 +92,7 @@
     <value>Degrés</value>
   </data>
   <data name="ExpressionTitle" xml:space="preserve">
-    <value>Expression (ex. 2 * sin(pi / 4) + log10(100), taux = 0.05)</value>
-  </data>
-  <data name="ResultTitle" xml:space="preserve">
-    <value>Résultat</value>
-  </data>
-  <data name="ResultPlaceholder" xml:space="preserve">
-    <value>Saisissez une expression ci-dessus, puis cliquez sur Calculer pour l'ajouter à l'historique.</value>
+    <value>Expression</value>
   </data>
   <data name="OtherBasesFormat" xml:space="preserve">
     <value>Hex {0}    Bin {1}    Oct {2}</value>
@@ -127,12 +118,6 @@
   <data name="KeypadFunctions" xml:space="preserve">
     <value>Fonctions</value>
   </data>
-  <data name="KeypadOperators" xml:space="preserve">
-    <value>Opérateurs et bit à bit</value>
-  </data>
-  <data name="KeypadConstants" xml:space="preserve">
-    <value>Constantes et variables</value>
-  </data>
   <data name="HistoryTitle" xml:space="preserve">
     <value>Historique</value>
   </data>
@@ -144,9 +129,6 @@
   </data>
   <data name="CopyButton" xml:space="preserve">
     <value>Copier</value>
-  </data>
-  <data name="ReuseButton" xml:space="preserve">
-    <value>Réutiliser</value>
   </data>
   <data name="ClearHistoryButton" xml:space="preserve">
     <value>Vider l'historique</value>
@@ -166,20 +148,17 @@
   <data name="ClearVariablesButton" xml:space="preserve">
     <value>Supprimer les variables</value>
   </data>
-  <data name="GraphTitle" xml:space="preserve">
-    <value>Graphique</value>
-  </data>
   <data name="FunctionsTitle" xml:space="preserve">
-    <value>Fonctions</value>
+    <value>Courbes</value>
   </data>
   <data name="FunctionsDescription" xml:space="preserve">
-    <value>ex. f(x) = x * log2(x), y = x^2 ou sin(x). Les variables de la calculatrice scientifique sont utilisables.</value>
+    <value>x^2, g(x) = f(x) + 1 ou x^2 + y^2 = 1</value>
   </data>
   <data name="FunctionSlotTitle" xml:space="preserve">
-    <value>Fonction {0}</value>
+    <value>Courbe {0}</value>
   </data>
   <data name="AddFunctionButton" xml:space="preserve">
-    <value>Ajouter une fonction</value>
+    <value>Ajouter une courbe</value>
   </data>
   <data name="ShownText" xml:space="preserve">
     <value>Affichée</value>
@@ -191,7 +170,7 @@
     <value>Vue</value>
   </data>
   <data name="ViewDescription" xml:space="preserve">
-    <value>Bornes du graphique et des images exportées</value>
+    <value>Bornes, échelle, angles et points</value>
   </data>
   <data name="ZoomInButton" xml:space="preserve">
     <value>Zoom avant</value>
@@ -221,7 +200,7 @@
     <value>Points remarquables</value>
   </data>
   <data name="ShowPointsDescription" xml:space="preserve">
-    <value>Mettre en évidence racines, ordonnées à l'origine, extrema locaux et intersections</value>
+    <value>Racines, extrema et intersections</value>
   </data>
   <data name="ExportPngButton" xml:space="preserve">
     <value>Exporter en PNG</value>
@@ -266,10 +245,10 @@
     <value>Molette pour zoomer (Maj : x seul, Alt : y seul) · Glisser pour déplacer · Double-clic pour réinitialiser</value>
   </data>
   <data name="PlotterNoFunction" xml:space="preserve">
-    <value>Saisissez une fonction, ex. x^2 ou f(x) = sin(x)</value>
+    <value>Saisissez une courbe, ex. x^2 ou x^2 + y^2 = 1</value>
   </data>
   <data name="PointsAnalyzedRange" xml:space="preserve">
-    <value>Points de l'intervalle x ∈ [{0}, {1}] (défini par les bornes de la vue)</value>
+    <value>Points remarquables pour x ∈ [{0}, {1}]</value>
   </data>
   <data name="Error_EmptyExpression" xml:space="preserve">
     <value>L'expression est vide.</value>
@@ -308,22 +287,22 @@
     <value>Le décalage doit être compris entre 0 et 63 ({0} reçu).</value>
   </data>
   <data name="Error_FunctionDefinitionNotAllowed" xml:space="preserve">
-    <value>Les définitions de fonctions comme {0}(x) = … se saisissent dans le panneau Graphique.</value>
+    <value>Les fonctions comme {0}(x) = … se saisissent dans la calculatrice graphique.</value>
   </data>
   <data name="Error_Unexpected" xml:space="preserve">
     <value>Erreur inattendue : {0}</value>
   </data>
   <data name="CliDescription" xml:space="preserve">
-    <value>Évalue une expression mathématique, ou liste les points remarquables d'une fonction de x.</value>
+    <value>Évalue une expression, ou analyse une fonction ou une équation.</value>
   </data>
   <data name="CliExpressionOption" xml:space="preserve">
-    <value>Expression à évaluer, ex. "2 * sin(pi / 4)". Avec --analyze, une fonction de x comme "x^2 - 4".</value>
+    <value>Expression, ou courbe à analyser avec --analyze.</value>
   </data>
   <data name="CliDegreesOption" xml:space="preserve">
-    <value>Utiliser les degrés pour les fonctions trigonométriques (radians par défaut).</value>
+    <value>Utiliser les degrés au lieu des radians.</value>
   </data>
   <data name="CliAnalyzeOption" xml:space="preserve">
-    <value>Traiter l'expression comme une fonction de x et lister ses racines, extrema et ordonnée à l'origine.</value>
+    <value>Lister les points remarquables d'une fonction de x ou d'une équation.</value>
   </data>
   <data name="CliXMinOption" xml:space="preserve">
     <value>Borne inférieure de x pour --analyze (par défaut : -10).</value>
@@ -341,7 +320,7 @@
     <value>Calculatrice graphique</value>
   </data>
   <data name="GraphDescription" xml:space="preserve">
-    <value>Tracez jusqu'à 6 fonctions et trouvez leurs racines, extrema et intersections. Exportez le graphique en PNG ou SVG.</value>
+    <value>Tracez fonctions et équations, et trouvez leurs points remarquables</value>
   </data>
   <data name="GraphAccessibleName" xml:space="preserve">
     <value>Calculatrice graphique</value>
@@ -428,7 +407,7 @@
     <value>Même échelle sur les deux axes</value>
   </data>
   <data name="EqualScaleDescription" xml:space="preserve">
-    <value>Garde les cercles ronds quand une équation est tracée</value>
+    <value>Garde ronds les cercles des équations</value>
   </data>
   <data name="KeypadStandard" xml:space="preserve">
     <value>Standard</value>
@@ -490,10 +469,10 @@
     <value>Convertisseur d'unités</value>
   </data>
   <data name="UnitsLongDisplayTitle" xml:space="preserve">
-    <value>Convertisseur d'unités (données, débit, unités physiques)</value>
+    <value>Convertisseur d'unités</value>
   </data>
   <data name="UnitsDescription" xml:space="preserve">
-    <value>Convertit le stockage informatique (SI base 10 et IEC base 2 côte à côte), le débit, la masse, le volume, la vitesse, la longueur, la température et la durée. Toutes les unités d'un coup, exactes et 100 % hors-ligne.</value>
+    <value>Convertit données, débits et unités physiques, tout d'un coup</value>
   </data>
   <data name="UnitsAccessibleName" xml:space="preserve">
     <value>Outil de conversion d'unités</value>
@@ -511,7 +490,7 @@
     <value>Décimales</value>
   </data>
   <data name="PrecisionDescription" xml:space="preserve">
-    <value>Arrondi des valeurs affichées et copiées</value>
+    <value>Affichage et copie</value>
   </data>
   <data name="PrecisionExact" xml:space="preserve">
     <value>Exacte (non arrondie)</value>
@@ -535,7 +514,7 @@
     <value>Valeur invalide</value>
   </data>
   <data name="InvalidInputDescription" xml:space="preserve">
-    <value>Saisissez un nombre (1.5, 1,5, 1.5e6, 1 048 576, 0x400…), éventuellement suivi d'une unité (1.5 Gio, 100 km/h).</value>
+    <value>Saisissez un nombre, éventuellement suivi d'une unité : 1.5 Gio, 100 km/h.</value>
   </data>
   <data name="ErrorInvalidNumber" xml:space="preserve">
     <value>La valeur n'est pas un nombre valide.</value>
