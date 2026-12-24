@@ -34,6 +34,7 @@ internal sealed partial class ScientificCalculatorGuiTool : IGuiTool, IDisposabl
 {
     private readonly ISettingsProvider _settingsProvider;
     private readonly IClipboard _clipboard;
+    private readonly IThemeListener _themeListener;
     private readonly CalculatorSession _session;
     private readonly ILogger _logger;
 
@@ -44,19 +45,23 @@ internal sealed partial class ScientificCalculatorGuiTool : IGuiTool, IDisposabl
     /// </summary>
     /// <param name="settingsProvider">Persists the tool settings.</param>
     /// <param name="clipboard">Gives access to the clipboard (copy buttons).</param>
+    /// <param name="themeListener">Tells whether DevToys uses the light or the dark theme (keypad).</param>
     /// <param name="session">The calculator session shared with the graphing calculator.</param>
     [ImportingConstructor]
     public ScientificCalculatorGuiTool(
         ISettingsProvider settingsProvider,
         IClipboard clipboard,
+        IThemeListener themeListener,
         CalculatorSession session)
     {
         _settingsProvider = settingsProvider;
         _clipboard = clipboard;
+        _themeListener = themeListener;
         _session = session;
         _logger = this.Log();
 
         Calculator.AngleUnit = _settingsProvider.GetSetting(SharedSettings.AngleUnit);
+        _themeListener.ThemeChanged += OnThemeChanged;
         _session.Changed += OnSessionChanged;
     }
 
@@ -87,7 +92,22 @@ internal sealed partial class ScientificCalculatorGuiTool : IGuiTool, IDisposabl
     /// <summary>
     /// Releases event subscriptions.
     /// </summary>
-    public void Dispose() => _session.Changed -= OnSessionChanged;
+    public void Dispose()
+    {
+        _themeListener.ThemeChanged -= OnThemeChanged;
+        _session.Changed -= OnSessionChanged;
+    }
+
+    /// <summary>
+    /// Redraws the keypad with the colors of the new theme.
+    /// </summary>
+    private void OnThemeChanged(object? sender, EventArgs e)
+    {
+        if (_view is not null)
+        {
+            RenderKeypad();
+        }
+    }
 
     /// <summary>
     /// Builds the view. It scrolls, so that the expanded keypad never hides the history and the variables.
@@ -110,6 +130,8 @@ internal sealed partial class ScientificCalculatorGuiTool : IGuiTool, IDisposabl
             return;
         }
 
+        _angleUnitSelector.Refresh();
+        RenderKeypad();
         RefreshCalculatorPreview(_expressionInput.Text);
         RefreshVariables();
     }

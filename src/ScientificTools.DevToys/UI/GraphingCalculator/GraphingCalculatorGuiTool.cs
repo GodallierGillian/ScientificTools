@@ -112,6 +112,7 @@ internal sealed partial class GraphingCalculatorGuiTool : IGuiTool, IDisposable
     {
         if (!ReferenceEquals(sender, this) && _view is not null)
         {
+            _angleUnitSelector.Refresh();
             RequestGraphUpdate(immediate: false);
         }
     }

@@ -7,6 +7,7 @@ using ScientificTools.Resources;
 using ScientificTools.Utils.Constants;
 using ScientificTools.Utils.Exceptions;
 using ScientificTools.Utils.Logging;
+using ScientificTools.UI.ScientificCalculator.Keypad;
 using static DevToys.Api.GUI;
 
 namespace ScientificTools.UI.ScientificCalculator;
@@ -16,41 +17,55 @@ namespace ScientificTools.UI.ScientificCalculator;
 /// </summary>
 internal sealed partial class ScientificCalculatorGuiTool
 {
-    /// <summary>Keys of the "functions" group of the keypad: (label, inserted text).</summary>
+    /// <summary>Functions missing from the standard keypad: (label, inserted text).</summary>
     private static readonly (string Label, string Text)[] FunctionKeys =
     [
-        ("sin", "sin("), ("cos", "cos("), ("tan", "tan("), ("asin", "asin("), ("acos", "acos("), ("atan", "atan("),
-        ("atan2", "atan2("), ("sinh", "sinh("), ("cosh", "cosh("), ("tanh", "tanh("), ("ln", "ln("), ("log2", "log2("),
-        ("log10", "log10("), ("exp", "exp("), ("√", "sqrt("), ("∛", "cbrt("), ("abs", "abs("), ("floor", "floor("),
-        ("ceil", "ceil("), ("round", "round("), ("min", "min("), ("max", "max("), ("gcd", "gcd("), ("lcm", "lcm("),
+        ("sinh", "sinh("), ("cosh", "cosh("), ("tanh", "tanh("), ("atan2", "atan2("), ("log2", "log2("), ("∛", "cbrt("),
+        ("abs", "abs("), ("floor", "floor("), ("ceil", "ceil("), ("round", "round("), ("min", "min("), ("max", "max("),
+        ("gcd", "gcd("), ("lcm", "lcm("), (",", ", "), ("φ", "phi"), ("τ", "tau"), ("=", " = "),
     ];
 
-    /// <summary>Keys of the "operators" group of the keypad.</summary>
-    private static readonly (string Label, string Text)[] OperatorKeys =
+    /// <summary>Integer and bitwise operators.</summary>
+    private static readonly (string Label, string Text)[] ProgrammerKeys =
     [
-        ("+", " + "), ("−", " - "), ("×", " * "), ("÷", " / "), ("^", "^"), ("%", " % "), ("!", "!"), ("(", "("),
-        (")", ")"), (",", ", "), ("&", " & "), ("|", " | "), ("xor", " xor "), ("~", "~"), ("<<", " << "), (">>", " >> "),
-        ("0x", "0x"), ("0b", "0b"),
+        ("0x", "0x"), ("0b", "0b"), ("0o", "0o"), ("mod", " % "), ("&", " & "), ("|", " | "), ("xor", " xor "), ("~", "~"),
+        ("<<", " << "), (">>", " >> "),
     ];
 
-    /// <summary>Keys of the "constants" group of the keypad.</summary>
-    private static readonly (string Label, string Text)[] ConstantKeys =
-    [
-        ("π", "pi"), ("e", "e"), ("φ", "phi"), ("τ", "tau"), ("ans", "ans"), ("x", "x"), ("=", " = "),
-    ];
+    private readonly IUISingleLineTextInput _expressionInput = SingleLineTextInput("sc-expression");
+    private readonly IUILabel _resultLabel = Label("sc-result");
+    private readonly IUILabel _resultDetailsLabel = Label("sc-result-details");
+    private readonly IUIInfoBar _calculatorErrorBar = InfoBar("sc-error");
+    private readonly IUIWebView _keypadView = WebView("sc-keypad");
+    private readonly IUIDataGrid _historyGrid = DataGrid("sc-history");
+    private readonly IUIDataGrid _variablesGrid = DataGrid("sc-variables");
 
-    private readonly IUISingleLineTextInput _expressionInput = SingleLineTextInput();
-    private readonly IUILabel _resultLabel = Label();
-    private readonly IUILabel _resultDetailsLabel = Label();
-    private readonly IUIInfoBar _calculatorErrorBar = InfoBar();
-    private readonly IUIDataGrid _historyGrid = DataGrid();
-    private readonly IUIDataGrid _variablesGrid = DataGrid();
-
+    private AngleUnitSelector _angleUnitSelector = null!;
+    private double _lastValue;
+    private string? _lastAssignedVariable;
+    private string? _lastCaption;
+    private bool _showFraction;
     private string _lastFormattedResult = string.Empty;
     private bool _suppressInputHandler;
 
+    /// <summary>Position in the history while browsing it with the arrows; -1 when not browsing.</summary>
+    private int _historyIndex = -1;
+
+    /// <summary>Rows of the main grid.</summary>
+    private enum MainRow
+    {
+        Content,
+    }
+
+    /// <summary>Columns of the main grid.</summary>
+    private enum MainColumn
+    {
+        Calculator,
+        Memory,
+    }
+
     /// <summary>
-    /// Builds the evaluator pane.
+    /// Builds the two columns: the calculator on the left; its settings, history and variables on the right.
     /// </summary>
     private IUIElement BuildCalculatorPane()
     {
@@ -61,29 +76,23 @@ internal sealed partial class ScientificCalculatorGuiTool
         _resultLabel.Style(UILabelStyle.Subtitle).NeverWrap();
         _resultDetailsLabel.Style(UILabelStyle.Caption).WrapIfNeeded();
         _calculatorErrorBar.Error().NonClosable().ShowIcon().Close();
+        _angleUnitSelector = new AngleUnitSelector("sc", _settingsProvider, OnAngleUnitChanged);
 
+        // The keypad clicks these buttons: see HOST_BUTTONS in keypad.js.
         IUIElement actions = Wrap()
             .SmallSpacing()
             .WithChildren(
-                Button().AccentAppearance().Icon(AppConstants.IconFontName, AppConstants.Icons.Equal).Text(Strings.EvaluateButton).OnClick(CommitExpressionAsync),
-                Button().Icon(AppConstants.IconFontName, AppConstants.Icons.Backspace).Text(Strings.BackspaceButton).OnClick(DeleteLastCharacter),
-                Button().Icon(AppConstants.IconFontName, AppConstants.Icons.Dismiss).Text(Strings.ClearButton).OnClick(() => SetExpression(string.Empty)),
-                Button().Icon(AppConstants.IconFontName, AppConstants.Icons.Copy).Text(Strings.CopyResultButton).OnClick(() => CopyToClipboardAsync(_lastFormattedResult)));
+                Button("sc-evaluate").AccentAppearance().Icon(AppConstants.IconFontName, AppConstants.Icons.Equal).Text(Strings.EvaluateButton).OnClick(CommitExpressionAsync),
+                Button("sc-clear").Icon(AppConstants.IconFontName, AppConstants.Icons.Dismiss).Text(Strings.ClearButton).OnClick(ClearExpression),
+                Button("sc-copy").Icon(AppConstants.IconFontName, AppConstants.Icons.Copy).Text(Strings.CopyResultButton).OnClick(() => CopyToClipboardAsync(_lastFormattedResult)),
+                Button("sc-fraction").Text(Strings.FractionButton).OnClick(ToggleFraction),
+                Button("sc-previous").Icon(AppConstants.IconFontName, AppConstants.Icons.ArrowUp).OnClick(() => BrowseHistory(1)),
+                Button("sc-next").Icon(AppConstants.IconFontName, AppConstants.Icons.ArrowDown).OnClick(() => BrowseHistory(-1)));
 
-        IUIElement input = Stack()
+        IUIElement calculator = Stack()
             .Vertical()
             .MediumSpacing()
             .WithChildren(
-                Setting()
-                    .Icon(AppConstants.IconFontName, AppConstants.Icons.Calculator)
-                    .Title(Strings.AngleUnitTitle)
-                    .Description(Strings.AngleUnitDescription)
-                    .Handle(
-                        _settingsProvider,
-                        SharedSettings.AngleUnit,
-                        OnAngleUnitChanged,
-                        Item(Strings.AngleUnitRadians, AngleUnit.Radians),
-                        Item(Strings.AngleUnitDegrees, AngleUnit.Degrees)),
                 _expressionInput,
                 Card(
                     Stack()
@@ -92,7 +101,8 @@ internal sealed partial class ScientificCalculatorGuiTool
                         .WithChildren(_resultLabel, _resultDetailsLabel)),
                 _calculatorErrorBar,
                 actions,
-                BuildKeypad());
+                _keypadView,
+                BuildMoreKeys());
 
         _historyGrid
             .Title(Strings.HistoryTitle)
@@ -110,16 +120,42 @@ internal sealed partial class ScientificCalculatorGuiTool
             .CommandBarExtraContent(
                 Button().Icon(AppConstants.IconFontName, AppConstants.Icons.Delete).Text(Strings.ClearVariablesButton).OnClick(ClearVariables));
 
-        return Stack()
+        IUIElement memory = Stack()
             .Vertical()
             .MediumSpacing()
-            .WithChildren(input, _historyGrid, _variablesGrid);
+            .WithChildren(
+                Setting("sc-keypad-style")
+                    .Icon(AppConstants.IconFontName, AppConstants.Icons.Keyboard)
+                    .Title(Strings.KeypadTitle)
+                    .Description(Strings.KeypadDescription)
+                    .Handle(
+                        _settingsProvider,
+                        SharedSettings.KeypadStyle,
+                        _ => RenderKeypad(),
+                        Item(Strings.KeypadStandard, KeypadStyle.Standard),
+                        Item("Casio", KeypadStyle.Casio),
+                        Item("Texas Instruments", KeypadStyle.TexasInstruments)),
+                _angleUnitSelector.Element.Icon(AppConstants.IconFontName, AppConstants.Icons.Calculator),
+                _historyGrid,
+                _variablesGrid);
+
+        RenderKeypad();
+
+        return Grid()
+            .ColumnLargeSpacing()
+            .Rows((MainRow.Content, Auto))
+            .Columns(
+                (MainColumn.Calculator, new UIGridLength(1, UIGridUnitType.Fraction)),
+                (MainColumn.Memory, new UIGridLength(1, UIGridUnitType.Fraction)))
+            .Cells(
+                Cell(MainRow.Content, MainColumn.Calculator, calculator),
+                Cell(MainRow.Content, MainColumn.Memory, memory));
     }
 
     /// <summary>
-    /// Builds the collapsible keypad, grouped by kind of key.
+    /// Builds the collapsible list of the keys which have no place on the standard keypad.
     /// </summary>
-    private IUIElement BuildKeypad()
+    private IUIElement BuildMoreKeys()
     {
         IUIElement KeyGroup(string title, (string Label, string Text)[] keys)
             => Stack()
@@ -131,15 +167,23 @@ internal sealed partial class ScientificCalculatorGuiTool
                         .SmallSpacing()
                         .WithChildren(keys.Select(key => (IUIElement)Button().Text(key.Label).OnClick(() => InsertText(key.Text))).ToArray()));
 
-        return SettingGroup()
-            .Icon(AppConstants.IconFontName, AppConstants.Icons.Keyboard)
-            .Title(Strings.KeypadTitle)
-            .Description(Strings.KeypadDescription)
+        return SettingGroup("sc-more-keys")
+            .Icon(AppConstants.IconFontName, AppConstants.Icons.Add)
+            .Title(Strings.MoreKeysTitle)
+            .Description(Strings.MoreKeysDescription)
             .WithChildren(
                 KeyGroup(Strings.KeypadFunctions, FunctionKeys),
-                KeyGroup(Strings.KeypadOperators, OperatorKeys),
-                KeyGroup(Strings.KeypadConstants, ConstantKeys));
+                KeyGroup(Strings.KeypadProgrammer, ProgrammerKeys));
     }
+
+    /// <summary>
+    /// Draws the keypad of the selected calculator.
+    /// </summary>
+    private void RenderKeypad()
+        => _keypadView.RenderHTML(KeypadHtmlBuilder.Build(
+            _settingsProvider.GetSetting(SharedSettings.KeypadStyle),
+            _angleUnitSelector.Current,
+            darkTheme: _themeListener.ActualAppTheme == ApplicationTheme.Dark));
 
     /// <summary>
     /// Updates the live result while typing. An expression ending with '=' is evaluated and committed.
@@ -150,6 +194,8 @@ internal sealed partial class ScientificCalculatorGuiTool
         {
             return;
         }
+
+        _historyIndex = -1;
 
         if (TryGetCommitShortcut(text, out string statement))
         {
@@ -210,15 +256,20 @@ internal sealed partial class ScientificCalculatorGuiTool
         if (string.IsNullOrWhiteSpace(text))
         {
             _calculatorErrorBar.Close();
-            ShowResult(Calculator.Answer, null, $"{Strings.ResultPlaceholder} {Strings.EvaluateHint}");
+            ShowResult(Calculator.Answer, null, Strings.EvaluateHint);
             return;
         }
 
         try
         {
-            CalculationResult result = Calculator.Evaluate(text, commit: false);
+            CalculationResult result = Calculator.Evaluate(CloseParentheses(text), commit: false);
             _calculatorErrorBar.Close();
             ShowResult(result.Value, result.AssignedVariable, null);
+        }
+        catch (ExpressionException ex) when (ex.Code == ExpressionErrorCode.UnexpectedEnd)
+        {
+            // Still being typed, e.g. "2 + " or "sin(": an error would flash at almost every key.
+            _calculatorErrorBar.Close();
         }
         catch (Exception ex) when (ex is ExpressionException or ArithmeticException or OverflowException)
         {
@@ -232,7 +283,7 @@ internal sealed partial class ScientificCalculatorGuiTool
     /// </summary>
     private ValueTask CommitExpressionAsync()
     {
-        string text = _expressionInput.Text;
+        string text = CloseParentheses(_expressionInput.Text);
         if (string.IsNullOrWhiteSpace(text))
         {
             return ValueTask.CompletedTask;
@@ -260,11 +311,27 @@ internal sealed partial class ScientificCalculatorGuiTool
     }
 
     /// <summary>
+    /// Adds the closing parentheses missing at the end of an expression, as calculators do: <c>sin(90</c> gives <c>sin(90)</c>.
+    /// </summary>
+    /// <param name="text">The typed expression.</param>
+    internal static string CloseParentheses(string text)
+    {
+        int open = 0;
+        foreach (char c in text)
+        {
+            open += c switch { '(' => 1, ')' => -1, _ => 0 };
+        }
+
+        return open > 0 ? text + new string(')', open) : text;
+    }
+
+    /// <summary>
     /// Displays a value, its representation in other bases for integers, and an optional caption.
     /// </summary>
     private void ShowResult(double value, string? assignedVariable, string? caption)
     {
-        string formatted = NumberFormatter.Format(value);
+        (_lastValue, _lastAssignedVariable, _lastCaption) = (value, assignedVariable, caption);
+        string formatted = (_showFraction ? FractionFormatter.TryFormat(value) : null) ?? NumberFormatter.Format(value);
         _lastFormattedResult = formatted;
         _resultLabel.Text(assignedVariable is null ? $"= {formatted}" : $"{assignedVariable} = {formatted}");
 
@@ -288,27 +355,43 @@ internal sealed partial class ScientificCalculatorGuiTool
     }
 
     /// <summary>
-    /// Appends a keypad text to the expression.
+    /// Switches between the decimal and the fraction display of the results.
+    /// </summary>
+    private void ToggleFraction()
+    {
+        _showFraction = !_showFraction;
+        ShowResult(_lastValue, _lastAssignedVariable, _lastCaption);
+    }
+
+    /// <summary>
+    /// Puts an older (1) or a more recent (-1) expression of the history back into the input.
+    /// </summary>
+    private void BrowseHistory(int offset)
+    {
+        int index = Math.Clamp(_historyIndex + offset, -1, Calculator.History.Count - 1);
+        if (index != _historyIndex)
+        {
+            SetExpression(index < 0 ? string.Empty : Calculator.History[index].Input);
+            _historyIndex = index;
+        }
+    }
+
+    /// <summary>
+    /// Appends the text of a key to the expression.
     /// </summary>
     private void InsertText(string text) => _expressionInput.Text(_expressionInput.Text + text);
 
     /// <summary>
-    /// Removes the last character of the expression.
+    /// Empties the expression.
     /// </summary>
-    private void DeleteLastCharacter()
-    {
-        string text = _expressionInput.Text;
-        if (text.Length > 0)
-        {
-            _expressionInput.Text(text[..^1]);
-        }
-    }
+    private void ClearExpression() => SetExpression(string.Empty);
 
     /// <summary>
     /// Replaces the expression, refreshing the preview once.
     /// </summary>
     private void SetExpression(string text)
     {
+        _historyIndex = -1;
         _suppressInputHandler = true;
         try
         {
@@ -328,6 +411,7 @@ internal sealed partial class ScientificCalculatorGuiTool
     private void OnAngleUnitChanged(AngleUnit unit)
     {
         Calculator.AngleUnit = unit;
+        RenderKeypad();
         RefreshCalculatorPreview(_expressionInput.Text);
         _session.NotifyChanged(this);
     }

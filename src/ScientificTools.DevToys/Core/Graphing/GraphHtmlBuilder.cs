@@ -1,7 +1,7 @@
-using System.Reflection;
 using System.Text;
 using System.Text.Json;
 using ScientificTools.Models;
+using ScientificTools.Utils;
 
 namespace ScientificTools.Core.Graphing;
 
@@ -29,11 +29,6 @@ internal sealed record PlotterTexts(
 /// </summary>
 internal static class GraphHtmlBuilder
 {
-    private const string ResourcePrefix = "ScientificTools.Assets.Web.";
-    private static readonly Lazy<string> Template = new(() => LoadAsset("plotter.html"));
-    private static readonly Lazy<string> Script = new(() => LoadAsset("plotter.js"));
-    private static readonly Lazy<string> Style = new(() => LoadAsset("plotter.css"));
-
     /// <summary>
     /// Builds the page.
     /// </summary>
@@ -91,22 +86,10 @@ internal static class GraphHtmlBuilder
         script.Append("];\n");
 
         // User data is inserted last, so that its content is never searched for placeholders.
-        return Template.Value
-            .Replace("/*__STYLE__*/", Style.Value, StringComparison.Ordinal)
-            .Replace("/*__SCRIPT__*/", Script.Value, StringComparison.Ordinal)
+        return WebAssets.Load("plotter.html")
+            .Replace("/*__STYLE__*/", WebAssets.Load("plotter.css"), StringComparison.Ordinal)
+            .Replace("/*__SCRIPT__*/", WebAssets.Load("plotter.js"), StringComparison.Ordinal)
             .Replace("/*__DATA__*/", script.ToString(), StringComparison.Ordinal)
             .Replace("<!--__FALLBACK__-->", fallbackSvg, StringComparison.Ordinal);
-    }
-
-    /// <summary>
-    /// Reads an embedded web asset.
-    /// </summary>
-    /// <param name="fileName">The file name in <c>Assets/Web</c>.</param>
-    internal static string LoadAsset(string fileName)
-    {
-        using Stream stream = Assembly.GetExecutingAssembly().GetManifestResourceStream(ResourcePrefix + fileName)
-            ?? throw new InvalidOperationException($"Embedded resource '{fileName}' not found.");
-        using var reader = new StreamReader(stream, Encoding.UTF8);
-        return reader.ReadToEnd();
     }
 }

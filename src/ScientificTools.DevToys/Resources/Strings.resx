@@ -79,7 +79,7 @@
     <comment>Name of the tool group in the side bar</comment>
   </data>
   <data name="EvaluateHint" xml:space="preserve">
-    <value>Tip: ending the expression with = also evaluates it.</value>
+    <value>Press Enter or = to evaluate.</value>
   </data>
   <data name="CalculatorTitle" xml:space="preserve">
     <value>Calculator</value>
@@ -91,10 +91,10 @@
     <value>Unit used by sin, cos, tan and their inverse functions, in both calculators</value>
   </data>
   <data name="AngleUnitRadians" xml:space="preserve">
-    <value>Radians (RAD)</value>
+    <value>Radians</value>
   </data>
   <data name="AngleUnitDegrees" xml:space="preserve">
-    <value>Degrees (DEG)</value>
+    <value>Degrees</value>
   </data>
   <data name="ExpressionTitle" xml:space="preserve">
     <value>Expression (e.g. 2 * sin(pi / 4) + log10(100), rate = 0.05)</value>
@@ -125,7 +125,7 @@
     <value>Keypad</value>
   </data>
   <data name="KeypadDescription" xml:space="preserve">
-    <value>Insert functions, constants and operators</value>
+    <value>Layout of the keys</value>
   </data>
   <data name="KeypadFunctions" xml:space="preserve">
     <value>Functions</value>
@@ -433,6 +433,60 @@
   </data>
   <data name="EqualScaleDescription" xml:space="preserve">
     <value>Keeps circles round when an equation is plotted</value>
+  </data>
+  <data name="KeypadStandard" xml:space="preserve">
+    <value>Standard</value>
+  </data>
+  <data name="MoreKeysTitle" xml:space="preserve">
+    <value>More keys</value>
+  </data>
+  <data name="MoreKeysDescription" xml:space="preserve">
+    <value>Other functions, bases and bitwise operators</value>
+  </data>
+  <data name="KeypadProgrammer" xml:space="preserve">
+    <value>Programmer</value>
+  </data>
+  <data name="FractionButton" xml:space="preserve">
+    <value>F↔D</value>
+  </data>
+  <data name="PreviousExpressionButton" xml:space="preserve">
+    <value>Previous expression</value>
+  </data>
+  <data name="NextExpressionButton" xml:space="preserve">
+    <value>Next expression</value>
+  </data>
+  <data name="KeypadShiftName" xml:space="preserve">
+    <value>Inverse functions</value>
+  </data>
+  <data name="KeypadExponentName" xml:space="preserve">
+    <value>Power of ten</value>
+  </data>
+  <data name="KeypadStoreName" xml:space="preserve">
+    <value>Store in a variable</value>
+  </data>
+  <data name="KeypadLeftName" xml:space="preserve">
+    <value>Move left</value>
+  </data>
+  <data name="KeypadRightName" xml:space="preserve">
+    <value>Move right</value>
+  </data>
+  <data name="TiSecondKey" xml:space="preserve">
+    <value>2nd</value>
+  </data>
+  <data name="TiDeleteKey" xml:space="preserve">
+    <value>del</value>
+  </data>
+  <data name="TiClearKey" xml:space="preserve">
+    <value>clear</value>
+  </data>
+  <data name="TiEnterKey" xml:space="preserve">
+    <value>enter</value>
+  </data>
+  <data name="TiAnswerKey" xml:space="preserve">
+    <value>ans</value>
+  </data>
+  <data name="TiEntryKey" xml:space="preserve">
+    <value>entry</value>
   </data>
 
   <!-- Unit converter -->

@@ -26,16 +26,17 @@ internal sealed partial class GraphingCalculatorGuiTool
 
     private readonly List<PlotSlot> _slots = [];
     private readonly IUIStack _slotsStack = Stack();
-    private readonly IUIButton _addFunctionButton = Button();
+    private readonly IUIButton _addFunctionButton = Button("gc-add");
     private readonly IUIInfoBar _graphErrorBar = InfoBar();
     private readonly IUIInfoBar _exportInfoBar = InfoBar();
-    private readonly IUIWebView _graphView = WebView();
-    private readonly IUIDataGrid _pointsGrid = DataGrid();
+    private readonly IUIWebView _graphView = WebView("gc-graph");
+    private readonly IUIDataGrid _pointsGrid = DataGrid("gc-points");
     private readonly IUINumberInput _xMinInput = NumberInput();
     private readonly IUINumberInput _xMaxInput = NumberInput();
     private readonly IUINumberInput _yMinInput = NumberInput();
     private readonly IUINumberInput _yMaxInput = NumberInput();
 
+    private AngleUnitSelector _angleUnitSelector = null!;
     private Viewport _viewport = Viewport.Default;
     private bool _suppressBoundsHandler;
     private CancellationTokenSource? _graphUpdateCancellation;
@@ -128,7 +129,9 @@ internal sealed partial class GraphingCalculatorGuiTool
                 .Value(value)
                 .OnValueChanged(_ => OnBoundsChanged());
 
-        return SettingGroup()
+        _angleUnitSelector = new AngleUnitSelector("gc", _settingsProvider, OnAngleUnitChanged);
+
+        return SettingGroup("gc-view")
             .Icon(AppConstants.IconFontName, AppConstants.Icons.ZoomIn)
             .Title(Strings.ViewTitle)
             .Description(Strings.ViewDescription)
@@ -140,15 +143,7 @@ internal sealed partial class GraphingCalculatorGuiTool
                         ConfigureBound(_xMaxInput, Strings.XMaxTitle, _viewport.XMax),
                         ConfigureBound(_yMinInput, Strings.YMinTitle, _viewport.YMin),
                         ConfigureBound(_yMaxInput, Strings.YMaxTitle, _viewport.YMax)),
-                Setting()
-                    .Title(Strings.AngleUnitTitle)
-                    .Description(Strings.AngleUnitDescription)
-                    .Handle(
-                        _settingsProvider,
-                        SharedSettings.AngleUnit,
-                        OnAngleUnitChanged,
-                        Item(Strings.AngleUnitRadians, AngleUnit.Radians),
-                        Item(Strings.AngleUnitDegrees, AngleUnit.Degrees)),
+                _angleUnitSelector.Element,
                 Setting("gc-equal-scale")
                     .Title(Strings.EqualScaleTitle)
                     .Description(Strings.EqualScaleDescription)
@@ -550,6 +545,8 @@ internal sealed partial class GraphingCalculatorGuiTool
             Index = index;
             DefaultName = defaultName;
             Color = color;
+            Input = SingleLineTextInput("gc-function-" + defaultName);
+            StyleButton = Button("gc-style-" + defaultName);
         }
 
         /// <summary>Gets the zero-based position of the slot.</summary>
@@ -565,13 +562,13 @@ internal sealed partial class GraphingCalculatorGuiTool
         public bool IsShown { get; set; }
 
         /// <summary>Gets the definition input.</summary>
-        public IUISingleLineTextInput Input { get; } = SingleLineTextInput();
+        public IUISingleLineTextInput Input { get; }
 
         /// <summary>Gets or sets the line width of the curve, in pixels.</summary>
         public double Thickness { get; set; } = AppConstants.DefaultCurveThickness;
 
         /// <summary>Gets the button opening the color and thickness dialog.</summary>
-        public IUIButton StyleButton { get; } = Button();
+        public IUIButton StyleButton { get; }
 
         /// <summary>Gets the visibility switch of the curve.</summary>
         public IUISwitch VisibilitySwitch { get; } = Switch();

@@ -5,12 +5,15 @@ using ScientificTools.Utils.Constants;
 namespace ScientificTools.UI;
 
 /// <summary>
-/// Settings persisted by DevToys and used by both the scientific and the graphing calculator.
+/// Settings persisted by DevToys and used by the scientific and the graphing calculators.
 /// </summary>
 internal static class SharedSettings
 {
     /// <summary>Unit of trigonometric functions, shared by both tools.</summary>
     public static readonly SettingDefinition<AngleUnit> AngleUnit = new(AppConstants.SettingKeys.AngleUnit, Models.AngleUnit.Radians);
+
+    /// <summary>Calculator imitated by the keypad of the scientific calculator.</summary>
+    public static readonly SettingDefinition<KeypadStyle> KeypadStyle = new(AppConstants.SettingKeys.KeypadStyle, Models.KeypadStyle.Standard);
 
     /// <summary>Whether remarkable points are displayed on the graph.</summary>
     public static readonly SettingDefinition<bool> ShowPointsOfInterest = new(AppConstants.SettingKeys.ShowPointsOfInterest, true);

@@ -107,8 +107,11 @@ internal static class AppConstants
         /// <summary>Image export.</summary>
         public const char Image = '\uF488';
 
-        /// <summary>Backspace.</summary>
-        public const char Backspace = '\uF1B1';
+        /// <summary>Arrow up (previous expression).</summary>
+        public const char ArrowUp = '\uF19B';
+
+        /// <summary>Arrow down (next expression).</summary>
+        public const char ArrowDown = '\uF148';
 
         /// <summary>Reuse an entry (arrow undo).</summary>
         public const char Reuse = '\uF199';
@@ -141,8 +144,8 @@ internal static class AppConstants
         /// <summary>Selected angle unit.</summary>
         public const string AngleUnit = "ScientificCalculator.AngleUnit";
 
-        /// <summary>Whether the keypad is expanded.</summary>
-        public const string ShowKeypad = "ScientificCalculator.ShowKeypad";
+        /// <summary>Calculator imitated by the keypad.</summary>
+        public const string KeypadStyle = "ScientificCalculator.KeypadStyle";
 
         /// <summary>Whether remarkable points are displayed on the graph.</summary>
         public const string ShowPointsOfInterest = "ScientificCalculator.ShowPointsOfInterest";
