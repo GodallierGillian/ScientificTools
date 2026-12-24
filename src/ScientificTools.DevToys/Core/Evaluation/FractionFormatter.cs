@@ -3,7 +3,7 @@ using System.Globalization;
 namespace ScientificTools.Core.Evaluation;
 
 /// <summary>
-/// Writes a decimal result as a fraction, like the F↔D key of Casio calculators and the ►Frac command of Texas Instruments.
+/// Writes a decimal result as a fraction, like the F↔D key of the keypad.
 /// </summary>
 internal static class FractionFormatter
 {

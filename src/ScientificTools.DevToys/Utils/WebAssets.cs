@@ -13,6 +13,16 @@ internal static class WebAssets
     private static readonly ConcurrentDictionary<string, string> Cache = new(StringComparer.Ordinal);
 
     /// <summary>
+    /// Reads a page with its style and scripts inlined: <c>name.html</c>, <c>name.css</c>, <c>expression-input.js</c> and <c>name.js</c>.
+    /// </summary>
+    /// <param name="name">The name shared by the files of the page.</param>
+    public static string LoadPage(string name)
+        => Load(name + ".html")
+            .Replace("/*__STYLE__*/", Load(name + ".css"), StringComparison.Ordinal)
+            .Replace("/*__INPUT__*/", Load("expression-input.js"), StringComparison.Ordinal)
+            .Replace("/*__SCRIPT__*/", Load(name + ".js"), StringComparison.Ordinal);
+
+    /// <summary>
     /// Reads a file, once.
     /// </summary>
     /// <param name="fileName">The file name in <c>Assets/Web</c>.</param>

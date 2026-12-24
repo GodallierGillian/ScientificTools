@@ -7,7 +7,7 @@ using ScientificTools.Resources;
 using ScientificTools.Utils.Constants;
 using ScientificTools.Utils.Exceptions;
 using ScientificTools.Utils.Logging;
-using ScientificTools.UI.ScientificCalculator.Keypad;
+using ScientificTools.UI.Keypad;
 using static DevToys.Api.GUI;
 
 namespace ScientificTools.UI.ScientificCalculator;
@@ -36,11 +36,11 @@ internal sealed partial class ScientificCalculatorGuiTool
     private readonly IUILabel _resultLabel = Label("sc-result");
     private readonly IUILabel _resultDetailsLabel = Label("sc-result-details");
     private readonly IUIInfoBar _calculatorErrorBar = InfoBar("sc-error");
-    private readonly IUIWebView _keypadView = WebView("sc-keypad");
     private readonly IUIDataGrid _historyGrid = DataGrid("sc-history");
     private readonly IUIDataGrid _variablesGrid = DataGrid("sc-variables");
 
     private AngleUnitSelector _angleUnitSelector = null!;
+    private KeypadPanel _keypad = null!;
     private double _lastValue;
     private string? _lastAssignedVariable;
     private string? _lastCaption;
@@ -77,6 +77,12 @@ internal sealed partial class ScientificCalculatorGuiTool
         _resultDetailsLabel.Style(UILabelStyle.Caption).WrapIfNeeded();
         _calculatorErrorBar.Error().NonClosable().ShowIcon().Close();
         _angleUnitSelector = new AngleUnitSelector("sc", _settingsProvider, OnAngleUnitChanged);
+        _keypad = new KeypadPanel(
+            "sc-keypad",
+            KeypadTarget.Calculator,
+            _settingsProvider,
+            _themeListener,
+            () => KeypadLayouts.Get(_settingsProvider.GetSetting(SharedSettings.KeypadStyle)));
 
         // The keypad clicks these buttons: see HOST_BUTTONS in keypad.js.
         IUIElement actions = Wrap()
@@ -101,7 +107,7 @@ internal sealed partial class ScientificCalculatorGuiTool
                         .WithChildren(_resultLabel, _resultDetailsLabel)),
                 _calculatorErrorBar,
                 actions,
-                _keypadView,
+                _keypad.Element,
                 BuildMoreKeys());
 
         _historyGrid
@@ -131,15 +137,15 @@ internal sealed partial class ScientificCalculatorGuiTool
                     .Handle(
                         _settingsProvider,
                         SharedSettings.KeypadStyle,
-                        _ => RenderKeypad(),
+                        _ => _keypad.Render(),
                         Item(Strings.KeypadStandard, KeypadStyle.Standard),
-                        Item("Casio", KeypadStyle.Casio),
-                        Item("Texas Instruments", KeypadStyle.TexasInstruments)),
+                        Item(Strings.KeypadShiftLayout, KeypadStyle.ShiftAlpha),
+                        Item(Strings.KeypadSecondLayout, KeypadStyle.SecondAlpha)),
                 _angleUnitSelector.Element.Icon(AppConstants.IconFontName, AppConstants.Icons.Calculator),
                 _historyGrid,
                 _variablesGrid);
 
-        RenderKeypad();
+        _keypad.Render();
 
         return Grid()
             .ColumnLargeSpacing()
@@ -175,15 +181,6 @@ internal sealed partial class ScientificCalculatorGuiTool
                 KeyGroup(Strings.KeypadFunctions, FunctionKeys),
                 KeyGroup(Strings.KeypadProgrammer, ProgrammerKeys));
     }
-
-    /// <summary>
-    /// Draws the keypad of the selected calculator.
-    /// </summary>
-    private void RenderKeypad()
-        => _keypadView.RenderHTML(KeypadHtmlBuilder.Build(
-            _settingsProvider.GetSetting(SharedSettings.KeypadStyle),
-            _angleUnitSelector.Current,
-            darkTheme: _themeListener.ActualAppTheme == ApplicationTheme.Dark));
 
     /// <summary>
     /// Updates the live result while typing. An expression ending with '=' is evaluated and committed.
@@ -262,13 +259,13 @@ internal sealed partial class ScientificCalculatorGuiTool
 
         try
         {
-            CalculationResult result = Calculator.Evaluate(CloseParentheses(text), commit: false);
+            CalculationResult result = Calculator.Evaluate(Parentheses.Close(text), commit: false);
             _calculatorErrorBar.Close();
             ShowResult(result.Value, result.AssignedVariable, null);
         }
-        catch (ExpressionException ex) when (ex.Code == ExpressionErrorCode.UnexpectedEnd)
+        catch (ExpressionException) when (Parentheses.IsUnfinished(text))
         {
-            // Still being typed, e.g. "2 + " or "sin(": an error would flash at almost every key.
+            // Still being typed, e.g. "2 + " or "sin()": an error would flash at almost every key.
             _calculatorErrorBar.Close();
         }
         catch (Exception ex) when (ex is ExpressionException or ArithmeticException or OverflowException)
@@ -283,7 +280,7 @@ internal sealed partial class ScientificCalculatorGuiTool
     /// </summary>
     private ValueTask CommitExpressionAsync()
     {
-        string text = CloseParentheses(_expressionInput.Text);
+        string text = Parentheses.Close(_expressionInput.Text);
         if (string.IsNullOrWhiteSpace(text))
         {
             return ValueTask.CompletedTask;
@@ -308,21 +305,6 @@ internal sealed partial class ScientificCalculatorGuiTool
         }
 
         return ValueTask.CompletedTask;
-    }
-
-    /// <summary>
-    /// Adds the closing parentheses missing at the end of an expression, as calculators do: <c>sin(90</c> gives <c>sin(90)</c>.
-    /// </summary>
-    /// <param name="text">The typed expression.</param>
-    internal static string CloseParentheses(string text)
-    {
-        int open = 0;
-        foreach (char c in text)
-        {
-            open += c switch { '(' => 1, ')' => -1, _ => 0 };
-        }
-
-        return open > 0 ? text + new string(')', open) : text;
     }
 
     /// <summary>
@@ -411,7 +393,7 @@ internal sealed partial class ScientificCalculatorGuiTool
     private void OnAngleUnitChanged(AngleUnit unit)
     {
         Calculator.AngleUnit = unit;
-        RenderKeypad();
+        _keypad.Render();
         RefreshCalculatorPreview(_expressionInput.Text);
         _session.NotifyChanged(this);
     }

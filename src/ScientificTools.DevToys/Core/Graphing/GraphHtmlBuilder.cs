@@ -86,9 +86,7 @@ internal static class GraphHtmlBuilder
         script.Append("];\n");
 
         // User data is inserted last, so that its content is never searched for placeholders.
-        return WebAssets.Load("plotter.html")
-            .Replace("/*__STYLE__*/", WebAssets.Load("plotter.css"), StringComparison.Ordinal)
-            .Replace("/*__SCRIPT__*/", WebAssets.Load("plotter.js"), StringComparison.Ordinal)
+        return WebAssets.LoadPage("plotter")
             .Replace("/*__DATA__*/", script.ToString(), StringComparison.Ordinal)
             .Replace("<!--__FALLBACK__-->", fallbackSvg, StringComparison.Ordinal);
     }

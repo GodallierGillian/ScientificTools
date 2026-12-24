@@ -3,8 +3,10 @@ using System.Globalization;
 using DevToys.Api;
 using ScientificTools.Core.Evaluation;
 using ScientificTools.Core.Graphing;
+using ScientificTools.Core.Parsing;
 using ScientificTools.Models;
 using ScientificTools.Resources;
+using ScientificTools.UI.Keypad;
 using ScientificTools.Utils.Constants;
 using ScientificTools.Utils.Exceptions;
 using ScientificTools.Utils.Formatting;
@@ -27,6 +29,7 @@ internal sealed partial class GraphingCalculatorGuiTool
     private readonly List<PlotSlot> _slots = [];
     private readonly IUIStack _slotsStack = Stack();
     private readonly IUIButton _addFunctionButton = Button("gc-add");
+    private readonly IUIButton _keypadButton = Button("gc-keypad-toggle");
     private readonly IUIInfoBar _graphErrorBar = InfoBar();
     private readonly IUIInfoBar _exportInfoBar = InfoBar();
     private readonly IUIWebView _graphView = WebView("gc-graph");
@@ -37,6 +40,7 @@ internal sealed partial class GraphingCalculatorGuiTool
     private readonly IUINumberInput _yMaxInput = NumberInput();
 
     private AngleUnitSelector _angleUnitSelector = null!;
+    private KeypadPanel _keypad = null!;
     private Viewport _viewport = Viewport.Default;
     private bool _suppressBoundsHandler;
     private CancellationTokenSource? _graphUpdateCancellation;
@@ -48,7 +52,14 @@ internal sealed partial class GraphingCalculatorGuiTool
         Points,
     }
 
-    /// <summary>Single column of the settings pane.</summary>
+    /// <summary>Rows of the graph pane.</summary>
+    private enum GraphRow
+    {
+        Graph,
+        Keypad,
+    }
+
+    /// <summary>Single column of a pane.</summary>
     private enum PaneColumn
     {
         Stretch,
@@ -107,12 +118,52 @@ internal sealed partial class GraphingCalculatorGuiTool
                 Cell(SettingsRow.Controls, PaneColumn.Stretch, controls),
                 Cell(SettingsRow.Points, PaneColumn.Stretch, _pointsGrid));
 
+        _keypad = new KeypadPanel(
+            "gc-keypad", KeypadTarget.Graph, _settingsProvider, _themeListener, () => KeypadLayouts.GetGraph(PlotColors.DefaultNames));
+        IUIElement graphPane = Grid()
+            .RowSmallSpacing()
+            .Rows(
+                (GraphRow.Graph, new UIGridLength(1, UIGridUnitType.Fraction)),
+                (GraphRow.Keypad, Auto))
+            .Columns((PaneColumn.Stretch, new UIGridLength(1, UIGridUnitType.Fraction)))
+            .Cells(
+                Cell(GraphRow.Graph, PaneColumn.Stretch, _graphView),
+                Cell(GraphRow.Keypad, PaneColumn.Stretch, _keypad.Element));
+        UpdateKeypad();
+
         return SplitGrid()
             .Vertical()
             .LeftPaneLength(new UIGridLength(2, UIGridUnitType.Fraction))
             .RightPaneLength(new UIGridLength(3, UIGridUnitType.Fraction))
             .WithLeftPaneChild(settingsPane)
-            .WithRightPaneChild(_graphView);
+            .WithRightPaneChild(graphPane);
+    }
+
+    /// <summary>
+    /// Shows or hides the keypad below the graph.
+    /// </summary>
+    private void ToggleKeypad()
+    {
+        _settingsProvider.SetSetting(SharedSettings.ShowGraphKeypad, !_settingsProvider.GetSetting(SharedSettings.ShowGraphKeypad));
+        UpdateKeypad();
+    }
+
+    /// <summary>
+    /// Applies the visibility of the keypad, and draws it with the current theme.
+    /// </summary>
+    private void UpdateKeypad()
+    {
+        if (_settingsProvider.GetSetting(SharedSettings.ShowGraphKeypad))
+        {
+            _keypad.Element.Show();
+            _keypadButton.AccentAppearance();
+            _keypad.Render();
+        }
+        else
+        {
+            _keypad.Element.Hide();
+            _keypadButton.NeutralAppearance();
+        }
     }
 
     /// <summary>
@@ -161,6 +212,7 @@ internal sealed partial class GraphingCalculatorGuiTool
         => Wrap()
             .SmallSpacing()
             .WithChildren(
+                _keypadButton.Icon(AppConstants.IconFontName, AppConstants.Icons.Keyboard).Text(Strings.KeypadTitle).OnClick(ToggleKeypad),
                 Button().Icon(AppConstants.IconFontName, AppConstants.Icons.ZoomIn).Text(Strings.ZoomInButton).OnClick(() => SetViewport(_viewport.Zoom(AppConstants.ZoomStep))),
                 Button().Icon(AppConstants.IconFontName, AppConstants.Icons.ZoomOut).Text(Strings.ZoomOutButton).OnClick(() => SetViewport(_viewport.Zoom(1 / AppConstants.ZoomStep))),
                 Button().Icon(AppConstants.IconFontName, AppConstants.Icons.Reset).Text(Strings.ResetViewButton).OnClick(() => SetViewport(Viewport.Default)),
@@ -407,7 +459,7 @@ internal sealed partial class GraphingCalculatorGuiTool
 
         PlotFunctionDefinition[] definitions = _slots
             .Where(s => s.IsShown && !string.IsNullOrWhiteSpace(s.Input.Text))
-            .Select(s => new PlotFunctionDefinition(s.DefaultName, s.Input.Text, s.Color, s.VisibilitySwitch.IsOn, s.Thickness))
+            .Select(s => new PlotFunctionDefinition(s.DefaultName, Parentheses.Close(s.Input.Text), s.Color, s.VisibilitySwitch.IsOn, s.Thickness))
             .ToArray();
         IReadOnlyDictionary<string, PlotFunctionBody> callable = PlotFunctionCompiler.CollectFunctions(definitions, variables);
 

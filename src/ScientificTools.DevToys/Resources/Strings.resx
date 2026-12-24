@@ -416,6 +416,12 @@
   <data name="KeypadStandard" xml:space="preserve">
     <value>Standard</value>
   </data>
+  <data name="KeypadShiftLayout" xml:space="preserve">
+    <value>SHIFT and ALPHA</value>
+  </data>
+  <data name="KeypadSecondLayout" xml:space="preserve">
+    <value>2nd and ALPHA</value>
+  </data>
   <data name="MoreKeysTitle" xml:space="preserve">
     <value>More keys</value>
   </data>
@@ -449,22 +455,22 @@
   <data name="KeypadRightName" xml:space="preserve">
     <value>Move right</value>
   </data>
-  <data name="TiSecondKey" xml:space="preserve">
+  <data name="KeypadSecondKey" xml:space="preserve">
     <value>2nd</value>
   </data>
-  <data name="TiDeleteKey" xml:space="preserve">
+  <data name="KeypadDeleteKey" xml:space="preserve">
     <value>del</value>
   </data>
-  <data name="TiClearKey" xml:space="preserve">
+  <data name="KeypadClearKey" xml:space="preserve">
     <value>clear</value>
   </data>
-  <data name="TiEnterKey" xml:space="preserve">
+  <data name="KeypadEnterKey" xml:space="preserve">
     <value>enter</value>
   </data>
-  <data name="TiAnswerKey" xml:space="preserve">
+  <data name="KeypadAnswerKey" xml:space="preserve">
     <value>ans</value>
   </data>
-  <data name="TiEntryKey" xml:space="preserve">
+  <data name="KeypadEntryKey" xml:space="preserve">
     <value>entry</value>
   </data>
 

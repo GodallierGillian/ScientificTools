@@ -12,7 +12,7 @@ internal static class SharedSettings
     /// <summary>Unit of trigonometric functions, shared by both tools.</summary>
     public static readonly SettingDefinition<AngleUnit> AngleUnit = new(AppConstants.SettingKeys.AngleUnit, Models.AngleUnit.Radians);
 
-    /// <summary>Calculator imitated by the keypad of the scientific calculator.</summary>
+    /// <summary>Layout of the keypad of the scientific calculator.</summary>
     public static readonly SettingDefinition<KeypadStyle> KeypadStyle = new(AppConstants.SettingKeys.KeypadStyle, Models.KeypadStyle.Standard);
 
     /// <summary>Whether remarkable points are displayed on the graph.</summary>
@@ -20,4 +20,7 @@ internal static class SharedSettings
 
     /// <summary>Whether both axes use the same scale when an equation is plotted, so that circles look round.</summary>
     public static readonly SettingDefinition<bool> EqualScale = new(AppConstants.SettingKeys.EqualScale, true);
+
+    /// <summary>Whether the keypad is displayed below the graph.</summary>
+    public static readonly SettingDefinition<bool> ShowGraphKeypad = new(AppConstants.SettingKeys.ShowGraphKeypad, false);
 }

@@ -24,7 +24,7 @@
     <Version>1.0.0</Version>
     <Title>Scientific Tools - Calculator, graphs and unit converter</Title>
     <Authors>Godallier Gillian</Authors>
-    <Description>DevToys extension, 100% offline: scientific and programmer calculator with standard, Casio and Texas Instruments keypads, graphs of functions and equations with their remarkable points and PNG/SVG export, and exact unit converter. Available in English and French.</Description>
+    <Description>DevToys extension, 100% offline: scientific and programmer calculator with three keypads, graphs of functions and equations with their remarkable points and PNG/SVG export, and exact unit converter. Available in English and French.</Description>
     <PackageTags>calculator scientific graphing plot equation math bitwise unit converter bytes mib gib</PackageTags>
     <PackageProjectUrl>https://github.com/GodallierGillian/ScientificTools</PackageProjectUrl>
     <RepositoryUrl>https://github.com/GodallierGillian/ScientificTools</RepositoryUrl>
@@ -51,7 +51,7 @@
       <DependentUpon>Strings.resx</DependentUpon>
     </EmbeddedResource>
 
-    <!-- Web assets of the plotter and of the keypad, inlined into the web view at runtime. -->
+    <!-- Web assets of the plotter and of the keypads, inlined into the web views at runtime. -->
     <EmbeddedResource Include="Assets\Web\*.*" LogicalName="ScientificTools.Assets.Web.%(Filename)%(Extension)" />
   </ItemGroup>
 

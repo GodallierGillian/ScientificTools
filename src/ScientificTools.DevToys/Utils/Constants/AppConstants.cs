@@ -144,7 +144,7 @@ internal static class AppConstants
         /// <summary>Selected angle unit.</summary>
         public const string AngleUnit = "ScientificCalculator.AngleUnit";
 
-        /// <summary>Calculator imitated by the keypad.</summary>
+        /// <summary>Layout of the keypad.</summary>
         public const string KeypadStyle = "ScientificCalculator.KeypadStyle";
 
         /// <summary>Whether remarkable points are displayed on the graph.</summary>
@@ -152,5 +152,8 @@ internal static class AppConstants
 
         /// <summary>Whether both axes use the same scale when an equation is plotted.</summary>
         public const string EqualScale = "GraphingCalculator.EqualScale";
+
+        /// <summary>Whether the keypad is displayed below the graph.</summary>
+        public const string ShowGraphKeypad = "GraphingCalculator.ShowKeypad";
     }
 }

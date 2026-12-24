@@ -1,68 +1,20 @@
-// Keypad of the scientific calculator (ScientificTools DevToys extension).
-// The keys are described by the data attributes written by KeypadHtmlBuilder. They edit the expression input of
-// DevToys, in the parent page, at its caret; the commands click the buttons of the tool. Everything the keypad
+// Keypad of the scientific and graphing calculators (ScientificTools DevToys extension).
+// The keys are described by the data attributes written by KeypadHtmlBuilder. They edit an input of DevToys,
+// in the parent page, at its caret (see expression-input.js); the commands click the buttons of the tool. Everything the keypad
 // does is therefore also available without it.
 (function () {
   'use strict';
 
-  // ---------------------------------------------------------------------------------------------
-  // Editing, without any access to the page
-  // ---------------------------------------------------------------------------------------------
-
-  /** Gets whether a text ends with a name (variable, constant), and not with a number such as 0xF or 1e. */
-  function endsWithName(text) {
-    if (/(^|[^\p{L}\p{N}_.])0[xXbBoO][0-9a-fA-F]*$/u.test(text) || /(^|[^\p{L}_])[0-9.]+[eE]$/u.test(text)) return false;
-    return /[\p{L}_][\p{L}\p{N}_]*$/u.test(text);
-  }
-
-  /**
-   * Inserts the text of a key in place of the selection. As on a calculator, an operator typed first continues the
-   * previous result, and "A" followed by "B", "2" or "(" is a product instead of another name or a function call.
-   */
-  function insert(state, text, isBinary) {
-    let before = state.text.slice(0, state.start);
-    const after = state.text.slice(state.end);
-    if (isBinary && before.trim() === '') before = 'ans';
-    else if (/^[\p{L}\p{N}_(.]/u.test(text) && endsWithName(before)) before += '*';
-    else if (/^[0-9.]/.test(text) && /[)!]$/.test(before)) before += '*';
-    return { text: before + text + after, start: before.length + text.length, end: before.length + text.length };
-  }
-
-  /** Removes the selection, or the last key before the caret: "sin(" and " + " are removed at once. */
-  function removeLast(state) {
-    let before = state.text.slice(0, state.start);
-    if (state.start === state.end) {
-      before = before.replace(/(?:[a-z][a-z0-9]*\(| (?:[-+*/%&|=]|<<|>>|xor) |, |\^\(1\/|\^-1|(?<!\p{L})(?:ans|pi|phi|tau)|.)$/u, '');
-    }
-    return { text: before + state.text.slice(state.end), start: before.length, end: before.length };
-  }
-
-  /** Assigns the expression (or the previous result) to a variable, whose name is selected to be replaced. */
-  function store(state) {
-    if (/^\s*[\p{L}_][\p{L}\p{N}_]*\s*=/u.test(state.text)) return state;
-    return { text: 'a = ' + (state.text.trim() || 'ans'), start: 0, end: 1 };
-  }
-
-  /** Inserts a power of ten: 3 gives 3e, ready for the exponent. */
-  function exponent(state) {
-    return insert(state, /[0-9.]$/.test(state.text.slice(0, state.start)) ? 'e' : '1e', false);
-  }
-
-  if (typeof module !== 'undefined') {
-    module.exports = { insert, removeLast, store, exponent };
-    return;
-  }
-
-  // ---------------------------------------------------------------------------------------------
-  // Page
-  // ---------------------------------------------------------------------------------------------
-
+  const { insert, removeLast, store, exponent, read, listen, attach } = expressionInput;
   const keypad = document.getElementById('keypad');
   if (!keypad || keypad.dataset.started) return;
   keypad.dataset.started = 'true';
 
   const host = window.parent.document;
   const menu = document.getElementById('menu');
+
+  /** The graphing calculator has several inputs, and no previous result to continue. */
+  const isGraph = keypad.dataset.target === 'graph';
 
   /** Commands run by clicking a button of the tool. */
   const HOST_BUTTONS = {
@@ -71,18 +23,24 @@
     previous: 'sc-previous',
     next: 'sc-next',
     fraction: 'sc-fraction',
-    degrees: 'sc-angle-degrees',
-    radians: 'sc-angle-radians',
+    degrees: isGraph ? 'gc-angle-degrees' : 'sc-angle-degrees',
+    radians: isGraph ? 'gc-angle-radians' : 'sc-angle-radians',
   };
 
-  /** Finds the expression input, whose identifier DevToys completes with a random suffix. */
-  const findInput = () => host.querySelector('[id^="sc-expression"] input[type="text"]');
+  // DevToys completes the identifiers of the inputs with a random suffix.
+  const INPUTS = isGraph ? '[id^="gc-function-"] input[type="text"]' : '[id^="sc-expression"] input[type="text"]';
+
+  /** Finds the input to edit: for the graph, the last one used, otherwise the last curve. */
+  function findInput() {
+    const inputs = [...host.querySelectorAll(INPUTS)].filter((input) => input.offsetParent);
+    return inputs.find((input) => input === host.scientificTools_lastCurve) || inputs[inputs.length - 1] || host.querySelector(INPUTS);
+  }
 
   /** Applies an edit to the expression input and tells DevToys about it. */
   function edit(change) {
     const input = findInput();
     if (!input) return;
-    const next = change({ text: input.value, start: input.selectionStart, end: input.selectionEnd });
+    const next = change(read(input));
     const HostEvent = host.defaultView.Event;
     if (next.text !== input.value) {
       input.value = next.text;
@@ -130,6 +88,7 @@
       case 'delete': edit(removeLast); break;
       case 'store': edit(store); break;
       case 'exponent': edit(exponent); break;
+      case 'empty': edit(() => ({ text: '', start: 0, end: 0 })); break;
       default: {
         const element = host.getElementById(HOST_BUTTONS[command]);
         if (element) (element.matches('button') ? element : element.querySelector('button') || element).click();
@@ -149,13 +108,13 @@
     const modifier = keypad.dataset.modifier || '';
     menu.hidden = true;
     if (modifier === 'alpha' && data.letter) {
-      edit((s) => insert(s, data.letter, false));
+      edit((s) => insert(s, data.letter, false, !isGraph));
     } else if (modifier === 'shift' && data.shiftInsert) {
-      edit((s) => insert(s, data.shiftInsert, data.shiftBinary === 'true'));
+      edit((s) => insert(s, data.shiftInsert, data.shiftBinary === 'true', !isGraph));
     } else if (modifier === 'shift' && data.shiftCommand) {
       run(data.shiftCommand, key, 'shift-menu');
     } else if (data.insert) {
-      edit((s) => insert(s, data.insert, data.binary === 'true'));
+      edit((s) => insert(s, data.insert, data.binary === 'true', !isGraph));
     } else {
       run(data.command, key, 'menu');
     }
@@ -168,8 +127,15 @@
     if (input && event.detail > 0) input.focus({ preventScroll: true });
   });
 
+  // A curve is edited by the keypad once it has had the focus.
+  if (isGraph) {
+    listen(host, 'graph', 'focusin', INPUTS, (event) => { host.scientificTools_lastCurve = event.target; });
+  } else {
+    attach(host, 'calculator', INPUTS);
+  }
+
   // Enter evaluates, as on a calculator.
-  const input = findInput();
+  const input = isGraph ? null : findInput();
   if (input) {
     input.onkeydown = (event) => {
       if (event.key !== 'Enter') return;

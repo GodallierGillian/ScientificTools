@@ -37,7 +37,7 @@ body { box-sizing: border-box; padding: 10px; }
 
 .key:hover, .arrow:hover { filter: brightness(1.18); }
 .key:active, .arrow:active { transform: translateY(1px); filter: brightness(0.9); }
-.key:focus-visible, .arrow:focus-visible { outline: 2px solid #4c9bff; outline-offset: 2px; }
+.key:focus-visible, .arrow:focus-visible { outline: 2px solid #8f7bf0; outline-offset: 2px; }
 
 .menu {
   position: absolute;
@@ -61,35 +61,33 @@ body { box-sizing: border-box; padding: 10px; }
 
 .standard .key {
   height: 38px;
-  border-radius: 19px;
+  border-radius: 8px;
   font-size: 15px;
   font-weight: 600;
 }
 
-.standard.dark .function { background: #2b303d; color: #e8eaed; }
-.standard.dark .digit { background: #3c4043; color: #e8eaed; }
-.standard.light .function { background: #dbe3f2; color: #1f2733; }
-.standard.light .digit { background: #ffffff; color: #1f2733; box-shadow: inset 0 0 0 1px #d5d9e0; }
-.standard .equal { background: #2f6bf2; color: #ffffff; font-size: 18px; }
-.standard.dark[data-angle="degrees"] .angle-degrees, .standard.dark[data-angle="radians"] .angle-radians { color: #8ab4f8; box-shadow: inset 0 0 0 1px #8ab4f8; }
-.standard.light[data-angle="degrees"] .angle-degrees, .standard.light[data-angle="radians"] .angle-radians { color: #1a56d6; box-shadow: inset 0 0 0 1px #1a56d6; }
-.standard[data-modifier="shift"] .shift-key { background: #2f6bf2; color: #ffffff; }
+.standard.dark .function, .standard.dark .control { background: #3a3a44; color: #ececf1; }
+.standard.dark .digit { background: #50505d; color: #ffffff; }
+.standard.light .function, .standard.light .control { background: #dfdbea; color: #25232e; }
+.standard.light .digit { background: #ffffff; color: #25232e; box-shadow: inset 0 0 0 1px #cfcbdd; }
+.standard .equal { background: #6a4fd8; color: #ffffff; font-size: 18px; }
+.standard.dark[data-angle="degrees"] .angle-degrees, .standard.dark[data-angle="radians"] .angle-radians { color: #b3a4ff; box-shadow: inset 0 0 0 1px #b3a4ff; }
+.standard.light[data-angle="degrees"] .angle-degrees, .standard.light[data-angle="radians"] .angle-radians { color: #5438c4; box-shadow: inset 0 0 0 1px #5438c4; }
+.standard[data-modifier="shift"] .shift-key { background: #6a4fd8; color: #ffffff; }
+
+/* Menu of the graph keypad. */
+.standard .menu { inset: 0; grid-template-columns: repeat(4, minmax(0, 1fr)); align-content: center; }
+.standard.dark .menu { background: #2d2d2d; }
+.standard.light .menu { background: #fbfbfb; }
 
 /* ------------------------------------------------------------------ Handheld calculators */
 
-.casio, .ti {
+.handheld {
   max-width: 400px;
-  padding: 8px 18px 16px;
+  padding: 14px 18px 18px;
 }
 
-.brand {
-  font-size: 11px;
-  font-weight: 800;
-  letter-spacing: 1.5px;
-  text-align: center;
-}
-
-.casio .row, .ti .row { gap: 7px; }
+.handheld .row { gap: 7px; }
 
 .above {
   display: flex;
@@ -102,7 +100,7 @@ body { box-sizing: border-box; padding: 10px; }
   white-space: nowrap;
 }
 
-.casio .key, .ti .key {
+.handheld .key {
   height: 28px;
   border-radius: 6px;
   font-size: 13px;
@@ -110,12 +108,12 @@ body { box-sizing: border-box; padding: 10px; }
   box-shadow: 0 2px 0 rgba(0, 0, 0, 0.35);
 }
 
-.casio .digit, .casio .delete, .casio .equal, .ti .digit, .ti .operator, .ti .equal { height: 32px; font-size: 17px; }
-.casio .delete, .casio .equal, .ti .equal { font-size: 13px; }
+.handheld .digit, .handheld .delete, .handheld .operator, .handheld .equal { height: 32px; font-size: 17px; }
+.handheld .delete, .handheld .equal { font-size: 13px; }
 
 .top { display: grid; }
-.casio .top { grid-template-columns: 4fr 2fr; gap: 10px; }
-.ti .top { grid-template-columns: 3fr 2fr; gap: 10px; }
+.shift-layout .top { grid-template-columns: 4fr 2fr; gap: 10px; }
+.second-layout .top { grid-template-columns: 3fr 2fr; gap: 10px; }
 
 .pad {
   display: grid;
@@ -126,7 +124,7 @@ body { box-sizing: border-box; padding: 10px; }
   height: 78px;
   margin-top: 8px;
   overflow: hidden;
-  border-radius: 40px;
+  border-radius: 12px;
 }
 
 .arrow { background: transparent; font-size: 11px; }
@@ -135,48 +133,33 @@ body { box-sizing: border-box; padding: 10px; }
 .arrow.right { grid-area: 2 / 3 / 3 / 4; }
 .arrow.next { grid-area: 3 / 1 / 4 / 4; }
 
-.casio .menu, .ti .menu { inset: 0; padding: 26px 18px; border-radius: inherit; align-content: center; }
-.casio .menu .key, .ti .menu .key { height: 36px; }
+.handheld .menu { inset: 0; padding: 26px 18px; border-radius: inherit; align-content: center; }
+.handheld .menu .key { height: 36px; }
 
-/* Casio: white body between two teal sides, dark keys, yellow SHIFT and red ALPHA. */
-.casio {
-  border-radius: 20px 20px 34px 34px;
-  background: #f3f5f6;
-  color: #22262b;
-  box-shadow: inset 6px 0 0 #1b8f9f, inset -6px 0 0 #1b8f9f, inset 0 0 0 1px #c3cace;
-}
+/* Same neutral body for both layouts, with the colors of the extension. */
+.handheld { border-radius: 14px; }
+.handheld.dark { background: #26262c; color: #ececf1; box-shadow: inset 0 0 0 1px #44444e; }
+.handheld.light { background: #eceaf4; color: #25232e; box-shadow: inset 0 0 0 1px #cfcbdd; }
 
-.casio .control, .casio .digit { background: #2c3036; color: #ffffff; }
-.casio .delete { background: #70777f; color: #ffffff; }
-.casio .equal { background: #3a49b8; color: #ffffff; }
-.casio .shift-key { background: #f3c613; color: #2b2400; }
-.casio .alpha-key { background: #e8622a; color: #ffffff; }
-.casio .shift { color: #8a6d00; }
-.casio .letter { color: #c23a1d; }
-.casio .pad { background: #8b9299; }
-.casio .arrow { color: #ffffff; }
-.casio .menu { background: #f3f5f6; box-shadow: inset 6px 0 0 #1b8f9f, inset -6px 0 0 #1b8f9f; }
-
-/* Texas Instruments: dark blue body, white digits, blue 2nd and green alpha. */
-.ti {
-  border-radius: 18px 18px 40px 40px;
-  background: #1d2735;
-  color: #e9edf2;
-  box-shadow: inset 0 0 0 1px #3b4a5e;
-}
-
-.ti .control { background: #33435a; color: #ffffff; }
-.ti .digit { background: #f1f3f5; color: #1b222c; }
-.ti .operator, .ti .equal { background: #55657b; color: #ffffff; }
-.ti .shift-key { background: #57b1e8; color: #06263a; }
-.ti .alpha-key { background: #62b244; color: #0c2604; }
-.ti .shift { color: #74c3f3; }
-.ti .letter { color: #8ed470; }
-.ti .pad { background: #55657b; }
-.ti .arrow { color: #ffffff; }
-.ti .menu { background: #1d2735; box-shadow: inset 0 0 0 1px #3b4a5e; }
+.handheld.dark .control { background: #3a3a44; color: #ececf1; }
+.handheld.dark .digit { background: #50505d; color: #ffffff; }
+.handheld.dark .operator, .handheld.dark .delete { background: #45455a; color: #ffffff; }
+.handheld.light .control { background: #d6d2e4; color: #25232e; }
+.handheld.light .digit { background: #ffffff; color: #25232e; }
+.handheld.light .operator, .handheld.light .delete { background: #c3bdd8; color: #25232e; }
+.handheld .equal { background: #6a4fd8; color: #ffffff; }
+.handheld .shift-key { background: #d9569f; color: #ffffff; }
+.handheld .alpha-key { background: #12857a; color: #ffffff; }
+.handheld.dark .shift { color: #f29ac8; }
+.handheld.dark .letter { color: #5fd0c2; }
+.handheld.light .shift { color: #a92671; }
+.handheld.light .letter { color: #0b6a60; }
+.handheld.dark .pad { background: #3a3a44; }
+.handheld.light .pad { background: #d6d2e4; }
+.handheld .arrow { color: inherit; }
+.handheld.dark .menu { background: #26262c; box-shadow: inset 0 0 0 1px #44444e; }
+.handheld.light .menu { background: #eceaf4; box-shadow: inset 0 0 0 1px #cfcbdd; }
 
 /* The labels of the pending SHIFT or ALPHA stand out. */
 [data-modifier="shift"] .letter, [data-modifier="alpha"] .shift { opacity: 0.25; }
-.casio[data-modifier="shift"] .shift-key, .casio[data-modifier="alpha"] .alpha-key { outline: 3px solid #1b8f9f; }
-.ti[data-modifier="shift"] .shift-key, .ti[data-modifier="alpha"] .alpha-key { outline: 3px solid #ffffff; }
+.handheld[data-modifier="shift"] .shift-key, .handheld[data-modifier="alpha"] .alpha-key { outline: 3px solid currentColor; outline-offset: 1px; }

@@ -105,7 +105,7 @@ internal sealed partial class ScientificCalculatorGuiTool : IGuiTool, IDisposabl
     {
         if (_view is not null)
         {
-            RenderKeypad();
+            _keypad.Render();
         }
     }
 
@@ -131,7 +131,7 @@ internal sealed partial class ScientificCalculatorGuiTool : IGuiTool, IDisposabl
         }
 
         _angleUnitSelector.Refresh();
-        RenderKeypad();
+        _keypad.Render();
         RefreshCalculatorPreview(_expressionInput.Text);
         RefreshVariables();
     }

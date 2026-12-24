@@ -103,7 +103,14 @@ internal sealed partial class GraphingCalculatorGuiTool : IGuiTool, IDisposable
     /// <summary>
     /// Re-renders the graph with the colors of the new theme.
     /// </summary>
-    private void OnThemeChanged(object? sender, EventArgs e) => RequestGraphUpdate(immediate: true);
+    private void OnThemeChanged(object? sender, EventArgs e)
+    {
+        if (_view is not null)
+        {
+            UpdateKeypad();
+            RequestGraphUpdate(immediate: true);
+        }
+    }
 
     /// <summary>
     /// Re-renders the graph when the scientific calculator changed the variables or the angle unit.

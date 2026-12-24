@@ -4,7 +4,7 @@ using ScientificTools.Models;
 using ScientificTools.Resources;
 using ScientificTools.Utils;
 
-namespace ScientificTools.UI.ScientificCalculator.Keypad;
+namespace ScientificTools.UI.Keypad;
 
 /// <summary>
 /// Builds the self-contained HTML page of the keypad (no network access: scripts and styles are inlined).
@@ -14,21 +14,16 @@ internal static class KeypadHtmlBuilder
     /// <summary>
     /// Builds the page.
     /// </summary>
-    /// <param name="style">The calculator to imitate.</param>
-    /// <param name="angleUnit">The current angle unit, highlighted by the standard keypad.</param>
-    /// <param name="darkTheme">Whether DevToys uses its dark theme. Only the standard keypad follows it.</param>
-    public static string Build(KeypadStyle style, AngleUnit angleUnit, bool darkTheme)
+    /// <param name="layout">The keys.</param>
+    /// <param name="target">The tool whose inputs are edited: see <c>keypad.js</c>.</param>
+    /// <param name="angleUnit">The current angle unit, highlighted by the wide keypad.</param>
+    /// <param name="darkTheme">Whether DevToys uses its dark theme.</param>
+    public static string Build(KeypadLayout layout, KeypadTarget target, AngleUnit angleUnit, bool darkTheme)
     {
-        KeypadLayout layout = KeypadLayouts.Get(style);
         var body = new StringBuilder();
         body.Append("<div id=\"keypad\" class=\"").Append(layout.CssClass).Append(darkTheme ? " dark" : " light")
-            .Append("\" data-angle=\"").Append(angleUnit == AngleUnit.Degrees ? "degrees" : "radians")
+            .Append("\" data-target=\"").Append(target == KeypadTarget.Graph ? "graph" : "calculator").Append("\" data-angle=\"").Append(angleUnit == AngleUnit.Degrees ? "degrees" : "radians")
             .Append("\" role=\"group\" aria-label=\"").Append(Html(Strings.KeypadTitle)).Append("\">\n");
-        if (layout.Brand is not null)
-        {
-            body.Append("<div class=\"brand\" aria-hidden=\"true\">").Append(Html(layout.Brand)).Append("</div>\n");
-        }
-
         body.Append("<div class=\"keys\">\n");
         if (layout.PadRows.Count > 0)
         {
@@ -45,14 +40,12 @@ internal static class KeypadHtmlBuilder
         AppendRows(body, layout.Rows);
         body.Append("</div>\n<div class=\"menu\" id=\"menu\" hidden></div>\n</div>");
 
-        return WebAssets.Load("keypad.html")
-            .Replace("/*__STYLE__*/", WebAssets.Load("keypad.css"), StringComparison.Ordinal)
-            .Replace("/*__SCRIPT__*/", WebAssets.Load("keypad.js"), StringComparison.Ordinal)
+        return WebAssets.LoadPage("keypad")
             .Replace("<!--__KEYPAD__-->", body.ToString(), StringComparison.Ordinal);
     }
 
     /// <summary>
-    /// Writes rows of keys. Each key has its secondary action and its letter above it, as on the real calculators.
+    /// Writes rows of keys. Each key has its secondary action and its letter above it, as on handheld calculators.
     /// </summary>
     private static void AppendRows(StringBuilder body, IReadOnlyList<IReadOnlyList<KeypadKey>> rows)
     {

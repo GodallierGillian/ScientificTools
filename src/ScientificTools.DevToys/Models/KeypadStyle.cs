@@ -1,16 +1,16 @@
 namespace ScientificTools.Models;
 
 /// <summary>
-/// Calculator imitated by the keypad: layout, names of the keys and colors.
+/// Layout of the keypad: places and names of the keys.
 /// </summary>
 internal enum KeypadStyle
 {
-    /// <summary>Web calculator: wide, with an "Inv" key for the inverse functions.</summary>
+    /// <summary>Wide keypad, with an "Inv" key for the inverse functions.</summary>
     Standard,
 
-    /// <summary>Casio graphing calculators (Graph 35+ family): SHIFT, ALPHA, EXE.</summary>
-    Casio,
+    /// <summary>Handheld calculator with SHIFT, ALPHA and EXE keys.</summary>
+    ShiftAlpha,
 
-    /// <summary>Texas Instruments graphing calculators (TI-82 / TI-84 family): 2nd, alpha, enter.</summary>
-    TexasInstruments,
+    /// <summary>Handheld calculator with 2nd, alpha and enter keys.</summary>
+    SecondAlpha,
 }

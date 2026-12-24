@@ -1,22 +1,22 @@
 using ScientificTools.Models;
 using ScientificTools.Resources;
 
-namespace ScientificTools.UI.ScientificCalculator.Keypad;
+namespace ScientificTools.UI.Keypad;
 
 /// <summary>
-/// The keypads, one per <see cref="KeypadStyle"/>. The keys sit where the users of each calculator expect them;
-/// the ones without any use here (graph menus, programs) give their place to the functions of the extension.
+/// The keypads, one per <see cref="KeypadStyle"/>. The handheld layouts follow common habits
+/// (second functions, letters, position of the digits) without reproducing any existing product.
 /// </summary>
 internal static class KeypadLayouts
 {
     /// <summary>
     /// Gets the keypad of a style, with the names of the keys in the current language.
     /// </summary>
-    /// <param name="style">The calculator to imitate.</param>
+    /// <param name="style">The layout.</param>
     public static KeypadLayout Get(KeypadStyle style) => style switch
     {
-        KeypadStyle.Casio => BuildCasio(),
-        KeypadStyle.TexasInstruments => BuildTexasInstruments(),
+        KeypadStyle.ShiftAlpha => BuildShiftAlpha(),
+        KeypadStyle.SecondAlpha => BuildSecondAlpha(),
         _ => BuildStandard(),
     };
 
@@ -80,10 +80,9 @@ internal static class KeypadLayouts
 
     // ---------------------------------------------------------------- Standard
 
-    /// <summary>Builds the keypad of the usual web calculators.</summary>
+    /// <summary>Builds the wide keypad.</summary>
     private static KeypadLayout BuildStandard() => new(
         "standard",
-        Brand: null,
         [
             [
                 Command("Deg", "degrees", "function angle-degrees", Strings.AngleUnitDegrees),
@@ -128,19 +127,18 @@ internal static class KeypadLayouts
         ],
         PadRows: []);
 
-    // ---------------------------------------------------------------- Casio
+    // ---------------------------------------------------------------- SHIFT and ALPHA
 
-    /// <summary>Builds the keypad of the Casio Graph 35+ family.</summary>
-    private static KeypadLayout BuildCasio() => new(
-        "casio",
-        "CASIO",
+    /// <summary>Builds the handheld keypad with SHIFT and ALPHA keys.</summary>
+    private static KeypadLayout BuildShiftAlpha() => new(
+        "handheld shift-layout",
         PadRows:
         [
             [
                 Command("SHIFT", "shift", "shift-key"),
-                Menu("OPTN", NumberItems, "control"),
-                Menu("VARS", ConstantItems, "control"),
-                Menu("BASE", BaseItems, "control", new KeyAction("SET UP", Menu: AngleItems)),
+                Menu("MATH", NumberItems, "control"),
+                Menu("CONST", ConstantItems, "control"),
+                Menu("BASE", BaseItems, "control", new KeyAction("ANGLE", Menu: AngleItems)),
             ],
             [
                 Command("ALPHA", "alpha", "alpha-key"),
@@ -152,7 +150,7 @@ internal static class KeypadLayouts
         Rows:
         [
             [
-                new(Text("X,θ,T", "x"), "control", Letter: "A"),
+                new(Text("x", "x"), "control", Letter: "A"),
                 new(Text("log", "log("), "control", TenPower, "B"),
                 new(Text("ln", "ln("), "control", EPower, "C"),
                 new(Text("sin", "sin("), "control", ArcSine, "D"),
@@ -191,33 +189,32 @@ internal static class KeypadLayouts
             ],
         ]);
 
-    // ---------------------------------------------------------------- Texas Instruments
+    // ---------------------------------------------------------------- 2nd and alpha
 
-    /// <summary>Builds the keypad of the TI-82 / TI-84 family, whose keys are translated in French.</summary>
-    private static KeypadLayout BuildTexasInstruments() => new(
-        "ti",
-        "TEXAS INSTRUMENTS",
+    /// <summary>Builds the handheld keypad with 2nd and alpha keys, whose names are translated.</summary>
+    private static KeypadLayout BuildSecondAlpha() => new(
+        "handheld second-layout",
         PadRows:
         [
             [
-                Command(Strings.TiSecondKey, "shift", "shift-key"),
+                Command(Strings.KeypadSecondKey, "shift", "shift-key"),
                 Menu("mode", AngleItems, "control"),
-                Command(Strings.TiDeleteKey, "delete", "control", Strings.BackspaceButton),
+                Command(Strings.KeypadDeleteKey, "delete", "control", Strings.BackspaceButton),
             ],
             [
                 Command("alpha", "alpha", "alpha-key"),
-                new(Text("X,T,θ,n", "x"), "control"),
+                new(Text("x", "x"), "control"),
                 Menu("hyp", HyperbolicItems, "control"),
             ],
         ],
         Rows:
         [
             [
-                Menu("math", NumberItems, "control", new KeyAction("►Frac", Command: "fraction"), "A"),
+                Menu("math", NumberItems, "control", Fraction, "A"),
                 Menu("angle", AngleItems, "control", letter: "B"),
                 Menu("base", BaseItems, "control", letter: "C"),
-                Menu("var", ConstantItems, "control"),
-                Command(Strings.TiClearKey, "clear", "control", Strings.ClearButton),
+                Menu("const", ConstantItems, "control"),
+                Command(Strings.KeypadClearKey, "clear", "control", Strings.ClearButton),
             ],
             [
                 new(Inverse, "control", Letter: "D"),
@@ -228,7 +225,7 @@ internal static class KeypadLayouts
             ],
             [
                 new(Square, "control", SquareRoot, "I"),
-                new(Text(",", ", "), "control", new KeyAction("EE", Command: "exponent"), "J"),
+                new(Text(",", ", "), "control", new KeyAction("EXP", Command: "exponent"), "J"),
                 new(Text("(", "("), "control", Letter: "K"),
                 new(Text(")", ")"), "control", Letter: "L"),
                 new(DividedBy, "operator", Text("e", "e"), "M"),
@@ -244,7 +241,7 @@ internal static class KeypadLayouts
                 new(Minus, "operator", Letter: "W"),
             ],
             [
-                Command("sto→", "store", "control", Strings.KeypadStoreName, letter: "X"),
+                Command("→ a", "store", "control", Strings.KeypadStoreName, letter: "X"),
                 Digit('1', letter: "Y"), Digit('2', letter: "Z"), Digit('3', letter: "θ"),
                 new(Plus, "operator"),
             ],
@@ -252,8 +249,58 @@ internal static class KeypadLayouts
                 Command("quit", "exit", "control"),
                 Digit('0'),
                 new(Text(".", "."), "digit"),
-                new(Negative, "digit", Text(Strings.TiAnswerKey, "ans")),
-                Command(Strings.TiEnterKey, "evaluate", "equal", Strings.EvaluateButton, new KeyAction(Strings.TiEntryKey, Command: "previous")),
+                new(Negative, "digit", Text(Strings.KeypadAnswerKey, "ans")),
+                Command(Strings.KeypadEnterKey, "evaluate", "equal", Strings.EvaluateButton, new KeyAction(Strings.KeypadEntryKey, Command: "previous")),
             ],
         ]);
+
+    // ---------------------------------------------------------------- Graph
+
+    /// <summary>
+    /// Gets the keypad of the graphing calculator: x, y, = and the other curves come first.
+    /// </summary>
+    /// <param name="curveNames">The names of the curves, which can be called by another one.</param>
+    public static KeypadLayout GetGraph(IEnumerable<string> curveNames) => new(
+        "standard",
+        [
+            [
+                new(Text("x", "x"), "digit"),
+                new(Text("sin", "sin("), "function", ArcSine),
+                new(SquareRoot, "function", CubeRoot),
+                Digit('7'), Digit('8'), Digit('9'),
+                new(DividedBy, "function"),
+                new(Text("(", "("), "function"),
+                Command("⌫", "delete", "function", Strings.BackspaceButton),
+            ],
+            [
+                new(Text("y", "y"), "digit"),
+                new(Text("cos", "cos("), "function", ArcCosine),
+                new(Square, "function"),
+                Digit('4'), Digit('5'), Digit('6'),
+                new(Times, "function"),
+                new(Text(")", ")"), "function"),
+                Command("AC", "empty", "function", Strings.ClearButton),
+            ],
+            [
+                new(Text("=", " = "), "digit"),
+                new(Text("tan", "tan("), "function", ArcTangent),
+                new(Operator("xʸ", "^"), "function"),
+                Digit('1'), Digit('2'), Digit('3'),
+                new(Minus, "function"),
+                new(Text("ln", "ln("), "function", EPower),
+                new(Text("log", "log("), "function", TenPower),
+            ],
+            [
+                Menu("f(x)", [.. curveNames.Select(name => Text($"{name}(x)", $"{name}(x)")), new KeyAction("✕", Command: "exit")], "digit"),
+                Command("Inv", "shift", "function shift-key", Strings.KeypadShiftName),
+                new(Text("|x|", "abs("), "function"),
+                Digit('0'),
+                new(Text(".", "."), "digit"),
+                new(Text(",", ", "), "digit"),
+                new(Plus, "function"),
+                new(Pi, "function"),
+                new(Text("e", "e"), "function"),
+            ],
+        ],
+        PadRows: []);
 }

@@ -1,4 +1,4 @@
-namespace ScientificTools.UI.ScientificCalculator.Keypad;
+namespace ScientificTools.UI.Keypad;
 
 /// <summary>
 /// What a key does: insert a text, run a command of <c>Assets/Web/keypad.js</c> or open a menu.
@@ -29,13 +29,11 @@ internal sealed record KeypadKey(KeyAction Main, string Look, KeyAction? Shift =
 /// A keypad: rows of keys, each row filling the whole width. <see langword="null"/> stands for an empty place.
 /// </summary>
 /// <param name="CssClass">The CSS class of the calculator body.</param>
-/// <param name="Brand">The name written on the body, or <see langword="null"/>.</param>
 /// <param name="Rows">The rows, from top to bottom.</param>
 /// <param name="PadRows">
 /// The rows sharing their right end with the directional pad (empty when there is none). They come before <paramref name="Rows"/>.
 /// </param>
 internal sealed record KeypadLayout(
     string CssClass,
-    string? Brand,
     IReadOnlyList<IReadOnlyList<KeypadKey>> Rows,
     IReadOnlyList<IReadOnlyList<KeypadKey>> PadRows);
