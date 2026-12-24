@@ -47,6 +47,15 @@ internal static class Lexer
                 continue;
             }
 
+            // The square key of French keyboards, and its cube.
+            if (c is '²' or '³')
+            {
+                tokens.Add(new Token(TokenType.Caret, "^", i));
+                tokens.Add(new Token(TokenType.Number, c.ToString(), i, c == '²' ? 2 : 3));
+                i++;
+                continue;
+            }
+
             tokens.Add(ReadOperator(input, ref i));
         }
 
