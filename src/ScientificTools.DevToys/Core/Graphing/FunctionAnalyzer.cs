@@ -395,6 +395,7 @@ internal static class FunctionAnalyzer
     /// </summary>
     internal static double GoldenSection(Func<double, double> f, double a, double b, bool findMaximum)
     {
+        double initialWidth = b - a;
         double sign = findMaximum ? -1 : 1; // Minimizes sign * f.
         double c = b - (InverseGoldenRatio * (b - a));
         double d = a + (InverseGoldenRatio * (b - a));
@@ -420,6 +421,8 @@ internal static class FunctionAnalyzer
             }
         }
 
-        return (a + b) / 2;
+        // At the origin, the search ends on a value such as 2.6e-16.
+        double extremum = (a + b) / 2;
+        return Math.Abs(extremum) < 1e-12 * initialWidth ? 0 : extremum;
     }
 }

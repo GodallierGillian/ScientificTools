@@ -130,6 +130,14 @@ public class PlotEquationTests
     }
 
     [Fact]
+    public void Extremum_AtTheOrigin_IsExactlyZero()
+    {
+        PointOfInterest minimum = FunctionAnalyzer.Analyze(Compile("x^2"), Viewport.Default).Single(p => p.Kind == PointOfInterestKind.LocalMinimum);
+
+        Assert.Equal((0, 0), (minimum.X, minimum.Y));
+    }
+
+    [Fact]
     public void FitScale_GivesBothAxesTheSameScale()
     {
         Viewport fitted = Viewport.Default.FitScale(1200, 800);

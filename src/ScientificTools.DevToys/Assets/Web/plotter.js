@@ -589,6 +589,7 @@
 
   /** Locates the extremum of a unimodal function by golden-section search. */
   function goldenSection(f, a, b, findMaximum) {
+    const initialWidth = b - a;
     const sign = findMaximum ? -1 : 1;
     const ratio = (Math.sqrt(5) - 1) / 2;
     let c = b - ratio * (b - a);
@@ -606,7 +607,8 @@
         fd = sign * f(d);
       }
     }
-    return (a + b) / 2;
+    const extremum = (a + b) / 2;
+    return Math.abs(extremum) < 1e-12 * initialWidth ? 0 : extremum;
   }
 
   /** Finds the zero crossings of a sampled function. */
