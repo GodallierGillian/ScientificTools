@@ -1,6 +1,4 @@
 using System.Globalization;
-using SixLabors.ImageSharp;
-using SixLabors.ImageSharp.PixelFormats;
 
 namespace ScientificTools.Core.Graphing.Raster;
 
@@ -8,14 +6,14 @@ namespace ScientificTools.Core.Graphing.Raster;
 /// An <see cref="IPlotSurface"/> rasterizing shapes into an RGBA pixel buffer, with anti-aliasing.
 /// </summary>
 /// <remarks>
-/// Only SixLabors.ImageSharp (provided by DevToys) is used, to encode the final image: shapes are rasterized here
-/// with a distance-based coverage, which avoids shipping an additional drawing library in the extension package.
+/// Shapes are rasterized here with a distance-based coverage, and the final image is written by <see cref="PngEncoder"/>:
+/// no drawing or image library is needed.
 /// </remarks>
 internal sealed class RasterPlotSurface : IPlotSurface
 {
     private const int FontScale = 2;
 
-    private readonly Rgba32[] _pixels;
+    private readonly Rgba[] _pixels;
 
     // Coverage mask (0..1) of the shape being drawn; composited once so overlapping segments do not darken joints.
     private readonly float[] _coverage;
@@ -35,7 +33,7 @@ internal sealed class RasterPlotSurface : IPlotSurface
         ArgumentOutOfRangeException.ThrowIfNegativeOrZero(height);
         Width = width;
         Height = height;
-        _pixels = new Rgba32[width * height];
+        _pixels = new Rgba[width * height];
         _coverage = new float[width * height];
         ResetDirtyArea();
     }
@@ -56,7 +54,7 @@ internal sealed class RasterPlotSurface : IPlotSurface
     /// <inheritdoc/>
     public void FillRectangle(double x, double y, double width, double height, string color, double opacity = 1)
     {
-        Rgba32 rgba = ParseColor(color);
+        Rgba rgba = ParseColor(color);
         int x0 = Math.Max(0, (int)Math.Round(x));
         int y0 = Math.Max(0, (int)Math.Round(y));
         int x1 = Math.Min(Width, (int)Math.Round(x + width));
@@ -128,7 +126,7 @@ internal sealed class RasterPlotSurface : IPlotSurface
             _ => x,
         };
 
-        Rgba32 rgba = ParseColor(color);
+        Rgba rgba = ParseColor(color);
         int originX = (int)Math.Round(left);
         int originY = (int)Math.Round(top);
         for (int c = 0; c < text.Length; c++)
@@ -161,10 +159,7 @@ internal sealed class RasterPlotSurface : IPlotSurface
     /// <returns>The PNG file content.</returns>
     public byte[] ToPng()
     {
-        using Image<Rgba32> image = Image.LoadPixelData<Rgba32>(_pixels, Width, Height);
-        using var stream = new MemoryStream();
-        image.SaveAsPng(stream);
-        return stream.ToArray();
+        return PngEncoder.Encode(_pixels, Width, Height);
     }
 
     /// <summary>
@@ -172,21 +167,21 @@ internal sealed class RasterPlotSurface : IPlotSurface
     /// </summary>
     /// <param name="x">The column.</param>
     /// <param name="y">The row.</param>
-    public Rgba32 GetPixel(int x, int y) => _pixels[(y * Width) + x];
+    public Rgba GetPixel(int x, int y) => _pixels[(y * Width) + x];
 
     /// <summary>
     /// Parses a CSS color written as <c>#rrggbb</c>.
     /// </summary>
     /// <param name="color">The color.</param>
-    internal static Rgba32 ParseColor(string color)
+    internal static Rgba ParseColor(string color)
     {
         if (color is { Length: 7 } && color[0] == '#'
             && uint.TryParse(color.AsSpan(1), NumberStyles.HexNumber, CultureInfo.InvariantCulture, out uint rgb))
         {
-            return new Rgba32((byte)(rgb >> 16), (byte)(rgb >> 8), (byte)rgb, 255);
+            return new Rgba((byte)(rgb >> 16), (byte)(rgb >> 8), (byte)rgb, 255);
         }
 
-        return new Rgba32(0, 0, 0, 255);
+        return new Rgba(0, 0, 0, 255);
     }
 
     /// <summary>
@@ -270,7 +265,7 @@ internal sealed class RasterPlotSurface : IPlotSurface
     /// <summary>
     /// Blends the coverage mask with the given color, then clears the mask.
     /// </summary>
-    private void CompositeCoverage(Rgba32 color)
+    private void CompositeCoverage(Rgba color)
     {
         for (int y = _dirtyMinY; y <= _dirtyMaxY; y++)
         {
@@ -303,18 +298,18 @@ internal sealed class RasterPlotSurface : IPlotSurface
     /// <summary>
     /// Blends a color over a pixel ("source over" with an opaque destination).
     /// </summary>
-    private void Blend(int x, int y, Rgba32 color, float alpha)
+    private void Blend(int x, int y, Rgba color, float alpha)
     {
         if (x < 0 || y < 0 || x >= Width || y >= Height || alpha <= 0)
         {
             return;
         }
 
-        ref Rgba32 destination = ref _pixels[(y * Width) + x];
+        ref Rgba destination = ref _pixels[(y * Width) + x];
         alpha = Math.Min(1, alpha);
-        destination.R = (byte)Math.Round((color.R * alpha) + (destination.R * (1 - alpha)));
-        destination.G = (byte)Math.Round((color.G * alpha) + (destination.G * (1 - alpha)));
-        destination.B = (byte)Math.Round((color.B * alpha) + (destination.B * (1 - alpha)));
-        destination.A = 255;
+        destination = new Rgba(
+            (byte)Math.Round((color.R * alpha) + (destination.R * (1 - alpha))),
+            (byte)Math.Round((color.G * alpha) + (destination.G * (1 - alpha))),
+            (byte)Math.Round((color.B * alpha) + (destination.B * (1 - alpha))));
     }
 }
