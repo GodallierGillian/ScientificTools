@@ -229,7 +229,10 @@
   // ---------------------------------------------------------------------------------------------
 
   const initialView = { ...config.viewport };
-  let view = loadView() || { ...initialView };
+  // View chosen by the user. The equal scale widens it to the size of the graph: starting again from it at each
+  // resize, instead of from the widened view, avoids zooming out a little more every time.
+  let chosenView = loadView() || { ...initialView };
+  let view = chosenView;
 
   /** Restores the zoom/pan of the previous render, if the bounds chosen in the tool did not change. */
   function loadView() {
@@ -308,7 +311,7 @@
     canvas.height = Math.round(height * ratio);
     context.setTransform(ratio, 0, 0, ratio, 0, 0);
     if (config.equalScale) {
-      view = fitScale(view);
+      view = fitScale(chosenView);
       scheduleAnalysis();
     }
     draw();
@@ -781,6 +784,7 @@
     if (!(next.xMax > next.xMin) || !(next.yMax > next.yMin)) return;
     if (next.xMax - next.xMin < 1e-12 || next.xMax - next.xMin > 1e12) return;
     view = next;
+    chosenView = next;
     saveView();
     draw();
     scheduleAnalysis();
