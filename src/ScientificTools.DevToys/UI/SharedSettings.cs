@@ -1,0 +1,17 @@
+using DevToys.Api;
+using ScientificTools.Models;
+using ScientificTools.Utils.Constants;
+
+namespace ScientificTools.UI;
+
+/// <summary>
+/// Settings persisted by DevToys and used by both the scientific and the graphing calculator.
+/// </summary>
+internal static class SharedSettings
+{
+    /// <summary>Unit of trigonometric functions, shared by both tools.</summary>
+    public static readonly SettingDefinition<AngleUnit> AngleUnit = new(AppConstants.SettingKeys.AngleUnit, Models.AngleUnit.Radians);
+
+    /// <summary>Whether remarkable points are displayed on the graph.</summary>
+    public static readonly SettingDefinition<bool> ShowPointsOfInterest = new(AppConstants.SettingKeys.ShowPointsOfInterest, true);
+}

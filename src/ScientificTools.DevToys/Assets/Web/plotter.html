@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+/*__STYLE__*/
+</style>
+</head>
+<body>
+<div id="container">
+  <canvas id="plot"></canvas>
+  <div id="legend"></div>
+  <div id="tooltip" hidden></div>
+  <div id="bounds"></div>
+  <div id="hint"></div>
+  <div id="empty" hidden></div>
+  <div id="fallback"><!--__FALLBACK__--></div>
+</div>
+<script data-plotter>
+/*__DATA__*/
+</script>
+<script data-plotter>
+/*__SCRIPT__*/
+</script>
+<!--
+  DevToys writes this page into an iframe with innerHTML, so the scripts above do not run by themselves.
+  This image never loads; its error handler runs the scripts again as new elements, which browsers do execute.
+-->
+<img hidden alt="" src="data:," onerror="(function (d) { var s = d.querySelectorAll('script[data-plotter]'); for (var i = 0; i &lt; s.length; i++) { var n = d.createElement('script'); n.text = s[i].text; s[i].parentNode.replaceChild(n, s[i]); } })(this.ownerDocument)">
+</body>
+</html>

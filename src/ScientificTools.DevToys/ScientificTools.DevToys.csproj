@@ -1,0 +1,81 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <!-- DevToys 2.x runs on .NET 8: the extension must target net8.0 to be loaded. -->
+    <TargetFramework>net8.0</TargetFramework>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <Nullable>enable</Nullable>
+    <LangVersion>latest</LangVersion>
+    <NoWarn>$(NoWarn);NU5104</NoWarn>
+    <RootNamespace>ScientificTools</RootNamespace>
+    <AssemblyName>ScientificTools</AssemblyName>
+    <!-- English is the neutral language; other languages are shipped as satellite assemblies (fr/...). -->
+    <NeutralLanguage>en</NeutralLanguage>
+    <SatelliteResourceLanguages>en;fr</SatelliteResourceLanguages>
+    <!-- SourceLink cannot read SHA-256 git repositories: commit information is not embedded. -->
+    <EnableSourceLink>false</EnableSourceLink>
+    <EnableSourceControlManagerQueries>false</EnableSourceControlManagerQueries>
+  </PropertyGroup>
+
+  <PropertyGroup Label="NuGet package">
+    <!-- Package installable through DevToys > Manage extensions > Install an extension. -->
+    <IsPackable>true</IsPackable>
+    <PackageId>ScientificTools.DevToys</PackageId>
+    <Version>1.0.0</Version>
+    <Title>Scientific Tools - Calculator, graphs and unit converter</Title>
+    <Authors>Godallier Gillian</Authors>
+    <Description>DevToys extension, 100% offline: scientific and programmer calculator with standard, Casio and Texas Instruments keypads, graphs of functions and equations with their remarkable points and PNG/SVG export, and exact unit converter. Available in English and French.</Description>
+    <PackageTags>calculator scientific graphing plot equation math bitwise unit converter bytes mib gib</PackageTags>
+    <PackageProjectUrl>https://github.com/GodallierGillian/ScientificTools</PackageProjectUrl>
+    <RepositoryUrl>https://github.com/GodallierGillian/ScientificTools</RepositoryUrl>
+    <RepositoryType>git</RepositoryType>
+    <PackageReadmeFile>README.md</PackageReadmeFile>
+    <PackageIcon>icon.png</PackageIcon>
+    <PackageLicenseExpression>Apache-2.0</PackageLicenseExpression>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <!-- The API version must be <= the installed DevToys version. -->
+    <PackageReference Include="DevToys.Api" Version="2.0.9-preview" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <!-- Strongly typed accessor (ScientificTools.Resources.Strings) generated at build time from Strings.resx. -->
+    <EmbeddedResource Update="Resources\Strings.resx">
+      <StronglyTypedFileName>$(IntermediateOutputPath)Strings.Designer.cs</StronglyTypedFileName>
+      <StronglyTypedLanguage>CSharp</StronglyTypedLanguage>
+      <StronglyTypedNamespace>ScientificTools.Resources</StronglyTypedNamespace>
+      <StronglyTypedClassName>Strings</StronglyTypedClassName>
+    </EmbeddedResource>
+    <EmbeddedResource Update="Resources\Strings.*.resx">
+      <DependentUpon>Strings.resx</DependentUpon>
+    </EmbeddedResource>
+
+    <!-- Web assets of the plotter and of the keypad, inlined into the web view at runtime. -->
+    <EmbeddedResource Include="Assets\Web\*.*" LogicalName="ScientificTools.Assets.Web.%(Filename)%(Extension)" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <InternalsVisibleTo Include="ScientificTools.DevToys.Tests" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Include="..\..\README.md" Pack="true" PackagePath="\" Link="README.md" />
+    <None Include="..\..\assets\icon.png" Pack="true" PackagePath="\" Link="icon.png" />
+  </ItemGroup>
+
+  <ItemGroup Label="NuGet audit">
+    <!--
+      SixLabors.ImageSharp 3.1.x comes transitively from DevToys.Api. The extension only encodes its own graphs as PNG
+      with it and never decodes an image; DevToys provides its own copy at runtime, and the fixed versions (>= 3.2)
+      require a paid license to build in Release. Only these advisories are suppressed.
+    -->
+    <NuGetAuditSuppress Include="https://github.com/advisories/GHSA-gwg2-r3hj-4w44" />
+    <NuGetAuditSuppress Include="https://github.com/advisories/GHSA-wmxv-xphr-5c9g" />
+    <NuGetAuditSuppress Include="https://github.com/advisories/GHSA-j3p4-wp97-rph4" />
+    <NuGetAuditSuppress Include="https://github.com/advisories/GHSA-j9gm-c75j-xc9q" />
+    <NuGetAuditSuppress Include="https://github.com/advisories/GHSA-jjfr-hcj7-qf5w" />
+    <NuGetAuditSuppress Include="https://github.com/advisories/GHSA-v76p-62qx-wwq2" />
+  </ItemGroup>
+
+</Project>

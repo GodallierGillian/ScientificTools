@@ -20,7 +20,8 @@ permissions:
   contents: read
 
 env:
-  PROJECT_PATH: ./DemoTool.csproj
+  SOLUTION_PATH: ./ScientificTools.DevToys.sln
+  PROJECT_PATH: ./src/ScientificTools.DevToys/ScientificTools.DevToys.csproj
 
 jobs:
   build:
@@ -59,20 +60,20 @@ jobs:
 
           # Final artifact name and retention depend on the triggering event
           if [ "$GITHUB_EVENT_NAME" = "push" ] && [ "$GITHUB_REF" = "refs/heads/main" ]; then
-            FINAL_NAME="ColorSubjector.v${VERSION}-main.nupkg"
+            FINAL_NAME="ScientificTools.v${VERSION}-main.nupkg"
             RETENTION=45
           elif [ "$GITHUB_EVENT_NAME" = "push" ] && [ "$GITHUB_REF" = "refs/heads/develop" ]; then
-            FINAL_NAME="ColorSubjector.v${VERSION}-develop.nupkg"
+            FINAL_NAME="ScientificTools.v${VERSION}-develop.nupkg"
             RETENTION=20
           elif [ "$GITHUB_EVENT_NAME" = "pull_request" ]; then
-            FINAL_NAME="ColorSubjector.v${VERSION}-MR${{ github.event.pull_request.number }}.nupkg"
+            FINAL_NAME="ScientificTools.v${VERSION}-MR${{ github.event.pull_request.number }}.nupkg"
             RETENTION=7
           elif [ "$GITHUB_EVENT_NAME" = "release" ]; then
-            FINAL_NAME="ColorSubjector.v${VERSION}.nupkg"
+            FINAL_NAME="ScientificTools.v${VERSION}.nupkg"
             RETENTION=90
           else
             # Manual run (workflow_dispatch) or any other event
-            FINAL_NAME="ColorSubjector.v${VERSION}-manual.nupkg"
+            FINAL_NAME="ScientificTools.v${VERSION}-manual.nupkg"
             RETENTION=7
           fi
 
@@ -83,7 +84,7 @@ jobs:
 
       # 4. Restore dependencies (extension + tests)
       - name: Restore dependencies
-        run: dotnet restore "$PROJECT_PATH"
+        run: dotnet restore "$SOLUTION_PATH"
 
       # 5. Check deprecated dependencies (non-blocking)
       - name: Check deprecated dependencies
@@ -97,14 +98,14 @@ jobs:
       # 6. Build (extension + tests)
       - name: Build
         run: |
-          dotnet build "$PROJECT_PATH" \
+          dotnet build "$SOLUTION_PATH" \
             --configuration Release \
             --no-restore
 
       # 7. Unit tests
       - name: Test
         run: |
-          dotnet test "$PROJECT_PATH" \
+          dotnet test "$SOLUTION_PATH" \
             --configuration Release \
             --no-build \
             --logger "console;verbosity=normal"
