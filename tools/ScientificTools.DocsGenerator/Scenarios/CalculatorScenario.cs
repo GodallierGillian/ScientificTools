@@ -28,16 +28,16 @@ internal static class CalculatorScenario
         await Assertions.Expect(result).ToContainTextAsync("1.414");
         await devToys.CaptureAsync("calculator-overview.png", page.GetByRole(AriaRole.Main));
 
-        await devToys.SelectAsync(page.Locator("#sc-keypad-style"), "Casio");
-        await page.FrameLocator("#sc-keypad-iframe").Locator("#keypad.casio").WaitForAsync();
+        await devToys.SelectAsync(page.Locator("#sc-keypad-style"), texts["KeypadShiftLayout"]);
+        await page.FrameLocator("#sc-keypad-iframe").Locator("#keypad.shift-layout").WaitForAsync();
         await PressAsync("AC", "3", "÷", "4");
         await Assertions.Expect(result).ToHaveTextAsync("= 0.75");
-        await devToys.CaptureAsync("calculator-casio.png", keypad);
+        await devToys.CaptureAsync("calculator-shift.png", keypad);
 
-        await devToys.SelectAsync(page.Locator("#sc-keypad-style"), "Texas Instruments");
-        await page.FrameLocator("#sc-keypad-iframe").Locator("#keypad.ti").WaitForAsync();
+        await devToys.SelectAsync(page.Locator("#sc-keypad-style"), texts["KeypadSecondLayout"]);
+        await page.FrameLocator("#sc-keypad-iframe").Locator("#keypad.second-layout").WaitForAsync();
         await PressAsync("7", "x²");
-        await devToys.CaptureAsync("calculator-ti.png", keypad);
+        await devToys.CaptureAsync("calculator-second.png", keypad);
 
         async Task EvaluateAsync(string text, string expected)
         {

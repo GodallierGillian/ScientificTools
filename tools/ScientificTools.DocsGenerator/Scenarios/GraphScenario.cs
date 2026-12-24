@@ -23,6 +23,13 @@ internal static class GraphScenario
         await Assertions.Expect(page.Locator("[id^='gc-points']").First).ToContainTextAsync("f ∩ h");
         await devToys.CaptureAsync("graph-overview.png", page.GetByRole(AriaRole.Main));
 
+        await page.Locator("#gc-keypad-toggle").ClickAsync();
+        ILocator keypad = page.FrameLocator("#gc-keypad-iframe").Locator("#keypad");
+        await keypad.WaitForAsync();
+        await devToys.CaptureAsync("graph-keypad.png", keypad);
+        await page.Locator("#gc-keypad-toggle").ClickAsync();
+        await keypad.WaitForAsync(new() { State = WaitForSelectorState.Hidden });
+
         // DevToys does not write the identifier of a setting group: it is found by its title and its last setting.
         ILocator title = page.GetByText(texts["ViewTitle"], new() { Exact = true }).First;
         await title.ClickAsync();
