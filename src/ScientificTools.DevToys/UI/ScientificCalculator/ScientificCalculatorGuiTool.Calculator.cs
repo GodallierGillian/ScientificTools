@@ -3,11 +3,13 @@ using DevToys.Api;
 using ScientificTools.Core.Evaluation;
 using ScientificTools.Core.Parsing;
 using ScientificTools.Models;
+using ScientificTools.Models.Calculation;
 using ScientificTools.Resources;
+using ScientificTools.UI.Keypad;
+using ScientificTools.UI.Shared;
 using ScientificTools.Utils.Constants;
 using ScientificTools.Utils.Exceptions;
 using ScientificTools.Utils.Logging;
-using ScientificTools.UI.Keypad;
 using static DevToys.Api.GUI;
 
 namespace ScientificTools.UI.ScientificCalculator;

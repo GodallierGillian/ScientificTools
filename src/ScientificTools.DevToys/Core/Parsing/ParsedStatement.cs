@@ -1,4 +1,5 @@
 using ScientificTools.Models;
+using ScientificTools.Models.Calculation;
 
 namespace ScientificTools.Core.Parsing;
 

@@ -5,6 +5,7 @@ using ScientificTools.Core;
 using ScientificTools.Data;
 using ScientificTools.Data.Interfaces;
 using ScientificTools.Resources;
+using ScientificTools.UI.Shared;
 using ScientificTools.Utils.Constants;
 using static DevToys.Api.GUI;
 

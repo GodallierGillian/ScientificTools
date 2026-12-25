@@ -1,5 +1,7 @@
 using DevToys.Api;
 using ScientificTools.Models;
+using ScientificTools.Models.Calculation;
+using ScientificTools.UI.Shared;
 using static DevToys.Api.GUI;
 
 namespace ScientificTools.UI.Keypad;

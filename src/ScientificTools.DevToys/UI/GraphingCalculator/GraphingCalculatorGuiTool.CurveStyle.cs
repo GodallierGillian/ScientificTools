@@ -1,7 +1,9 @@
 using System.Globalization;
 using DevToys.Api;
 using ScientificTools.Core.Graphing;
+using ScientificTools.Core.Graphing.Rendering;
 using ScientificTools.Models;
+using ScientificTools.Models.Graphing;
 using ScientificTools.Resources;
 using ScientificTools.Utils.Constants;
 using static DevToys.Api.GUI;

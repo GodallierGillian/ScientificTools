@@ -2,8 +2,9 @@ using ScientificTools.Core;
 using ScientificTools.Core.Evaluation;
 using ScientificTools.Core.Parsing;
 using ScientificTools.Models;
-using ScientificTools.UI.ScientificCalculator;
+using ScientificTools.Models.Calculation;
 using ScientificTools.UI.Keypad;
+using ScientificTools.UI.ScientificCalculator;
 using ScientificTools.Utils;
 
 namespace ScientificTools.Tests.UI;

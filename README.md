@@ -31,6 +31,8 @@ devtoys.cli units -i "1.5 GiB" --to MB
 
 ## Development
 
+Every folder has a `README.md` describing its role and files: start with [src/ScientificTools.DevToys](src/ScientificTools.DevToys/README.md).
+
 Prerequisites: .NET 8 SDK or later, and DevToys 2.
 
 ```sh

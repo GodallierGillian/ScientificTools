@@ -3,7 +3,9 @@ using DevToys.Api;
 using Microsoft.Extensions.Logging;
 using ScientificTools.Core;
 using ScientificTools.Models;
+using ScientificTools.Models.Calculation;
 using ScientificTools.Resources;
+using ScientificTools.UI.Shared;
 using ScientificTools.Utils.Constants;
 using static DevToys.Api.GUI;
 
