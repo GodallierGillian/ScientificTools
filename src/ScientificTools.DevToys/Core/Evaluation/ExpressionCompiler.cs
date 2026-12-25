@@ -171,8 +171,8 @@ internal static class ExpressionCompiler
         }
 
         Func<double, double, double>[] arguments = call.Arguments.Select(a => CompileNode(a, context)).ToArray();
-        Func<double[], Models.AngleUnit, double> invoke = function.Invoke;
-        Models.AngleUnit unit = context.AngleUnit;
+        Func<double[], Models.Calculation.AngleUnit, double> invoke = function.Invoke;
+        Models.Calculation.AngleUnit unit = context.AngleUnit;
 
         if (arguments.Length == 1)
         {

@@ -1,6 +1,7 @@
 using System.Net;
 using System.Text;
 using ScientificTools.Models;
+using ScientificTools.Models.Calculation;
 using ScientificTools.Resources;
 using ScientificTools.Utils;
 

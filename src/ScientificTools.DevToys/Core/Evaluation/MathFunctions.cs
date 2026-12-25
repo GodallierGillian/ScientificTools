@@ -1,4 +1,5 @@
 using ScientificTools.Models;
+using ScientificTools.Models.Calculation;
 using ScientificTools.Utils.Constants;
 using ScientificTools.Utils.Exceptions;
 

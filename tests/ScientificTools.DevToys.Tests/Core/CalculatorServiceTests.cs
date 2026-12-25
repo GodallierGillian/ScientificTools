@@ -1,5 +1,6 @@
 using ScientificTools.Core;
 using ScientificTools.Models;
+using ScientificTools.Models.Calculation;
 using ScientificTools.Utils.Exceptions;
 
 namespace ScientificTools.Tests.Core;

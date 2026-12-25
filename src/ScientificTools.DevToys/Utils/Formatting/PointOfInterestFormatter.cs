@@ -1,5 +1,6 @@
 using ScientificTools.Core.Evaluation;
 using ScientificTools.Models;
+using ScientificTools.Models.Graphing;
 using ScientificTools.Resources;
 
 namespace ScientificTools.Utils.Formatting;
